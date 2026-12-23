@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06281e"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <circle cx="690" cy="110" r="140" fill="#6ee7b7" fill-opacity="0.07"/>
+  <circle cx="110" cy="510" r="170" fill="#6ee7b7" fill-opacity="0.06"/>
+  <g transform="translate(56, 48)">
+    <rect x="0" y="0" width="166" height="32" rx="16" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2"/>
+    <circle cx="18" cy="16" r="4" fill="#6ee7b7"/>
+    <text x="32" y="21" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#e2e8f0" letter-spacing="1.2">ACTIVE GEAR</text>
+  </g>
+  <g transform="translate(290, 145)">
+    <circle cx="110" cy="110" r="110" fill="#ffffff" fill-opacity="0.06" stroke="#6ee7b7" stroke-opacity="0.45" stroke-width="2"/>
+    <g transform="translate(50, 50) scale(5)" fill="none" stroke="#6ee7b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3M12 10v2l2 1"/>
+    </g>
+  </g>
+  <text x="400" y="428" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#6ee7b7" letter-spacing="2.2">AMOLED · 10D BATT</text>
+  <text x="400" y="476" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="31" font-weight="800" fill="#ffffff">ChronoFit GPS</text>
+  <text x="400" y="514" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="31" font-weight="800" fill="#ffffff">Smartwatch S4</text>
+  <text x="400" y="556" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" fill="#cbd5e1">₹8,999</text>
+</svg>

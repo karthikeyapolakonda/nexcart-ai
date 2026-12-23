@@ -1,0 +1,17 @@
+ecommfastapi/venv
+ecommfastapi/.venv
+ecommfastapi/.env
+ecommfastapi/.env.*
+ecommfastapi/**/__pycache__
+ecommfastapi/**/*.pyc
+ecommfastapi/media/uploads
+
+ecommnextjs/node_modules
+ecommnextjs/.next
+ecommnextjs/.env
+ecommnextjs/.env.*
+
+.git
+.pytest_cache
+.mypy_cache
+*.log

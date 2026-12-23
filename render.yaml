@@ -1,0 +1,50 @@
+services:
+  - type: web
+    name: nexcart-ai-api
+    runtime: python
+    plan: free
+    region: ohio
+    rootDir: ecommfastapi
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_FALLBACK_MODEL
+        value: gemini-3.1-flash-lite
+      - key: GEMINI_EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: GEMINI_EMBEDDING_DIM
+        value: "768"
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: JWT_ACCESS_TOKEN_TIME_MIN
+        value: "60"
+      - key: JWT_REFRESH_TOKEN_TIME_DAY
+        value: "7"
+      - key: EMAIL_VERIFICATION_TOKEN_TIME_HOUR
+        value: "24"
+      - key: EMAIL_PASSWORD_RESET_TOKEN_TIME_HOUR
+        value: "1"
+      - key: FRONTEND_URL
+        value: https://nexcart-ai-psi.vercel.app
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: DB_ECHO
+        value: "false"
+      - key: AI_RATE_LIMIT_PER_MIN
+        value: "30"
+      - key: AI_MAX_TOOL_STEPS
+        value: "4"
