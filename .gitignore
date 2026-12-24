@@ -35,3 +35,6 @@ Thumbs.db
 
 # Media uploads (keep packaged demo SVG art)
 ecommfastapi/media/uploads/
+
+# Large regenerable embedding cache
+ecommfastapi/evals/results/_query_vec_cache.json

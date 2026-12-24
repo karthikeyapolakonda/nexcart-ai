@@ -1,3 +1,4 @@
+import logging
 from fastapi import HTTPException, UploadFile, status
 from sqlalchemy import select, func, and_
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -5,6 +6,8 @@ from app.product.models import Product, Category
 from app.product.schemas import CategoryCreate, CategoryOut, PaginatedProductOut, ProductCreate, ProductOut, ProductUpdate
 from app.product.utils import generate_slug, save_upload_file
 from sqlalchemy.orm import selectinload
+
+logger = logging.getLogger(__name__)
 
 ################# Category ###################
 async def create_category(session: AsyncSession, category:CategoryCreate) -> CategoryOut:
@@ -58,8 +61,8 @@ async def create_product(
   try:
     from app.ai.indexer import upsert_product_embedding
     await upsert_product_embedding(session, created)
-  except Exception:
-    pass
+  except Exception as exc:
+    logger.warning("Failed to sync embedding for created product_id=%s: %s", created.id, exc)
   return created
 
 async def get_all_products(
@@ -73,10 +76,10 @@ async def get_all_products(
   if category_names:
     stmt = stmt.join(Product.categories).where(Category.name.in_(category_names)).distinct()
 
-  count_stmt = stmt.with_only_columns(func.count(Product.id)).order_by(None)
-  total = await session.scalar(count_stmt)
+  count_stmt = stmt.with_only_columns(func.count(func.distinct(Product.id))).order_by(None)
+  total = await session.scalar(count_stmt) or 0
 
-  stmt = stmt.limit(limit).offset((page-1)*limit)
+  stmt = stmt.order_by(Product.id.asc()).limit(limit).offset((page-1)*limit)
 
   result = await session.execute(stmt)
   products = result.scalars().all()
@@ -103,6 +106,9 @@ async def search_products(
   if category_names:
     stmt = stmt.join(Product.categories).where(Category.name.in_(category_names)).distinct()
 
+  if min_price is not None and max_price is not None and min_price > max_price:
+    raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="min_price cannot exceed max_price")
+
   filters = []
 
   if title:
@@ -120,10 +126,10 @@ async def search_products(
   if filters:
     stmt = stmt.where(and_(*filters))
 
-  count_stmt = stmt.with_only_columns(func.count(Product.id)).order_by(None)
-  total = await session.scalar(count_stmt)
+  count_stmt = stmt.with_only_columns(func.count(func.distinct(Product.id))).order_by(None)
+  total = await session.scalar(count_stmt) or 0
 
-  stmt = stmt.limit(limit).offset((page-1)*limit)
+  stmt = stmt.order_by(Product.id.asc()).limit(limit).offset((page-1)*limit)
 
   result = await session.execute(stmt)
   products = result.scalars().all()
@@ -172,8 +178,8 @@ async def update_product_by_id(
   try:
     from app.ai.indexer import upsert_product_embedding
     await upsert_product_embedding(session, updated)
-  except Exception:
-    pass
+  except Exception as exc:
+    logger.warning("Failed to sync embedding for updated product_id=%s: %s", updated.id, exc)
   return updated
 
 async def delete_product(session: AsyncSession, product_id: int) -> bool:

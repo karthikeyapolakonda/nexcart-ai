@@ -1,0 +1,1169 @@
+{
+  "version": "2.0",
+  "catalog_size": 66,
+  "notes": "Independently hand-validated against live 66-product catalog snapshot and POLICY_DOCUMENTS (no retriever-generated labels). Schema has no dedicated SKU column, so identifier_spec tests slugs and model/spec tokens.",
+  "product_cases": [
+    {
+      "id": "EX01",
+      "query": "Aether QuietPro ANC Headphones",
+      "expected_slugs": [
+        "aether-quietpro-anc-headphones"
+      ],
+      "type": "exact_name"
+    },
+    {
+      "id": "EX02",
+      "query": "PulseBuds Air Lite Wireless Earbuds",
+      "expected_slugs": [
+        "pulsebuds-air-lite-earbuds"
+      ],
+      "type": "exact_name"
+    },
+    {
+      "id": "EX03",
+      "query": "ChronoFit GPS Smartwatch S4",
+      "expected_slugs": [
+        "chronofit-gps-smartwatch-s4"
+      ],
+      "type": "exact_name"
+    },
+    {
+      "id": "EX04",
+      "query": "AeroPure Compact HEPA Air Purifier",
+      "expected_slugs": [
+        "aeropure-hepa-air-purifier"
+      ],
+      "type": "exact_name"
+    },
+    {
+      "id": "EX05",
+      "query": "PeakPulse Compact Massage Gun",
+      "expected_slugs": [
+        "peakpulse-massage-gun"
+      ],
+      "type": "exact_name"
+    },
+    {
+      "id": "EX06",
+      "query": "Nordic Ceramic Planter Pot",
+      "expected_slugs": [
+        "nordic-ceramic-planter-pot"
+      ],
+      "type": "exact_name"
+    },
+    {
+      "id": "EX07",
+      "query": "SteelStack 3-Tier Lunch Tiffin",
+      "expected_slugs": [
+        "hydrosteel-950ml-insulated-flask"
+      ],
+      "type": "exact_name"
+    },
+    {
+      "id": "EX08",
+      "query": "CounterPro Digital Microwave Oven",
+      "expected_slugs": [
+        "counterpro-compact-microwave"
+      ],
+      "type": "exact_name"
+    },
+    {
+      "id": "EX09",
+      "query": "GrandSlam English Willow Cricket Bat",
+      "expected_slugs": [
+        "grandslam-match-cricket-bat"
+      ],
+      "type": "exact_name"
+    },
+    {
+      "id": "EX10",
+      "query": "Noir Velvet Eau de Parfum 100ml",
+      "expected_slugs": [
+        "noir-velvet-eau-de-parfum"
+      ],
+      "type": "exact_name"
+    },
+    {
+      "id": "AT01",
+      "query": "IPX5 sweat resistant earbuds 32 hours playback",
+      "expected_slugs": [
+        "pulsebuds-air-lite-earbuds"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "AT02",
+      "query": "800W borosilicate glass pitcher blender",
+      "expected_slugs": [
+        "brewcraft-thermal-french-press"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "AT03",
+      "query": "12.4 inch 120Hz tablet with magnetic stylus",
+      "expected_slugs": [
+        "fluxdrive-1tb-nvme-ssd"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "AT04",
+      "query": "True H13 HEPA activated carbon 22dB sleep mode",
+      "expected_slugs": [
+        "aeropure-hepa-air-purifier"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "AT05",
+      "query": "3200 RPM handheld percussion massager 480g",
+      "expected_slugs": [
+        "peakpulse-massage-gun"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "AT06",
+      "query": "20L rotary control countertop enamel cavity oven",
+      "expected_slugs": [
+        "counterpro-compact-microwave"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "AT07",
+      "query": "rose-gold case matte black sunburst dial leather watch",
+      "expected_slugs": [
+        "obsidian-cellini-dress-watch"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "AT08",
+      "query": "powder-coated steel face grille sky blue helmet",
+      "expected_slugs": [
+        "proshield-cricket-helmet"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "AT09",
+      "query": "emerald tinted polarized browline frame sunglasses",
+      "expected_slugs": [
+        "emerald-frame-shade-glasses"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "AT10",
+      "query": "400W crimson stainless immersion shaft blender",
+      "expected_slugs": [
+        "powerwhip-immersion-hand-blender"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "AT11",
+      "query": "African cherry finish brass knob drawer nightstand",
+      "expected_slugs": [
+        "cherrywood-bedside-nightstand"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "AT12",
+      "query": "45-hour battery Bluetooth 5.4 memory foam headphones",
+      "expected_slugs": [
+        "aether-quietpro-anc-headphones"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "SE01",
+      "query": "quiet headphones for airplane flights and deep focus coding",
+      "expected_slugs": [
+        "aether-quietpro-anc-headphones"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "SE02",
+      "query": "remove dust pollen and smoke in my bedroom while sleeping",
+      "expected_slugs": [
+        "aeropure-hepa-air-purifier"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "SE03",
+      "query": "relieve sore muscles after heavy gym leg day",
+      "expected_slugs": [
+        "peakpulse-massage-gun"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "SE04",
+      "query": "keep my tea and coffee piping hot at my desk",
+      "expected_slugs": [
+        "auratemp-smart-thermostat-mug"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "SE05",
+      "query": "shadow-free lighting for recording reels and Zoom calls",
+      "expected_slugs": [
+        "prismglow-wifi-light-strip"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "SE06",
+      "query": "carry homemade hot lunch to office without spilling",
+      "expected_slugs": [
+        "hydrosteel-950ml-insulated-flask"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "SE07",
+      "query": "make post-workout protein shakes and ice smoothies",
+      "expected_slugs": [
+        "brewcraft-thermal-french-press",
+        "powerwhip-immersion-hand-blender"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "SE08",
+      "query": "calm greenery pot to put succulents on my office shelf",
+      "expected_slugs": [
+        "nordic-ceramic-planter-pot"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "SE09",
+      "query": "timepiece suited for formal business interviews",
+      "expected_slugs": [
+        "clearcast-usbc-condenser-mic",
+        "mastercraft-silver-chronograph",
+        "obsidian-cellini-dress-watch"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "SE10",
+      "query": "device to sketch architectural drawings and annotate PDFs",
+      "expected_slugs": [
+        "fluxdrive-1tb-nvme-ssd",
+        "dockmate-8in1-usbc-hub"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "SE11",
+      "query": "stop harsh road glare during sunny highway drives",
+      "expected_slugs": [
+        "halobar-led-monitor-light",
+        "aviator-classic-sun-glasses",
+        "emerald-frame-shade-glasses"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "SE12",
+      "query": "cozy flicker-free bedside reading glow at night",
+      "expected_slugs": [
+        "lumos-smart-desk-lamp"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "SE13",
+      "query": "fast cooking stove with auto pan detection for hostel room",
+      "expected_slugs": [
+        "heatwave-induction-electric-stove"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "SE14",
+      "query": "long lasting evening scent with vanilla and jasmine notes",
+      "expected_slugs": [
+        "noir-velvet-eau-de-parfum"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "SY01",
+      "query": "noise cancelling headset for remote work",
+      "expected_slugs": [
+        "aether-quietpro-anc-headphones"
+      ],
+      "type": "synonym"
+    },
+    {
+      "id": "SY02",
+      "query": "cordless Qi charging mat for mobile",
+      "expected_slugs": [
+        "orbit-magsafe-3in1-stand"
+      ],
+      "type": "synonym"
+    },
+    {
+      "id": "SY03",
+      "query": "dark structured work purse for office",
+      "expected_slugs": [
+        "lenscraft-travel-cable-organizer"
+      ],
+      "type": "synonym"
+    },
+    {
+      "id": "SY04",
+      "query": "polarized driving shades",
+      "expected_slugs": [
+        "halobar-led-monitor-light",
+        "emerald-frame-shade-glasses",
+        "aviator-classic-sun-glasses"
+      ],
+      "type": "synonym"
+    },
+    {
+      "id": "SY05",
+      "query": "notebook computer for software developers",
+      "expected_slugs": [
+        "folio-vegan-leather-laptop-sleeve",
+        "visionwide-27-2k-ips-monitor",
+        "keyforge-75-mechanical-keyboard",
+        "apexlift-aluminum-laptop-stand"
+      ],
+      "type": "synonym"
+    },
+    {
+      "id": "SY06",
+      "query": "floral perfume bottle for daytime wear",
+      "expected_slugs": [
+        "flora-bloom-eau-de-parfum"
+      ],
+      "type": "synonym"
+    },
+    {
+      "id": "SY07",
+      "query": "citrus cologne fresh office fragrance",
+      "expected_slugs": [
+        "citrus-mist-unisex-edt"
+      ],
+      "type": "synonym"
+    },
+    {
+      "id": "SY08",
+      "query": "soccer ball regulation size 5",
+      "expected_slugs": [
+        "aligncore-6mm-tpe-yoga-mat"
+      ],
+      "type": "synonym"
+    },
+    {
+      "id": "SY09",
+      "query": "basketball high tops leather sneakers",
+      "expected_slugs": [
+        "trailbeam-rechargeable-headlamp"
+      ],
+      "type": "synonym"
+    },
+    {
+      "id": "SY10",
+      "query": "extendable selfie pole for solo travel",
+      "expected_slugs": [
+        "reachpro-selfie-stick-monopod"
+      ],
+      "type": "synonym"
+    },
+    {
+      "id": "TY01",
+      "query": "wireles headphons noise cancel",
+      "expected_slugs": [
+        "aether-quietpro-anc-headphones"
+      ],
+      "type": "typo"
+    },
+    {
+      "id": "TY02",
+      "query": "crickett helmmet steel grille",
+      "expected_slugs": [
+        "proshield-cricket-helmet"
+      ],
+      "type": "typo"
+    },
+    {
+      "id": "TY03",
+      "query": "microvave ovn 20L",
+      "expected_slugs": [
+        "counterpro-compact-microwave"
+      ],
+      "type": "typo"
+    },
+    {
+      "id": "TY04",
+      "query": "airpurifer HEPA bedroom",
+      "expected_slugs": [
+        "aeropure-hepa-air-purifier"
+      ],
+      "type": "typo"
+    },
+    {
+      "id": "TY05",
+      "query": "smrtwatch GPS AMOLED",
+      "expected_slugs": [
+        "chronofit-gps-smartwatch-s4"
+      ],
+      "type": "typo"
+    },
+    {
+      "id": "TY06",
+      "query": "tenis raket graphite",
+      "expected_slugs": [
+        "aceforce-carbon-tennis-racket"
+      ],
+      "type": "typo"
+    },
+    {
+      "id": "TY07",
+      "query": "bascetbal size 7 court",
+      "expected_slugs": [
+        "hooppro-court-basketball"
+      ],
+      "type": "typo"
+    },
+    {
+      "id": "TY08",
+      "query": "perfum floral jasmine",
+      "expected_slugs": [
+        "flora-bloom-eau-de-parfum",
+        "noir-velvet-eau-de-parfum"
+      ],
+      "type": "typo"
+    },
+    {
+      "id": "TY09",
+      "query": "bluethooth earbds IPX5",
+      "expected_slugs": [
+        "pulsebuds-air-lite-earbuds"
+      ],
+      "type": "typo"
+    },
+    {
+      "id": "TY10",
+      "query": "inducton stov glass cooktop",
+      "expected_slugs": [
+        "heatwave-induction-electric-stove"
+      ],
+      "type": "typo"
+    },
+    {
+      "id": "TY11",
+      "query": "sunnglases aviator gradient",
+      "expected_slugs": [
+        "aviator-classic-sun-glasses"
+      ],
+      "type": "typo"
+    },
+    {
+      "id": "TY12",
+      "query": "volyeball soft touch indoor",
+      "expected_slugs": [
+        "aerospike-match-volleyball"
+      ],
+      "type": "typo"
+    },
+    {
+      "id": "PN01",
+      "query": "QuietPro",
+      "expected_slugs": [
+        "aether-quietpro-anc-headphones"
+      ],
+      "type": "partial_name"
+    },
+    {
+      "id": "PN02",
+      "query": "ZenDuo",
+      "expected_slugs": [
+        "keyforge-75-mechanical-keyboard"
+      ],
+      "type": "partial_name"
+    },
+    {
+      "id": "PN03",
+      "query": "SubZero Diver",
+      "expected_slugs": [
+        "studiobeats-monitor-headphones"
+      ],
+      "type": "partial_name"
+    },
+    {
+      "id": "PN04",
+      "query": "AeroPure",
+      "expected_slugs": [
+        "aeropure-hepa-air-purifier"
+      ],
+      "type": "partial_name"
+    },
+    {
+      "id": "PN05",
+      "query": "PowerWhip",
+      "expected_slugs": [
+        "powerwhip-immersion-hand-blender"
+      ],
+      "type": "partial_name"
+    },
+    {
+      "id": "PN06",
+      "query": "CineLift",
+      "expected_slugs": [
+        "echosense-smart-indoor-camera"
+      ],
+      "type": "partial_name"
+    },
+    {
+      "id": "PN07",
+      "query": "CloudStride",
+      "expected_slugs": [
+        "cloudstride-crimson-sneakers"
+      ],
+      "type": "partial_name"
+    },
+    {
+      "id": "PN08",
+      "query": "MagShield Plum",
+      "expected_slugs": [
+        "magshield-plum-silicone-case"
+      ],
+      "type": "partial_name"
+    },
+    {
+      "id": "ID01",
+      "query": "voltcore-100w-gan-charger",
+      "expected_slugs": [
+        "voltcore-100w-gan-charger"
+      ],
+      "type": "identifier_spec"
+    },
+    {
+      "id": "ID02",
+      "query": "S8 Plus AMOLED",
+      "expected_slugs": [
+        "galaxy-edge-s8-plus",
+        "fluxdrive-1tb-nvme-ssd"
+      ],
+      "type": "identifier_spec"
+    },
+    {
+      "id": "ID03",
+      "query": "256GB flagship smartphone 3x telephoto",
+      "expected_slugs": [
+        "snapframe-compact-mirrorless-camera"
+      ],
+      "type": "identifier_spec"
+    },
+    {
+      "id": "ID04",
+      "query": "128GB Super Retina OLED",
+      "expected_slugs": [
+        "novaphone-x-oled"
+      ],
+      "type": "identifier_spec"
+    },
+    {
+      "id": "ID05",
+      "query": "TabMini 8.3",
+      "expected_slugs": [
+        "dockmate-8in1-usbc-hub"
+      ],
+      "type": "identifier_spec"
+    },
+    {
+      "id": "ID06",
+      "query": "F19 Pro+ 5G",
+      "expected_slugs": [
+        "zenith-f19-pro-plus-5g"
+      ],
+      "type": "identifier_spec"
+    },
+    {
+      "id": "ID07",
+      "query": "100ml obsidian glass flacon",
+      "expected_slugs": [
+        "noir-velvet-eau-de-parfum"
+      ],
+      "type": "identifier_spec"
+    },
+    {
+      "id": "ID08",
+      "query": "S4 GPS smartwatch",
+      "expected_slugs": [
+        "chronofit-gps-smartwatch-s4"
+      ],
+      "type": "identifier_spec"
+    },
+    {
+      "id": "BR01",
+      "query": "NovaPhone",
+      "expected_slugs": [
+        "snapframe-compact-mirrorless-camera",
+        "novaphone-x-oled"
+      ],
+      "type": "brand_series"
+    },
+    {
+      "id": "BR02",
+      "query": "Galaxy Edge",
+      "expected_slugs": [
+        "thunderbolt-4k-webcam",
+        "galaxy-edge-s8-plus"
+      ],
+      "type": "brand_series"
+    },
+    {
+      "id": "BR03",
+      "query": "FlexBook Yoga",
+      "expected_slugs": [
+        "flexbook-yoga-2in1-laptop"
+      ],
+      "type": "brand_series"
+    },
+    {
+      "id": "BR04",
+      "query": "AuraTemp",
+      "expected_slugs": [
+        "auratemp-smart-thermostat-mug"
+      ],
+      "type": "brand_series"
+    },
+    {
+      "id": "BR05",
+      "query": "Velocity cleats",
+      "expected_slugs": [
+        "velocity-knit-cleat-shoes"
+      ],
+      "type": "brand_series"
+    },
+    {
+      "id": "BR06",
+      "query": "Ingenieur watch",
+      "expected_slugs": [
+        "ingenieur-steel-automatic-watch"
+      ],
+      "type": "brand_series"
+    },
+    {
+      "id": "PR01",
+      "query": "wireless earbuds for workouts",
+      "expected_slugs": [
+        "pulsebuds-air-lite-earbuds",
+        "velvetstitch-xl-desk-mat"
+      ],
+      "type": "price_budget",
+      "max_price": 3500
+    },
+    {
+      "id": "PR02",
+      "query": "smart speaker with 360 sound",
+      "expected_slugs": [
+        "sonora-mini-360-speaker"
+      ],
+      "type": "price_budget",
+      "max_price": 5500
+    },
+    {
+      "id": "PR03",
+      "query": "polarized sunglasses UV400",
+      "expected_slugs": [
+        "halobar-led-monitor-light",
+        "aviator-classic-sun-glasses"
+      ],
+      "type": "price_budget",
+      "max_price": 2000
+    },
+    {
+      "id": "PR04",
+      "query": "automatic steel chronograph watch",
+      "expected_slugs": [
+        "mastercraft-silver-chronograph"
+      ],
+      "type": "price_budget",
+      "min_price": 15000
+    },
+    {
+      "id": "PR05",
+      "query": "kitchen blender or cooktop",
+      "expected_slugs": [
+        "powerwhip-immersion-hand-blender",
+        "heatwave-induction-electric-stove"
+      ],
+      "type": "price_budget",
+      "max_price": 4000
+    },
+    {
+      "id": "PR06",
+      "query": "cricket helmet protection",
+      "expected_slugs": [
+        "proshield-cricket-helmet"
+      ],
+      "type": "price_budget",
+      "max_price": 3500
+    },
+    {
+      "id": "PR07",
+      "query": "laptop for coding and software engineering",
+      "expected_slugs": [
+        "apexlift-aluminum-laptop-stand",
+        "visionwide-27-2k-ips-monitor",
+        "flexbook-yoga-2in1-laptop"
+      ],
+      "type": "price_budget",
+      "max_price": 80000
+    },
+    {
+      "id": "PR08",
+      "query": "table lamp warm bedroom light",
+      "expected_slugs": [
+        "lumos-smart-desk-lamp"
+      ],
+      "type": "price_budget",
+      "max_price": 3500
+    },
+    {
+      "id": "PR09",
+      "query": "perfume floral scent",
+      "expected_slugs": [
+        "flora-bloom-eau-de-parfum",
+        "citrus-mist-unisex-edt"
+      ],
+      "type": "price_budget",
+      "max_price": 6000
+    },
+    {
+      "id": "PR10",
+      "query": "smartwatch AMOLED",
+      "expected_slugs": [
+        "chronofit-gps-smartwatch-s4"
+      ],
+      "type": "price_budget",
+      "min_price": 10000,
+      "max_price": 18000
+    },
+    {
+      "id": "MC01",
+      "query": "phone charger wireless or USB-C",
+      "expected_slugs": [
+        "orbit-magsafe-3in1-stand",
+        "voltcore-100w-gan-charger"
+      ],
+      "type": "multi_constraint",
+      "category": "Accessories",
+      "max_price": 3000,
+      "in_stock_only": true
+    },
+    {
+      "id": "MC02",
+      "query": "sports footwear running or court shoes",
+      "expected_slugs": [
+        "stridepro-carbon-running-shoes",
+        "cloudstride-crimson-sneakers",
+        "velocity-knit-cleat-shoes"
+      ],
+      "type": "multi_constraint",
+      "category": "Fitness & Outdoors",
+      "max_price": 7000,
+      "in_stock_only": true
+    },
+    {
+      "id": "MC03",
+      "query": "smartphone camera 5G OLED",
+      "expected_slugs": [
+        "zenith-f19-pro-plus-5g",
+        "novaphone-x-oled"
+      ],
+      "type": "multi_constraint",
+      "category": "Photography",
+      "max_price": 50000,
+      "in_stock_only": true
+    },
+    {
+      "id": "MC04",
+      "query": "kitchen cooking or heating appliance",
+      "expected_slugs": [
+        "heatwave-induction-electric-stove",
+        "counterpro-compact-microwave",
+        "powerwhip-immersion-hand-blender"
+      ],
+      "type": "multi_constraint",
+      "category": "Kitchen",
+      "max_price": 8000,
+      "in_stock_only": true
+    },
+    {
+      "id": "MC05",
+      "query": "camera tripod mount",
+      "expected_slugs": [
+        "flexgrip-carbon-travel-tripod"
+      ],
+      "type": "multi_constraint",
+      "category": "Photography",
+      "max_price": 2000,
+      "in_stock_only": true
+    },
+    {
+      "id": "MC06",
+      "query": "office swivel chair",
+      "expected_slugs": [
+        "ergoflex-pro-mesh-chair"
+      ],
+      "type": "multi_constraint",
+      "category": "Workspaces",
+      "min_price": 10000,
+      "max_price": 20000,
+      "in_stock_only": true
+    },
+    {
+      "id": "MC07",
+      "query": "everyday work tote or crossbody handbag",
+      "expected_slugs": [
+        "lenscraft-travel-cable-organizer",
+        "azure-structured-handbag",
+        "saddle-leather-crossbody-bag"
+      ],
+      "type": "multi_constraint",
+      "category": "Accessories",
+      "max_price": 5000,
+      "in_stock_only": true
+    },
+    {
+      "id": "MC08",
+      "query": "neckband or earbud sport audio",
+      "expected_slugs": [
+        "velvetstitch-xl-desk-mat",
+        "pulsebuds-air-lite-earbuds"
+      ],
+      "type": "multi_constraint",
+      "category": "Audio",
+      "max_price": 3500,
+      "in_stock_only": true
+    },
+    {
+      "id": "NL01",
+      "query": "I need a gift for my brother who plays hard-ball club cricket",
+      "expected_slugs": [
+        "grandslam-match-cricket-bat",
+        "proshield-cricket-helmet"
+      ],
+      "type": "natural_language"
+    },
+    {
+      "id": "NL02",
+      "query": "something compact I can pack for vlogging on solo trips",
+      "expected_slugs": [
+        "flexgrip-carbon-travel-tripod",
+        "reachpro-selfie-stick-monopod"
+      ],
+      "type": "natural_language"
+    },
+    {
+      "id": "NL03",
+      "query": "my partner loves minimalist white bags for daily office commute",
+      "expected_slugs": [
+        "nomadpack-24l-tech-backpack"
+      ],
+      "type": "natural_language"
+    },
+    {
+      "id": "NL04",
+      "query": "looking for a sleek smart home speaker with cyan light ring",
+      "expected_slugs": [
+        "soundbar-arc-compact"
+      ],
+      "type": "natural_language"
+    },
+    {
+      "id": "NL05",
+      "query": "I want an executive red chair for my home coding studio",
+      "expected_slugs": [
+        "ergoflex-pro-mesh-chair"
+      ],
+      "type": "natural_language"
+    },
+    {
+      "id": "NL06",
+      "query": "need a magnetic protective case for my phone that supports wireless charging",
+      "expected_slugs": [
+        "magshield-plum-silicone-case"
+      ],
+      "type": "natural_language"
+    },
+    {
+      "id": "NL07",
+      "query": "weekend beach game ball that doesn't sting hands",
+      "expected_slugs": [
+        "aerospike-match-volleyball"
+      ],
+      "type": "natural_language"
+    },
+    {
+      "id": "NL08",
+      "query": "wooden side table next to bed with brass knob drawer",
+      "expected_slugs": [
+        "cherrywood-bedside-nightstand"
+      ],
+      "type": "natural_language"
+    },
+    {
+      "id": "AM01",
+      "query": "watch",
+      "expected_slugs": [
+        "clearcast-usbc-condenser-mic",
+        "chronofit-gps-smartwatch-s4",
+        "studiobeats-monitor-headphones",
+        "mastercraft-silver-chronograph",
+        "obsidian-cellini-dress-watch",
+        "aurum-fluted-steel-watch",
+        "ingenieur-steel-automatic-watch",
+        "aurelia-gold-mesh-watch"
+      ],
+      "type": "ambiguous"
+    },
+    {
+      "id": "AM02",
+      "query": "bag",
+      "expected_slugs": [
+        "nomadpack-24l-tech-backpack",
+        "lenscraft-travel-cable-organizer",
+        "azure-structured-handbag",
+        "saddle-leather-crossbody-bag"
+      ],
+      "type": "ambiguous"
+    },
+    {
+      "id": "AM03",
+      "query": "shoes",
+      "expected_slugs": [
+        "stridepro-carbon-running-shoes",
+        "trailbeam-rechargeable-headlamp",
+        "velocity-knit-cleat-shoes",
+        "cloudstride-crimson-sneakers"
+      ],
+      "type": "ambiguous"
+    },
+    {
+      "id": "AM04",
+      "query": "speaker",
+      "expected_slugs": [
+        "sonora-mini-360-speaker",
+        "soundbar-arc-compact"
+      ],
+      "type": "ambiguous"
+    }
+  ],
+  "policy_cases": [
+    {
+      "id": "PO01",
+      "query": "how many days do UPI refunds take after warehouse inspection",
+      "expected_doc_keys": [
+        "returns_refunds"
+      ],
+      "type": "policy_qa"
+    },
+    {
+      "id": "PO02",
+      "query": "can I cancel an order after it has already shipped",
+      "expected_doc_keys": [
+        "order_cancellation"
+      ],
+      "type": "policy_qa"
+    },
+    {
+      "id": "PO03",
+      "query": "what happens to my cart and stock if checkout payment fails",
+      "expected_doc_keys": [
+        "payments_security"
+      ],
+      "type": "policy_qa"
+    },
+    {
+      "id": "PO04",
+      "query": "what is the minimum order value for free standard shipping",
+      "expected_doc_keys": [
+        "shipping_delivery",
+        "loyalty_bundles"
+      ],
+      "type": "policy_qa"
+    },
+    {
+      "id": "PO05",
+      "query": "how much does express air delivery cost in Bengaluru or Mumbai",
+      "expected_doc_keys": [
+        "shipping_delivery"
+      ],
+      "type": "policy_qa"
+    },
+    {
+      "id": "PO06",
+      "query": "my parcel arrived damaged outside box broken what should I do",
+      "expected_doc_keys": [
+        "shipping_delivery"
+      ],
+      "type": "policy_qa"
+    },
+    {
+      "id": "PO07",
+      "query": "can I return opened in-ear silicone earbud tips",
+      "expected_doc_keys": [
+        "returns_refunds"
+      ],
+      "type": "policy_qa"
+    },
+    {
+      "id": "PO08",
+      "query": "how long is the warranty on ergonomic office chairs and gas lift",
+      "expected_doc_keys": [
+        "warranty_support"
+      ],
+      "type": "policy_qa"
+    },
+    {
+      "id": "PO09",
+      "query": "does NexCart Care cover accidental damage and surge protection",
+      "expected_doc_keys": [
+        "warranty_support"
+      ],
+      "type": "policy_qa"
+    },
+    {
+      "id": "PO10",
+      "query": "are debit card payments or Razorpay live right now",
+      "expected_doc_keys": [
+        "payments_security"
+      ],
+      "type": "policy_qa"
+    },
+    {
+      "id": "PO11",
+      "query": "how do I keep my headphone battery healthy while charging at desk",
+      "expected_doc_keys": [
+        "ergonomics_care"
+      ],
+      "type": "policy_qa"
+    },
+    {
+      "id": "PO12",
+      "query": "ergonomics tips for coding 6+ hours daily at a desk",
+      "expected_doc_keys": [
+        "ergonomics_care"
+      ],
+      "type": "policy_qa"
+    },
+    {
+      "id": "PO13",
+      "query": "how does NexCart isolate my cart orders and block SQL injection",
+      "expected_doc_keys": [
+        "account_privacy"
+      ],
+      "type": "policy_qa"
+    },
+    {
+      "id": "PO14",
+      "query": "refnd timline for credt card and net banking",
+      "expected_doc_keys": [
+        "returns_refunds"
+      ],
+      "type": "policy_typo"
+    }
+  ],
+  "dual_cases": [
+    {
+      "id": "DU01",
+      "query": "Ergonomic office chair warranty and available chairs",
+      "expected_slugs": [
+        "ergoflex-pro-mesh-chair"
+      ],
+      "expected_doc_keys": [
+        "warranty_support"
+      ],
+      "type": "hybrid_product_policy"
+    },
+    {
+      "id": "DU02",
+      "query": "USB-C GaN charger battery care tips",
+      "expected_slugs": [
+        "voltcore-100w-gan-charger"
+      ],
+      "expected_doc_keys": [
+        "ergonomics_care"
+      ],
+      "type": "hybrid_product_policy"
+    },
+    {
+      "id": "DU03",
+      "query": "In-ear earbuds return policy for hygiene tips",
+      "expected_slugs": [
+        "pulsebuds-air-lite-earbuds"
+      ],
+      "expected_doc_keys": [
+        "returns_refunds"
+      ],
+      "type": "hybrid_product_policy"
+    },
+    {
+      "id": "DU04",
+      "query": "Stainless steel lunch tiffin free shipping threshold",
+      "expected_slugs": [
+        "hydrosteel-950ml-insulated-flask"
+      ],
+      "expected_doc_keys": [
+        "shipping_delivery",
+        "loyalty_bundles"
+      ],
+      "type": "hybrid_product_policy"
+    }
+  ],
+  "no_result_cases": [
+    {
+      "id": "NR01",
+      "query": "Nintendo Switch OLED gaming console",
+      "expected_slugs": [],
+      "type": "no_result"
+    },
+    {
+      "id": "NR02",
+      "query": "PlayStation 5 DualSense controller",
+      "expected_slugs": [],
+      "type": "no_result"
+    },
+    {
+      "id": "NR03",
+      "query": "Fender Stratocaster electric guitar",
+      "expected_slugs": [],
+      "type": "no_result"
+    },
+    {
+      "id": "NR04",
+      "query": "folding baby stroller pram",
+      "expected_slugs": [],
+      "type": "no_result"
+    },
+    {
+      "id": "NR05",
+      "query": "salmon dry cat food 5kg bag",
+      "expected_slugs": [],
+      "type": "no_result"
+    },
+    {
+      "id": "NR06",
+      "query": "5W-30 synthetic diesel engine motor oil",
+      "expected_slugs": [],
+      "type": "no_result"
+    }
+  ]
+}

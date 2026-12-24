@@ -71,6 +71,7 @@ engine = create_async_engine(
     pool_pre_ping=True,
     pool_size=2 if _IS_SERVERLESS else 5,
     max_overflow=3 if _IS_SERVERLESS else 10,
+    pool_timeout=20,
     pool_recycle=300,
 )
 

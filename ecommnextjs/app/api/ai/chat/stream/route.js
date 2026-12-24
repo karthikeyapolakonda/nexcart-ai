@@ -10,6 +10,12 @@ export async function POST(request) {
   ).replace(/\/$/, "");
 
   const body = await request.text();
+  if (body.length > 32768) {
+    return new Response(JSON.stringify({ detail: "Request payload too large" }), {
+      status: 413,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
   const cookieHeader = request.headers.get("cookie") || "";
 
   let upstream;
@@ -23,6 +29,7 @@ export async function POST(request) {
       },
       body,
       cache: "no-store",
+      signal: request.signal,
     });
   } catch (err) {
     return new Response(

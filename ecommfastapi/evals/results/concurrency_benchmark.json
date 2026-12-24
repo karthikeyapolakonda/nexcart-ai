@@ -1,0 +1,59 @@
+{
+  "timestamp_utc": "2026-12-24T13:16:27.063578+00:00",
+  "scope": "Remote Neon PostgreSQL 18.7 (us-east-2 pooler) from local Windows ARM64, DB-only Hybrid RRF (pre-computed embeddings, zero Gemini calls)",
+  "pool_config": {
+    "pool_size": 5,
+    "max_overflow": 10,
+    "pool_timeout": 20
+  },
+  "levels": [
+    {
+      "concurrency": 1,
+      "total_requests": 10,
+      "wall_seconds": 33.687,
+      "rps": 0.3,
+      "p50_ms": 3367.06,
+      "p95_ms": 3615.71,
+      "p99_ms": null,
+      "mean_ms": 3368.54,
+      "error_count": 0,
+      "error_rate": 0.0
+    },
+    {
+      "concurrency": 5,
+      "total_requests": 25,
+      "wall_seconds": 19.215,
+      "rps": 1.3,
+      "p50_ms": 3420.38,
+      "p95_ms": 5552.17,
+      "p99_ms": 5555.65,
+      "mean_ms": 3753.16,
+      "error_count": 0,
+      "error_rate": 0.0
+    },
+    {
+      "concurrency": 10,
+      "total_requests": 30,
+      "wall_seconds": 12.976,
+      "rps": 2.31,
+      "p50_ms": 3275.27,
+      "p95_ms": 5622.47,
+      "p99_ms": 8080.77,
+      "mean_ms": 3737.28,
+      "error_count": 0,
+      "error_rate": 0.0
+    },
+    {
+      "concurrency": 25,
+      "total_requests": 50,
+      "wall_seconds": 13.407,
+      "rps": 3.73,
+      "p50_ms": 5603.9,
+      "p95_ms": 8866.09,
+      "p99_ms": 8896.61,
+      "mean_ms": 5697.22,
+      "error_count": 0,
+      "error_rate": 0.0
+    }
+  ]
+}

@@ -1,0 +1,771 @@
+[
+  {
+    "id": 1,
+    "slug": "aether-quietpro-anc-headphones",
+    "title": "Aether QuietPro ANC Headphones",
+    "price": 11999.0,
+    "stock": 18,
+    "categories": [
+      "Electronics",
+      "Audio"
+    ],
+    "description": "Silver over-ear hybrid active noise-cancelling wireless headphones built for flights, commutes, and deep focus coding sessions. 40mm dynamic drivers, 45-hour battery life, multipoint Bluetooth 5.4, USB-C fast charge, and plush memory-foam cushions."
+  },
+  {
+    "id": 2,
+    "slug": "pulsebuds-air-lite-earbuds",
+    "title": "PulseBuds Air Lite Wireless Earbuds",
+    "price": 2999.0,
+    "stock": 34,
+    "categories": [
+      "Fitness & Outdoors",
+      "Audio"
+    ],
+    "description": "Compact white true wireless earbuds with IPX5 sweat resistance, crisp call microphones, low-latency mode, and 32 hours total playback with the pocket USB-C charging case. Ideal for gym workouts, runs, and commutes."
+  },
+  {
+    "id": 3,
+    "slug": "sonora-mini-360-speaker",
+    "title": "Sonora Mini 360 Smart Speaker",
+    "price": 4999.0,
+    "stock": 14,
+    "categories": [
+      "Audio",
+      "Smart Home"
+    ],
+    "description": "Compact matte cosmic-grey spherical smart speaker with seamless acoustic fabric, glowing touch top surface, 360-degree room-filling audio, multi-room pairing, and crisp far-field voice microphones."
+  },
+  {
+    "id": 4,
+    "slug": "clearcast-usbc-condenser-mic",
+    "title": "Heritage Moonphase Dress Watch",
+    "price": 8999.0,
+    "stock": 10,
+    "categories": [
+      "Accessories"
+    ],
+    "description": "Timeless white-dial dress wristwatch with gold-tone case, moonphase sub-dial, sculpted lugs, and stitched brown leather strap ideal for interviews, events, and minimalist wardrobes."
+  },
+  {
+    "id": 5,
+    "slug": "keyforge-75-mechanical-keyboard",
+    "title": "ZenDuo Dual-Screen Creator Laptop",
+    "price": 94999.0,
+    "stock": 4,
+    "categories": [
+      "Electronics",
+      "Workspaces"
+    ],
+    "description": "High-performance creator laptop featuring dual high-resolution OLED displays for side-by-side timeline editing, code debugging, and multitasking. Dedicated graphics, Thunderbolt USB-C ports, and precision silent keyboard."
+  },
+  {
+    "id": 6,
+    "slug": "glidepro-vertical-ergonomic-mouse",
+    "title": "AeroPad 10.5 Wi-Fi Tablet",
+    "price": 19999.0,
+    "stock": 18,
+    "categories": [
+      "Electronics",
+      "Home & Living"
+    ],
+    "description": "Crisp white 10.5-inch family and study tablet offering vivid display colors, dual stereo speakers, expandable storage, and 12-hour streaming battery life."
+  },
+  {
+    "id": 7,
+    "slug": "ergoflex-pro-mesh-chair",
+    "title": "ErgoFlex Sculpted Conference Chair",
+    "price": 14999.0,
+    "stock": 4,
+    "categories": [
+      "Home & Living",
+      "Workspaces"
+    ],
+    "description": "Statement crimson-red sculpted swivel executive chair with supportive curved shell, polished chrome five-star caster base, and height-adjustable pneumatic lift for home offices and studios."
+  },
+  {
+    "id": 8,
+    "slug": "halobar-led-monitor-light",
+    "title": "PolarEdge Classic Sunglasses",
+    "price": 1799.0,
+    "stock": 28,
+    "categories": [
+      "Fitness & Outdoors",
+      "Accessories"
+    ],
+    "description": "Lightweight tortoise-black polarized UV400 sunglasses engineered to cut harsh road and water glare while maintaining true color clarity during drives, treks, and sunny commutes."
+  },
+  {
+    "id": 9,
+    "slug": "apexlift-aluminum-laptop-stand",
+    "title": "MateBook Air 14 Ultrabook",
+    "price": 62999.0,
+    "stock": 10,
+    "categories": [
+      "Workspaces",
+      "Electronics"
+    ],
+    "description": "Sleek CNC aluminum 14-inch productivity laptop with 3:2 tall reading display, ultra-slim bezels, silent dual-fan thermal cooling, USB-C fast charging, and comfortable travel keyboard."
+  },
+  {
+    "id": 10,
+    "slug": "velvetstitch-xl-desk-mat",
+    "title": "FlexBeat Neckband Wireless Earphones",
+    "price": 1999.0,
+    "stock": 35,
+    "categories": [
+      "Audio",
+      "Fitness & Outdoors"
+    ],
+    "description": "Featherweight magnetic neckband Bluetooth earphones with vibrant lime-yellow flex cable, 18-hour playback, fast 10-minute charge for 4 hours of audio, and secure in-ear sport tips for runs and daily calls."
+  },
+  {
+    "id": 11,
+    "slug": "voltcore-100w-gan-charger",
+    "title": "VoltCore Fast USB-C Wall Charger",
+    "price": 1499.0,
+    "stock": 40,
+    "categories": [
+      "Electronics",
+      "Accessories"
+    ],
+    "description": "Compact white fast wall charging adapter bundled with a durable braided USB-C cable. Safely powers smartphones, earbuds, tablets, and compact accessories with built-in surge protection."
+  },
+  {
+    "id": 12,
+    "slug": "fluxdrive-1tb-nvme-ssd",
+    "title": "SlateTab S8 Plus Stylus Tablet",
+    "price": 38999.0,
+    "stock": 11,
+    "categories": [
+      "Electronics",
+      "Workspaces"
+    ],
+    "description": "12.4-inch ultra-smooth 120Hz slate tablet bundled with precision magnetic stylus for note-taking, architectural sketching, PDF markup, and desktop split-screen productivity."
+  },
+  {
+    "id": 13,
+    "slug": "chronofit-gps-smartwatch-s4",
+    "title": "ChronoFit GPS Smartwatch S4",
+    "price": 14999.0,
+    "stock": 7,
+    "categories": [
+      "Fitness & Outdoors",
+      "Electronics"
+    ],
+    "description": "Brushed gold-bezel GPS smartwatch with vibrant AMOLED display, workout tracking, heart-rate & sleep stage monitoring, swim-ready water resistance, and crisp glanceable notification alerts."
+  },
+  {
+    "id": 14,
+    "slug": "dockmate-8in1-usbc-hub",
+    "title": "TabMini 8.3 Compact Tablet",
+    "price": 27999.0,
+    "stock": 15,
+    "categories": [
+      "Electronics",
+      "Workspaces"
+    ],
+    "description": "Pocket-friendly 8.3-inch all-screen tablet ideal for reading technical books, travel entertainment, sketching on flights, and portable study workflows with USB-C fast charging."
+  },
+  {
+    "id": 15,
+    "slug": "nomadpack-24l-tech-backpack",
+    "title": "NomadPack Minimal White Backpack",
+    "price": 3999.0,
+    "stock": 5,
+    "categories": [
+      "Fitness & Outdoors",
+      "Accessories"
+    ],
+    "description": "Structured minimalist off-white faux-leather everyday backpack with padded laptop compartment, front buckle flap pocket, water-resistant finish, and sleek gold hardware."
+  },
+  {
+    "id": 16,
+    "slug": "hydrosteel-950ml-insulated-flask",
+    "title": "SteelStack 3-Tier Lunch Tiffin",
+    "price": 999.0,
+    "stock": 36,
+    "categories": [
+      "Home & Living",
+      "Accessories"
+    ],
+    "description": "Durable 3-tier food-grade stainless steel stackable tiffin lunch box with side locking clamps and top carry handle for mess-free office meals, picnics, and travel. Qualifies for free express shipping."
+  },
+  {
+    "id": 17,
+    "slug": "aligncore-6mm-tpe-yoga-mat",
+    "title": "ProStrike Match Football",
+    "price": 1299.0,
+    "stock": 30,
+    "categories": [
+      "Fitness & Outdoors"
+    ],
+    "description": "Classic 32-panel black-and-white stitched regulation size-5 match football with textured PU outer skin, reliable flight stability, and reinforced butyl bladder for grass or turf."
+  },
+  {
+    "id": 18,
+    "slug": "brewcraft-thermal-french-press",
+    "title": "BlendCore Pro Glass Blender",
+    "price": 3799.0,
+    "stock": 12,
+    "categories": [
+      "Home & Living"
+    ],
+    "description": "Powerful 800W stainless-steel base countertop blender with heavy-duty borosilicate glass pitcher, ice-crushing blades, and multi-speed dial for smoothies, protein shakes, and cold brews."
+  },
+  {
+    "id": 19,
+    "slug": "magcharge-20000mah-power-bank",
+    "title": "MagCharge Magnetic Battery Pack",
+    "price": 3699.0,
+    "stock": 0,
+    "categories": [
+      "Electronics",
+      "Accessories"
+    ],
+    "description": "Snap-on matte white magnetic wireless portable battery pack for cable-free travel top-ups. Currently sold out — check Orbit MagPad Wireless Charger or VoltCore Fast USB-C Wall Charger as in-stock alternatives."
+  },
+  {
+    "id": 20,
+    "slug": "visionwide-27-2k-ips-monitor",
+    "title": "AirSlim 13 Carbon Ultrabook",
+    "price": 72999.0,
+    "stock": 8,
+    "categories": [
+      "Electronics",
+      "Workspaces"
+    ],
+    "description": "Featherlight 13-inch ultra-thin bezel laptop built for mobile professionals and developers. Vibrant matte anti-glare display, woven carbon palm rest, fast Wi-Fi 6E, and all-day 14-hour battery."
+  },
+  {
+    "id": 21,
+    "slug": "soundbar-arc-compact",
+    "title": "EchoPulse 360 Fabric Speaker",
+    "price": 5999.0,
+    "stock": 17,
+    "categories": [
+      "Audio",
+      "Smart Home"
+    ],
+    "description": "Cylindrical charcoal woven-fabric wireless smart speaker delivering rich bass, 360-degree room acoustics, built-in smart home hub controls, and ambient cyan LED status ring."
+  },
+  {
+    "id": 22,
+    "slug": "folio-vegan-leather-laptop-sleeve",
+    "title": "ProBook 14 Space Grey Laptop",
+    "price": 84999.0,
+    "stock": 6,
+    "categories": [
+      "Workspaces",
+      "Electronics"
+    ],
+    "description": "14-inch space-grey aluminum pro laptop with crisp Liquid-class Retina display, 16GB unified memory, 512GB NVMe SSD, backlit keyboard, studio-quality mic array, and up to 17 hours battery life for software engineering and creative workflows."
+  },
+  {
+    "id": 23,
+    "slug": "snapframe-compact-mirrorless-camera",
+    "title": "NovaPhone 13 Pro 256GB",
+    "price": 64999.0,
+    "stock": 9,
+    "categories": [
+      "Photography",
+      "Electronics"
+    ],
+    "description": "Sierra-blue flagship smartphone with triple pro camera array, 3x optical telephoto, night-mode low-light photography, 4K HDR video, surgical-grade steel frame, and 120Hz OLED display."
+  },
+  {
+    "id": 24,
+    "slug": "thunderbolt-4k-webcam",
+    "title": "Galaxy Edge OLED Smartphone",
+    "price": 34999.0,
+    "stock": 12,
+    "categories": [
+      "Electronics"
+    ],
+    "description": "Sleek prism-black Android smartphone featuring curved AMOLED edge display, triple ultra-wide camera system, ultrasonic fingerprint sensor, wireless power sharing, and IP68 water resistance."
+  },
+  {
+    "id": 25,
+    "slug": "orbit-magsafe-3in1-stand",
+    "title": "Orbit MagPad Wireless Charger",
+    "price": 2499.0,
+    "stock": 26,
+    "categories": [
+      "Accessories",
+      "Smart Home",
+      "Electronics"
+    ],
+    "description": "Minimalist low-profile white wireless charging pad with integrated braided power cable. Delivers fast Qi wireless charging for smartphones and wireless earbud cases on your desk or nightstand."
+  },
+  {
+    "id": 26,
+    "slug": "studiobeats-monitor-headphones",
+    "title": "SubZero Steel Diver Watch",
+    "price": 12499.0,
+    "stock": 8,
+    "categories": [
+      "Accessories"
+    ],
+    "description": "Classic brushed stainless steel automatic diver watch featuring matte black rotating bezel, luminous indices, sapphire-coated crystal, and 100m water resistance for everyday formal or weekend wear."
+  },
+  {
+    "id": 27,
+    "slug": "lenscraft-travel-cable-organizer",
+    "title": "NoirCraft Structured Work Tote",
+    "price": 3499.0,
+    "stock": 14,
+    "categories": [
+      "Accessories"
+    ],
+    "description": "Refined matte-black structured handbag and work tote with dual carry handles, clean minimalist silhouette, zippered security compartment, and reinforced base feet for office and travel."
+  },
+  {
+    "id": 28,
+    "slug": "stridepro-carbon-running-shoes",
+    "title": "StridePro Retro Runner Sneakers",
+    "price": 5499.0,
+    "stock": 19,
+    "categories": [
+      "Fitness & Outdoors"
+    ],
+    "description": "Cushioned retro-modern athletic trainer sneakers in cobalt blue, crisp white, and solar yellow with breathable suede-mesh upper and high-rebound foam midsole for walking and daily wear."
+  },
+  {
+    "id": 29,
+    "slug": "trailbeam-rechargeable-headlamp",
+    "title": "CourtHigh Crimson Basketball Shoes",
+    "price": 7499.0,
+    "stock": 13,
+    "categories": [
+      "Fitness & Outdoors"
+    ],
+    "description": "Iconic high-top crimson, black, and white leather court sneakers featuring ankle collar support, responsive heel cushioning, and grippy concentric rubber outsole."
+  },
+  {
+    "id": 30,
+    "slug": "peakpulse-massage-gun",
+    "title": "PeakPulse Compact Massage Gun",
+    "price": 4499.0,
+    "stock": 14,
+    "categories": [
+      "Home & Living",
+      "Fitness & Outdoors"
+    ],
+    "description": "Whisper-quiet charcoal anodized handheld percussion massager delivering up to 3200 RPM deep-tissue recovery in a travel-friendly 480g body with USB-C fast charging."
+  },
+  {
+    "id": 31,
+    "slug": "aeropure-hepa-air-purifier",
+    "title": "AeroPure Compact HEPA Air Purifier",
+    "price": 7999.0,
+    "stock": 10,
+    "categories": [
+      "Home & Living",
+      "Smart Home"
+    ],
+    "description": "True H13 HEPA + activated carbon desktop and bedroom air purifier capturing 99.97% of PM2.5 dust, pollen, and smoke across rooms up to 280 sq ft. Ultra-quiet 22dB sleep mode."
+  },
+  {
+    "id": 32,
+    "slug": "lumos-smart-desk-lamp",
+    "title": "Lumos Warm Ambient Table Lamp",
+    "price": 3299.0,
+    "stock": 16,
+    "categories": [
+      "Home & Living",
+      "Smart Home"
+    ],
+    "description": "Sculptural bedside and desk table lamp with warm pleated amber shade and classic botanical pedestal base casting cozy flicker-free illumination for reading and evening wind-down."
+  },
+  {
+    "id": 33,
+    "slug": "auratemp-smart-thermostat-mug",
+    "title": "AuraTemp Matte Black Smart Mug",
+    "price": 1999.0,
+    "stock": 22,
+    "categories": [
+      "Home & Living",
+      "Smart Home"
+    ],
+    "description": "Minimalist matte-black insulated aluminum mug with ergonomic handle keeping coffee or tea hot at your desk for hours without condensation rings."
+  },
+  {
+    "id": 34,
+    "slug": "prismglow-wifi-light-strip",
+    "title": "HaloRing LED Studio Ring Light",
+    "price": 2499.0,
+    "stock": 24,
+    "categories": [
+      "Photography",
+      "Smart Home"
+    ],
+    "description": "Adjustable tripod-mounted LED ring light with integrated phone clamp, warm/neutral/cool brightness modes, and even shadow-free illumination for video calls, reels, and creator shoots."
+  },
+  {
+    "id": 35,
+    "slug": "flexgrip-carbon-travel-tripod",
+    "title": "FlexGrip Compact Phone Tripod",
+    "price": 1699.0,
+    "stock": 25,
+    "categories": [
+      "Photography",
+      "Accessories"
+    ],
+    "description": "Sturdy matte-black portable mini tripod with universal spring phone mount, 360-degree tilt ball head, and non-slip rubberized feet for desk vlogging, Zoom calls, and travel timelapses."
+  },
+  {
+    "id": 36,
+    "slug": "echosense-smart-indoor-camera",
+    "title": "CineLift Studio Tripod Pedestal",
+    "price": 9999.0,
+    "stock": 6,
+    "categories": [
+      "Photography",
+      "Accessories"
+    ],
+    "description": "Heavy-duty aluminum broadcast studio camera tripod pedestal featuring twin-leg stability, smooth fluid pan-tilt head, quick-release plate, and precision locking collars for pro video rigs."
+  },
+  {
+    "id": 37,
+    "slug": "flexbook-yoga-2in1-laptop",
+    "title": "FlexBook Yoga 2-in-1 Convertible",
+    "price": 76999.0,
+    "stock": 7,
+    "categories": [
+      "Workspaces",
+      "Electronics"
+    ],
+    "description": "Ultra-slim 360-degree hinge convertible laptop with touchscreen IPS display, active stylus support, CNC aluminum watchband hinge, 16GB RAM, and 512GB NVMe SSD for presentations and creative travel work."
+  },
+  {
+    "id": 38,
+    "slug": "novaphone-x-oled",
+    "title": "NovaPhone X OLED 128GB",
+    "price": 42999.0,
+    "stock": 11,
+    "categories": [
+      "Photography",
+      "Electronics"
+    ],
+    "description": "Glossy obsidian stainless-steel smartphone featuring edge-to-edge Super Retina OLED display, dual optical-stabilized rear cameras, fast biometric unlock, and wireless charging support."
+  },
+  {
+    "id": 39,
+    "slug": "galaxy-edge-s8-plus",
+    "title": "Galaxy Edge S8 Plus",
+    "price": 28999.0,
+    "stock": 9,
+    "categories": [
+      "Electronics"
+    ],
+    "description": "Midnight-black curved Infinity display smartphone offering vivid AMOLED contrast, water-resistant glass unibody, crisp low-light camera optics, and USB-C fast charging."
+  },
+  {
+    "id": 40,
+    "slug": "zenith-f19-pro-plus-5g",
+    "title": "Zenith F19 Pro+ 5G",
+    "price": 24999.0,
+    "stock": 16,
+    "categories": [
+      "Photography",
+      "Electronics"
+    ],
+    "description": "Slim space-silver 5G smartphone featuring quad portrait camera array, 50W flash charging, vibrant AMOLED display, and ultra-light everyday ergonomics."
+  },
+  {
+    "id": 41,
+    "slug": "magshield-plum-silicone-case",
+    "title": "MagShield Plum Magnetic Case",
+    "price": 1299.0,
+    "stock": 34,
+    "categories": [
+      "Electronics",
+      "Accessories"
+    ],
+    "description": "Soft-touch deep plum silicone protective case with built-in magnetic alignment ring for instant wireless charging attachment and plush microfiber interior lining."
+  },
+  {
+    "id": 42,
+    "slug": "reachpro-selfie-stick-monopod",
+    "title": "ReachPro Telescopic Selfie Monopod",
+    "price": 1199.0,
+    "stock": 29,
+    "categories": [
+      "Photography",
+      "Accessories"
+    ],
+    "description": "Compact extendable aluminum selfie stick monopod with universal angled phone clamp, ergonomic non-slip grip, and pocket-ready folded length for solo travel and group shots."
+  },
+  {
+    "id": 43,
+    "slug": "mastercraft-silver-chronograph",
+    "title": "MasterCraft Automatic Chronograph",
+    "price": 21999.0,
+    "stock": 5,
+    "categories": [
+      "Accessories"
+    ],
+    "description": "Precision stainless-steel automatic chronograph featuring deep black dial, multi-function stopwatch subdials, luminous hands, and brushed link bracelet suited for formal and business wear."
+  },
+  {
+    "id": 44,
+    "slug": "obsidian-cellini-dress-watch",
+    "title": "Obsidian Cellini Dress Watch",
+    "price": 16499.0,
+    "stock": 6,
+    "categories": [
+      "Accessories"
+    ],
+    "description": "Refined rose-gold case dress timepiece paired with a matte black sunburst dial, minimalist date sub-ring, sapphire-coated crystal, and stitched black leather strap."
+  },
+  {
+    "id": 45,
+    "slug": "aurum-fluted-steel-watch",
+    "title": "Aurum Fluted Steel Watch",
+    "price": 18999.0,
+    "stock": 4,
+    "categories": [
+      "Accessories"
+    ],
+    "description": "Two-tone brushed steel and gold fluted-bezel wristwatch showcasing a deep charcoal dial, magnified date window, and classic jubilee-style bracelet."
+  },
+  {
+    "id": 46,
+    "slug": "ingenieur-steel-automatic-watch",
+    "title": "Ingenieur Brushed Steel Watch",
+    "price": 14499.0,
+    "stock": 8,
+    "categories": [
+      "Accessories"
+    ],
+    "description": "Minimalist integrated-bracelet stainless steel watch with matte slate dial, crisp baton markers, scratch-resistant crystal, and sleek low-profile case."
+  },
+  {
+    "id": 47,
+    "slug": "aurelia-gold-mesh-watch",
+    "title": "Aurelia Gold Classic Watch",
+    "price": 9499.0,
+    "stock": 12,
+    "categories": [
+      "Accessories"
+    ],
+    "description": "Contemporary brushed-gold link wristwatch featuring a serene midnight-blue minimalist dial, slim bezel, and versatile styling for workdays or evening dinners."
+  },
+  {
+    "id": 48,
+    "slug": "azure-structured-handbag",
+    "title": "Azure Structured Everyday Bag",
+    "price": 3899.0,
+    "stock": 13,
+    "categories": [
+      "Accessories"
+    ],
+    "description": "Deep cobalt-blue structured tote handbag crafted from supple pebbled faux leather with reinforced rolled top handles, zippered organizer compartment, and magnetic snap closure."
+  },
+  {
+    "id": 49,
+    "slug": "saddle-leather-crossbody-bag",
+    "title": "Saddle Leather Crossbody Bag",
+    "price": 4599.0,
+    "stock": 10,
+    "categories": [
+      "Accessories"
+    ],
+    "description": "Warm cognac saddle-brown top-handle shoulder bag with soft pleated contour, brushed brass hardware, spacious interior pockets, and detachable crossbody strap."
+  },
+  {
+    "id": 50,
+    "slug": "aviator-classic-sun-glasses",
+    "title": "Aviator Classic UV Sunglasses",
+    "price": 1999.0,
+    "stock": 26,
+    "categories": [
+      "Fitness & Outdoors",
+      "Accessories"
+    ],
+    "description": "Timeless thin-metal aviator sunglasses with gradient smoke UV400 lenses, adjustable silicone nose pads, and lightweight temple frames for bright city drives and holidays."
+  },
+  {
+    "id": 51,
+    "slug": "emerald-frame-shade-glasses",
+    "title": "Emerald Rim Polarized Shades",
+    "price": 2199.0,
+    "stock": 22,
+    "categories": [
+      "Fitness & Outdoors",
+      "Accessories"
+    ],
+    "description": "Matte black rounded browline frame paired with emerald-tinted polarized lenses that reduce water and asphalt glare while elevating everyday outdoor outfits."
+  },
+  {
+    "id": 52,
+    "slug": "velocity-knit-cleat-shoes",
+    "title": "Velocity Field Grip Cleats",
+    "price": 6499.0,
+    "stock": 11,
+    "categories": [
+      "Fitness & Outdoors"
+    ],
+    "description": "High-traction white and forest-green athletic field cleats built with locked-in midfoot lacing, responsive cushioned midsole, and molded stud outsole for explosive acceleration."
+  },
+  {
+    "id": 53,
+    "slug": "cloudstride-crimson-sneakers",
+    "title": "CloudStride Off-White & Red Runners",
+    "price": 5999.0,
+    "stock": 15,
+    "categories": [
+      "Fitness & Outdoors"
+    ],
+    "description": "Street-ready off-white leather athletic sneakers accented with bold crimson side chevron and cushioned rubber cup sole for effortless all-day walking comfort."
+  },
+  {
+    "id": 54,
+    "slug": "grandslam-match-cricket-bat",
+    "title": "GrandSlam English Willow Cricket Bat",
+    "price": 6999.0,
+    "stock": 9,
+    "categories": [
+      "Fitness & Outdoors"
+    ],
+    "description": "Full-size Kashmir/English willow-grade match cricket bat with thick curved sweet spot, responsive cane handle, anti-slip rubber grip, and balanced pick-up for hard-ball club matches."
+  },
+  {
+    "id": 55,
+    "slug": "proshield-cricket-helmet",
+    "title": "ProShield Steel-Grille Cricket Helmet",
+    "price": 2899.0,
+    "stock": 14,
+    "categories": [
+      "Fitness & Outdoors"
+    ],
+    "description": "High-impact sky-blue protective cricket helmet featuring powder-coated steel face grille, shock-absorbing inner foam liner, ventilation channels, and adjustable chin strap."
+  },
+  {
+    "id": 56,
+    "slug": "aceforce-carbon-tennis-racket",
+    "title": "AceForce Graphite Tennis Racket",
+    "price": 4299.0,
+    "stock": 12,
+    "categories": [
+      "Fitness & Outdoors"
+    ],
+    "description": "Lightweight crimson graphite composite tennis racket engineered for crisp spin control, forgiving sweet spot, pre-strung tension frame, and cushioned overgrip handle."
+  },
+  {
+    "id": 57,
+    "slug": "hooppro-court-basketball",
+    "title": "HoopPro Grip Match Basketball",
+    "price": 1499.0,
+    "stock": 28,
+    "categories": [
+      "Fitness & Outdoors"
+    ],
+    "description": "Official size-7 deep-channel pebbled composite basketball offering reliable grip and consistent bounce across indoor wooden courts and outdoor asphalt playgrounds."
+  },
+  {
+    "id": 58,
+    "slug": "aerospike-match-volleyball",
+    "title": "AeroSpike Soft-Touch Volleyball",
+    "price": 1199.0,
+    "stock": 25,
+    "categories": [
+      "Fitness & Outdoors"
+    ],
+    "description": "Official stitched soft-touch indoor/beach volleyball in white, slate-blue, and charcoal panels designed for sting-free passing, accurate setting, and lasting air retention."
+  },
+  {
+    "id": 59,
+    "slug": "nordic-ceramic-planter-pot",
+    "title": "Nordic Ceramic Planter Pot",
+    "price": 1299.0,
+    "stock": 27,
+    "categories": [
+      "Home & Living"
+    ],
+    "description": "Matte charcoal minimalist ceramic desk and shelf planter pot ideal for lush indoor foliage, succulents, or pothos—adds calm greenery to home offices and living rooms."
+  },
+  {
+    "id": 60,
+    "slug": "cherrywood-bedside-nightstand",
+    "title": "CherryWood Bedside Nightstand",
+    "price": 8499.0,
+    "stock": 5,
+    "categories": [
+      "Home & Living",
+      "Workspaces"
+    ],
+    "description": "Curved solid African-cherry finish bedside nightstand with single brass-knob drawer and spacious open lower shelf for books, chargers, and table lamps."
+  },
+  {
+    "id": 61,
+    "slug": "powerwhip-immersion-hand-blender",
+    "title": "PowerWhip Stainless Hand Blender",
+    "price": 2299.0,
+    "stock": 20,
+    "categories": [
+      "Home & Living",
+      "Kitchen"
+    ],
+    "description": "Compact crimson-and-steel 400W immersion hand blender with splash-guard blade shaft ideal for quick soups, cold coffee foam, protein shakes, and purees."
+  },
+  {
+    "id": 62,
+    "slug": "counterpro-compact-microwave",
+    "title": "CounterPro Digital Microwave Oven",
+    "price": 7499.0,
+    "stock": 8,
+    "categories": [
+      "Home & Living",
+      "Kitchen"
+    ],
+    "description": "Minimalist crisp-white 20L countertop microwave oven with intuitive rotary controls, auto-defrost presets, even turntable heating, and easy-clean enamel cavity."
+  },
+  {
+    "id": 63,
+    "slug": "heatwave-induction-electric-stove",
+    "title": "HeatWave Ceramic Induction Stove",
+    "price": 3999.0,
+    "stock": 14,
+    "categories": [
+      "Home & Living",
+      "Kitchen"
+    ],
+    "description": "Sleek tempered black-glass slim induction cooktop with rapid heating efficiency, precision touch temperature sliders, auto pan detection, and cool-to-touch borders."
+  },
+  {
+    "id": 64,
+    "slug": "noir-velvet-eau-de-parfum",
+    "title": "Noir Velvet Eau de Parfum 100ml",
+    "price": 6999.0,
+    "stock": 12,
+    "categories": [
+      "Fragrances",
+      "Accessories"
+    ],
+    "description": "Deep evening amber-floral eau de parfum presented in a faceted obsidian glass flacon—notes of bergamot, jasmine, warm patchouli, and vanilla lasting 8+ hours."
+  },
+  {
+    "id": 65,
+    "slug": "citrus-mist-unisex-edt",
+    "title": "Citrus Mist Unisex Eau de Toilette",
+    "price": 3299.0,
+    "stock": 23,
+    "categories": [
+      "Fragrances",
+      "Accessories"
+    ],
+    "description": "Fresh everyday frosted-glass unisex citrus eau de toilette blending crisp green tea, mandarin zest, cardamom, and clean white musk for office and warm-weather wear."
+  },
+  {
+    "id": 66,
+    "slug": "flora-bloom-eau-de-parfum",
+    "title": "Flora Bloom Eau de Parfum 50ml",
+    "price": 5499.0,
+    "stock": 15,
+    "categories": [
+      "Fragrances",
+      "Accessories"
+    ],
+    "description": "Signature blush-lacquered floral eau de parfum featuring natural tuberose, jasmine bud, and soft Rangoon creeper petals crafted for refined daytime elegance."
+  }
+]

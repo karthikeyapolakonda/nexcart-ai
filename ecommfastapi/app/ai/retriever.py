@@ -1,3 +1,4 @@
+import math
 import time
 from typing import Any, Literal
 
@@ -14,6 +15,10 @@ SearchMode = Literal["hybrid", "dense", "keyword"]
 
 def _vec_literal(vec: list[float]) -> str:
     return "[" + ",".join(f"{v:.7f}" for v in vec) + "]"
+
+
+def _escape_like(value: str) -> str:
+    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 
 def _product_to_dict(p: Product) -> dict[str, Any]:
@@ -54,9 +59,9 @@ async def hybrid_search_products(
     if category:
         filter_clauses.append(
             "EXISTS (SELECT 1 FROM product_category pc JOIN categories c ON c.id = pc.category_id "
-            "WHERE pc.product_id = p.id AND lower(c.name) LIKE lower(:category))"
+            "WHERE pc.product_id = p.id AND lower(c.name) LIKE lower(:category) ESCAPE '\\')"
         )
-        base_params["category"] = f"%{category.strip()}%"
+        base_params["category"] = f"%{_escape_like(category.strip())}%"
     if min_price is not None:
         filter_clauses.append("p.price >= :min_price")
         base_params["min_price"] = float(min_price)
@@ -76,7 +81,7 @@ async def hybrid_search_products(
         vec = query_vec if query_vec is not None else await embed_query(clean_query)
         sparse_filter = (
             (where_sql + " AND ") if where_sql else "WHERE "
-        ) + "(pe.search_vector @@ websearch_to_tsquery('english', CAST(:q AS text)) OR similarity(lower(p.title), lower(CAST(:q AS text))) > 0.16 OR lower(p.title) LIKE lower(CAST(:q_like AS text)))"
+        ) + "(pe.search_vector @@ websearch_to_tsquery('english', CAST(:q AS text)) OR similarity(lower(p.title), lower(CAST(:q AS text))) > 0.16 OR lower(p.title) LIKE lower(CAST(:q_like AS text)) ESCAPE '\\')"
         hybrid_sql = text(
             f"""
             WITH dense AS (
@@ -93,12 +98,12 @@ async def hybrid_search_products(
                 SELECT p.id,
                        COALESCE(ts_rank_cd(pe.search_vector, websearch_to_tsquery('english', CAST(:q AS text))), 0.0)
                        + 0.4 * similarity(lower(p.title), lower(CAST(:q AS text)))
-                       + CASE WHEN lower(p.title) LIKE lower(CAST(:q_like AS text)) THEN 0.25 ELSE 0.0 END AS fts_score,
+                       + CASE WHEN lower(p.title) LIKE lower(CAST(:q_like AS text)) ESCAPE '\\' THEN 0.25 ELSE 0.0 END AS fts_score,
                        ROW_NUMBER() OVER (
                            ORDER BY (
                                COALESCE(ts_rank_cd(pe.search_vector, websearch_to_tsquery('english', CAST(:q AS text))), 0.0)
                                + 0.4 * similarity(lower(p.title), lower(CAST(:q AS text)))
-                               + CASE WHEN lower(p.title) LIKE lower(CAST(:q_like AS text)) THEN 0.25 ELSE 0.0 END
+                               + CASE WHEN lower(p.title) LIKE lower(CAST(:q_like AS text)) ESCAPE '\\' THEN 0.25 ELSE 0.0 END
                            ) DESC
                        ) AS rnk
                 FROM product_embeddings pe
@@ -117,7 +122,7 @@ async def hybrid_search_products(
             **base_params,
             "qvec": _vec_literal(vec),
             "q": clean_query,
-            "q_like": f"%{clean_query}%",
+            "q_like": f"%{_escape_like(clean_query)}%",
         }
         rows = (await session.execute(hybrid_sql, h_params)).all()
         for pid, d_rnk, v_sc, s_rnk, f_sc in rows:
@@ -145,13 +150,13 @@ async def hybrid_search_products(
         if mode == "keyword":
             sparse_where = (
                 (where_sql + " AND ") if where_sql else "WHERE "
-            ) + "(pe.search_vector @@ websearch_to_tsquery('english', CAST(:q AS text)) OR similarity(lower(p.title), lower(CAST(:q AS text))) > 0.16 OR lower(p.title) LIKE lower(CAST(:q_like AS text)))"
+            ) + "(pe.search_vector @@ websearch_to_tsquery('english', CAST(:q AS text)) OR similarity(lower(p.title), lower(CAST(:q AS text))) > 0.16 OR lower(p.title) LIKE lower(CAST(:q_like AS text)) ESCAPE '\\')"
             sparse_sql = text(
                 f"""
                 SELECT p.id,
                        COALESCE(ts_rank_cd(pe.search_vector, websearch_to_tsquery('english', CAST(:q AS text))), 0.0)
                        + 0.4 * similarity(lower(p.title), lower(CAST(:q AS text)))
-                       + CASE WHEN lower(p.title) LIKE lower(CAST(:q_like AS text)) THEN 0.25 ELSE 0.0 END AS fts_score
+                       + CASE WHEN lower(p.title) LIKE lower(CAST(:q_like AS text)) ESCAPE '\\' THEN 0.25 ELSE 0.0 END AS fts_score
                 FROM product_embeddings pe
                 JOIN products p ON p.id = pe.product_id
                 {sparse_where}
@@ -159,7 +164,7 @@ async def hybrid_search_products(
                 LIMIT :cand_limit
                 """
             )
-            rows = (await session.execute(sparse_sql, {**base_params, "q": clean_query, "q_like": f"%{clean_query}%"})).all()
+            rows = (await session.execute(sparse_sql, {**base_params, "q": clean_query, "q_like": f"%{_escape_like(clean_query)}%"})).all()
             for rank, (pid, score) in enumerate(rows, start=1):
                 sparse_ranks[int(pid)] = (rank, float(score or 0.0))
 
@@ -251,44 +256,90 @@ async def hybrid_search_policies(
     dense_ranks: dict[int, tuple[int, float]] = {}
     sparse_ranks: dict[int, tuple[int, float]] = {}
 
-    if mode in ("hybrid", "dense"):
+    if mode == "hybrid":
+        # Single-CTE fusion eliminates an extra cloud DB roundtrip vs separate dense + sparse calls
         vec = query_vec if query_vec is not None else await embed_query(clean_query)
         rows = (
             await session.execute(
                 text(
                     """
-                    SELECT id, (1 - (embedding <=> CAST(:qvec AS vector))) AS vector_score
-                    FROM knowledge_chunks
-                    ORDER BY embedding <=> CAST(:qvec AS vector) ASC
-                    LIMIT :cand_limit
+                    WITH dense AS (
+                        SELECT id,
+                               (1 - (embedding <=> CAST(:qvec AS vector))) AS vector_score,
+                               ROW_NUMBER() OVER (ORDER BY embedding <=> CAST(:qvec AS vector) ASC) AS rnk
+                        FROM knowledge_chunks
+                        ORDER BY embedding <=> CAST(:qvec AS vector) ASC
+                        LIMIT :cand_limit
+                    ),
+                    sparse AS (
+                        SELECT id,
+                               COALESCE(ts_rank_cd(search_vector, websearch_to_tsquery('english', CAST(:q AS text))), 0.0)
+                               + 0.3 * similarity(lower(section || ' ' || content), lower(CAST(:q AS text))) AS fts_score,
+                               ROW_NUMBER() OVER (
+                                   ORDER BY (
+                                       COALESCE(ts_rank_cd(search_vector, websearch_to_tsquery('english', CAST(:q AS text))), 0.0)
+                                       + 0.3 * similarity(lower(section || ' ' || content), lower(CAST(:q AS text)))
+                                   ) DESC
+                               ) AS rnk
+                        FROM knowledge_chunks
+                        WHERE search_vector @@ websearch_to_tsquery('english', CAST(:q AS text))
+                           OR similarity(lower(section || ' ' || title), lower(CAST(:q AS text))) > 0.14
+                        LIMIT :cand_limit
+                    )
+                    SELECT COALESCE(d.id, s.id) AS id,
+                           d.rnk AS d_rnk, COALESCE(d.vector_score, 0.0) AS vector_score,
+                           s.rnk AS s_rnk, COALESCE(s.fts_score, 0.0) AS fts_score
+                    FROM dense d
+                    FULL OUTER JOIN sparse s ON s.id = d.id
                     """
                 ),
-                {"qvec": _vec_literal(vec), "cand_limit": cand_limit},
+                {"qvec": _vec_literal(vec), "q": clean_query, "cand_limit": cand_limit},
             )
         ).all()
-        for rank, (cid, score) in enumerate(rows, start=1):
-            dense_ranks[int(cid)] = (rank, float(score or 0.0))
+        for cid, d_rnk, v_sc, s_rnk, f_sc in rows:
+            if d_rnk is not None:
+                dense_ranks[int(cid)] = (int(d_rnk), float(v_sc or 0.0))
+            if s_rnk is not None:
+                sparse_ranks[int(cid)] = (int(s_rnk), float(f_sc or 0.0))
+    else:
+        if mode == "dense":
+            vec = query_vec if query_vec is not None else await embed_query(clean_query)
+            rows = (
+                await session.execute(
+                    text(
+                        """
+                        SELECT id, (1 - (embedding <=> CAST(:qvec AS vector))) AS vector_score
+                        FROM knowledge_chunks
+                        ORDER BY embedding <=> CAST(:qvec AS vector) ASC
+                        LIMIT :cand_limit
+                        """
+                    ),
+                    {"qvec": _vec_literal(vec), "cand_limit": cand_limit},
+                )
+            ).all()
+            for rank, (cid, score) in enumerate(rows, start=1):
+                dense_ranks[int(cid)] = (rank, float(score or 0.0))
 
-    if mode in ("hybrid", "keyword"):
-        rows = (
-            await session.execute(
-                text(
-                    """
-                    SELECT id,
-                           COALESCE(ts_rank_cd(search_vector, websearch_to_tsquery('english', CAST(:q AS text))), 0.0)
-                           + 0.3 * similarity(lower(section || ' ' || content), lower(CAST(:q AS text))) AS fts_score
-                    FROM knowledge_chunks
-                    WHERE search_vector @@ websearch_to_tsquery('english', CAST(:q AS text))
-                       OR similarity(lower(section || ' ' || title), lower(CAST(:q AS text))) > 0.14
-                    ORDER BY fts_score DESC
-                    LIMIT :cand_limit
-                    """
-                ),
-                {"q": clean_query, "cand_limit": cand_limit},
-            )
-        ).all()
-        for rank, (cid, score) in enumerate(rows, start=1):
-            sparse_ranks[int(cid)] = (rank, float(score or 0.0))
+        if mode == "keyword":
+            rows = (
+                await session.execute(
+                    text(
+                        """
+                        SELECT id,
+                               COALESCE(ts_rank_cd(search_vector, websearch_to_tsquery('english', CAST(:q AS text))), 0.0)
+                               + 0.3 * similarity(lower(section || ' ' || content), lower(CAST(:q AS text))) AS fts_score
+                        FROM knowledge_chunks
+                        WHERE search_vector @@ websearch_to_tsquery('english', CAST(:q AS text))
+                           OR similarity(lower(section || ' ' || title), lower(CAST(:q AS text))) > 0.14
+                        ORDER BY fts_score DESC
+                        LIMIT :cand_limit
+                        """
+                    ),
+                    {"q": clean_query, "cand_limit": cand_limit},
+                )
+            ).all()
+            for rank, (cid, score) in enumerate(rows, start=1):
+                sparse_ranks[int(cid)] = (rank, float(score or 0.0))
 
     all_ids = set(dense_ranks.keys()) | set(sparse_ranks.keys())
     if not all_ids:
@@ -408,6 +459,17 @@ async def build_budget_bundle(
     max_items: int = 4,
 ) -> dict[str, Any]:
     """Select a diverse, high-relevance in-stock bundle whose total fits within max_total_budget."""
+    if not math.isfinite(max_total_budget) or max_total_budget <= 0:
+        return {
+            "use_case": use_case,
+            "max_budget": 0.0,
+            "total_price": 0.0,
+            "remaining_budget": 0.0,
+            "free_shipping_eligible": False,
+            "items": [],
+            "latency_ms": 0,
+        }
+
     candidates, latency_ms = await hybrid_search_products(
         session=session,
         query=use_case,

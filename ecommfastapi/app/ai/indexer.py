@@ -163,10 +163,12 @@ async def reindex_all(session: AsyncSession, force: bool = False) -> dict:
     existing_kb_hashes = {row[0] for row in existing_kb_rows.all()}
 
     to_embed_kb: list[tuple[int, dict, str, str]] = []
+    desired_kb_hashes: set[str] = set()
     policies_skipped = 0
     for idx, doc in enumerate(POLICY_DOCUMENTS):
         full_text = f"{doc['title']} - {doc['section']}\n{doc['content']}"
         chash = _sha256(f"{ai_settings.gemini_embedding_model}|{full_text}")
+        desired_kb_hashes.add(chash)
         if not force and chash in existing_kb_hashes:
             policies_skipped += 1
         else:
@@ -215,6 +217,17 @@ async def reindex_all(session: AsyncSession, force: bool = False) -> dict:
             )
         await session.commit()
 
+    # Prune orphaned policy chunks no longer present in POLICY_DOCUMENTS (avoids zombie RAG chunks)
+    stale_hashes = existing_kb_hashes - desired_kb_hashes
+    policies_pruned = 0
+    if stale_hashes:
+        del_res = await session.execute(
+            text("DELETE FROM knowledge_chunks WHERE content_hash = ANY(:hashes)"),
+            {"hashes": list(stale_hashes)},
+        )
+        policies_pruned = int(del_res.rowcount or 0)
+        await session.commit()
+
     elapsed_ms = int((time.perf_counter() - t0) * 1000)
     return {
         "products_total": len(products),
@@ -223,6 +236,7 @@ async def reindex_all(session: AsyncSession, force: bool = False) -> dict:
         "policies_total": len(POLICY_DOCUMENTS),
         "policies_embedded": len(to_embed_kb),
         "policies_skipped": policies_skipped,
+        "policies_pruned": policies_pruned,
         "elapsed_ms": elapsed_ms,
         "embedding_model": ai_settings.gemini_embedding_model,
         "dimensions": ai_settings.gemini_embedding_dim,

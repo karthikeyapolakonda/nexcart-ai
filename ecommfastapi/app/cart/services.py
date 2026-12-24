@@ -46,18 +46,24 @@ async def add_to_cart(
     data: CartItemCreate,
     user_id: int
 ):
-  product = await session.get(Product, data.product_id)
+  if data.quantity <= 0:
+    raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Quantity must be greater than zero")
+
+  prod_stmt = select(Product).where(Product.id == data.product_id).with_for_update()
+  product = (await session.execute(prod_stmt)).scalar_one_or_none()
   if not product:
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found")
-  if product.stock_quantity < data.quantity:
-    raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Insufficient stock")
   
   stmt = select(CartItem).where(CartItem.user_id == user_id, CartItem.product_id == data.product_id)
   result = await session.execute(stmt)
   item = result.scalar_one_or_none()
 
+  target_qty = (item.quantity + data.quantity) if item else data.quantity
+  if product.stock_quantity < target_qty:
+    raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Insufficient stock")
+
   if item:
-    item.quantity += data.quantity
+    item.quantity = target_qty
     item.price = product.price
   else:
     item = CartItem(

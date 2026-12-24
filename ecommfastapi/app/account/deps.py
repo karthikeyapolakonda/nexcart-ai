@@ -30,7 +30,15 @@ async def get_current_user(session: SessionDep, request: Request):
             detail="Invalid token",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    stmt = select(User).where(User.id == int(user_id))
+    try:
+        uid = int(user_id)
+    except (TypeError, ValueError):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid token subject",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    stmt = select(User).where(User.id == uid)
     result = await session.scalars(stmt)
     user = result.first()
     if not user:

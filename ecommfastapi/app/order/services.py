@@ -15,8 +15,13 @@ async def checkout(
     user_id: int,
     payment_data: PaymentCreate
 ) -> Order:
-  # Fetch all cart items for the user, locking rows for update (to prevent race conditions)
-  stmt = select(CartItem).where(CartItem.user_id == user_id).options(selectinload(CartItem.product)).with_for_update()
+  # Fetch all cart items for the user, locking cart rows for update
+  stmt = (
+      select(CartItem)
+      .where(CartItem.user_id == user_id)
+      .order_by(CartItem.product_id.asc())
+      .with_for_update()
+  )
 
   result = await session.execute(stmt)
   cart_items = result.scalars().all()
@@ -24,6 +29,16 @@ async def checkout(
   # If no items found, cart is empty → checkout not possible
   if not cart_items:
     raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Cart is empty")
+
+  # Lock Product rows in deterministic product_id order to prevent oversell races & deadlocks
+  product_ids = sorted({item.product_id for item in cart_items})
+  locked_products_res = await session.execute(
+      select(Product)
+      .where(Product.id.in_(product_ids))
+      .order_by(Product.id.asc())
+      .with_for_update()
+  )
+  locked_products = {p.id: p for p in locked_products_res.scalars().all()}
   
   # Track total cost
   total_price = Decimal("0.0")  
@@ -32,17 +47,23 @@ async def checkout(
 
   # Validate each cart item
   for item in cart_items:
-    if not item.product:
-      # Skip if product no longer exists (rare case)
-      continue
+    product = locked_products.get(item.product_id)
+    if not product:
+      raise HTTPException(
+          status_code=status.HTTP_400_BAD_REQUEST,
+          detail=f"Product #{item.product_id} is no longer available",
+      )
 
-    # Check stock availability
-    if item.product.stock_quantity < item.quantity:
-      raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=f"Insufficient stock")
+    if item.quantity <= 0:
+      raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid cart item quantity")
+
+    # Check stock availability under row lock
+    if product.stock_quantity < item.quantity:
+      raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Insufficient stock")
     
-    # Ensure price consistency (prevents price manipulation on frontend)
-    if item.product.price != item.price:
-      raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=f"Price mismatch")
+    # Ensure price consistency using Decimal (prevents float precision bugs & price tampering)
+    if abs(Decimal(str(product.price)) - Decimal(str(item.price))) > Decimal("0.01"):
+      raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Price mismatch")
     
     # Add to total price (Decimal used to prevent floating point errors)
     total_price += Decimal(str(item.price)) * item.quantity
@@ -53,6 +74,9 @@ async def checkout(
       quantity = item.quantity,
       price = item.price
     ))
+
+  if not order_items:
+    raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Cart has no valid items")
 
   # Check that payment amount matches cart total (allowing 0.01 difference due to float precision)
   if abs(total_price - Decimal(str(payment_data.amount))) > Decimal("0.01"):
@@ -73,7 +97,7 @@ async def checkout(
   # Ensure order.id is generated before creating payment
   await session.flush()
 
-  # Process payment
+  # Process payment (flushes only — does NOT commit prematurely!)
   payment = await create_payment(
     session = session,
     data = payment_data,
@@ -81,7 +105,7 @@ async def checkout(
     order_id=order.id
   )
 
-  # If payment fails, rollback transaction and abort checkout
+  # If payment fails, rollback transaction and abort checkout atomically
   if not payment.is_paid:
     await session.rollback()
     raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Payment failed")
@@ -97,20 +121,21 @@ async def checkout(
   )
   session.add(shipping_status)
 
-  # Add order items to DB and update product stock
+  # Add order items to DB and update product stock under the already-held row locks
   for oi in order_items:
     oi.order_id = order.id
     session.add(oi)
-    # Reduce stock quantity for each product
-    product = await session.get(Product, oi.product_id)
-    if product:
-      product.stock_quantity -= oi.quantity
+    product = locked_products[oi.product_id]
+    if product.stock_quantity < oi.quantity:
+      await session.rollback()
+      raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Insufficient stock")
+    product.stock_quantity -= oi.quantity
 
   # Clear the user's cart
   for item in cart_items:
     await session.delete(item)
 
-  # Commit all changes to the database
+  # Commit all changes atomically
   await session.commit()
   await session.refresh(order)
 
@@ -119,7 +144,7 @@ async def checkout(
     select(Order)
     .where(Order.id == order.id)
     .options(
-      selectinload(Order.orderitems),
+      selectinload(Order.orderitems).selectinload(OrderItem.product),
       selectinload(Order.shipping_address),
       selectinload(Order.shipping_status),
       )
@@ -131,9 +156,11 @@ async def checkout(
 async def get_placed_order_for_user(session: AsyncSession, user_id: int):
   stmt = (select(Order)
           .where(Order.user_id == user_id)
+          .order_by(Order.created_at.desc())
           .options(
-            selectinload(Order.orderitems),
-            selectinload(Order.orderitems).selectinload(OrderItem.product))
+            selectinload(Order.orderitems).selectinload(OrderItem.product),
+            selectinload(Order.shipping_address),
+            selectinload(Order.shipping_status))
           )
   result = await session.execute(stmt)
   return result.scalars().all()
@@ -145,7 +172,10 @@ async def get_order_by_id(
 ):
   stmt = (select(Order)
           .where(Order.id == order_id, Order.user_id == user_id)
-          .options(selectinload(Order.orderitems)))
+          .options(
+            selectinload(Order.orderitems).selectinload(OrderItem.product),
+            selectinload(Order.shipping_address),
+            selectinload(Order.shipping_status)))
   result = await session.execute(stmt)
   return result.scalar_one_or_none()
 
@@ -162,6 +192,20 @@ async def cancel_order(
   if not order.shipping_status or order.shipping_status.status != ShippingStatusEnum.pending:
     raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Only orders with pending shipping status can be cancelled")
   
+  # Restore product inventory atomically under row lock in deterministic order
+  product_ids = sorted({oi.product_id for oi in order.orderitems if oi.product_id is not None})
+  if product_ids:
+    locked_res = await session.execute(
+        select(Product)
+        .where(Product.id.in_(product_ids))
+        .order_by(Product.id.asc())
+        .with_for_update()
+    )
+    locked_products = {p.id: p for p in locked_res.scalars().all()}
+    for oi in order.orderitems:
+      if oi.product_id is not None and oi.product_id in locked_products:
+        locked_products[oi.product_id].stock_quantity += oi.quantity
+
   order.status = OrderStatusEnum.cancelled
   order.shipping_status.status = ShippingStatusEnum.cancelled
   await session.commit()

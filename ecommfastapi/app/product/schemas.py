@@ -45,8 +45,8 @@ class PaginatedProductOut(BaseModel):
 class ProductUpdate(BaseModel):
     title : str | None = None
     description : str | None = None
-    price : float | None = None
-    stock_quantity : int | None = None
+    price : float | None = Field(default=None, gt=0)
+    stock_quantity : int | None = Field(default=None, ge=0)
     image_url : str | None = None
     category_ids: list[int] | None = None
     model_config = {

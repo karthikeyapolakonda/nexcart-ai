@@ -15,7 +15,7 @@ async def product_create(
   description: str | None = Form(None),
   price: float = Form(...), 
   stock_quantity: int = Form(...), 
-  category_ids: Annotated[list[int], Form()] = [],
+  category_ids: Annotated[list[int] | None, Form()] = None,
   image_url: UploadFile | None = File(None), 
   admin_user: User = Depends(require_admin)
   ):
@@ -43,8 +43,8 @@ async def products_search(
   categories: list[str] | None = Query(default=None),
   title: str | None = Query(None),
   description: str | None = Query(None),
-  min_price: float | None = Query(None),
-  max_price: float | None = Query(None),
+  min_price: float | None = Query(None, ge=0),
+  max_price: float | None = Query(None, ge=0),
   limit: int = Query(default=5, ge=1, le=100),
   page: int = Query(default=1, ge=1)
 ):

@@ -89,6 +89,8 @@ async def refresh_token(session: SessionDep, request: Request):
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or expired refresh token",
         )
+    # Single-use refresh token rotation: revoke the presented token before issuing a new pair
+    await revoke_refresh_token(session, token)
     tokens = await create_tokens(session, user)
     response = JSONResponse(content={"message": "Token refreshed successfully"})
     _set_auth_cookies(response, tokens)

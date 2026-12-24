@@ -264,7 +264,7 @@ export default function Navbar() {
                   className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-800 transition hover:bg-slate-50"
                 >
                   <User className="h-3.5 w-3.5" />
-                  {user.is_admin ? "Admin" : "Account"}
+                  {user.is_admin ? "Dashboard" : "Account"}
                 </Link>
                 <button
                   type="button"

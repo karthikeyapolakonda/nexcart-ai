@@ -1,6 +1,7 @@
 import asyncio
 import logging
 import math
+import threading
 import time
 from typing import Any
 
@@ -44,6 +45,10 @@ def _embed_sync(text: str, task_type: str) -> list[float]:
                 ),
             )
             values = list(resp.embeddings[0].values)
+            if len(values) != ai_settings.gemini_embedding_dim:
+                raise ValueError(
+                    f"Unexpected embedding dimension {len(values)} (expected {ai_settings.gemini_embedding_dim})"
+                )
             return _l2_normalize(values)
         except Exception as exc:
             last_err = exc
@@ -147,11 +152,14 @@ async def stream_generate_text(
 
     loop = asyncio.get_running_loop()
     queue: asyncio.Queue = asyncio.Queue()
+    cancel_event = threading.Event()
 
     def _producer() -> None:
         client = get_genai_client()
         last_err: Exception | None = None
         for idx, model_name in enumerate(models):
+            if cancel_event.is_set():
+                return
             emitted_any = False
             prompt_tokens = 0
             output_tokens = 0
@@ -162,6 +170,8 @@ async def stream_generate_text(
                     config=config,
                 )
                 for chunk in stream:
+                    if cancel_event.is_set():
+                        return
                     usage = getattr(chunk, "usage_metadata", None)
                     if usage:
                         prompt_tokens = max(prompt_tokens, getattr(usage, "prompt_token_count", 0) or 0)
@@ -201,4 +211,5 @@ async def stream_generate_text(
             elif kind == "error":
                 raise RuntimeError(f"Gemini streaming failed: {text}")
     finally:
+        cancel_event.set()
         await asyncio.wrap_future(task)

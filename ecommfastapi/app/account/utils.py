@@ -80,7 +80,10 @@ def verify_email_token_and_get_user_id(token: str, token_type: str):
   payload = decode_token(token)
   if not payload or payload.get("type") != token_type:
     return None
-  return int(payload.get("sub"))
+  try:
+    return int(payload.get("sub"))
+  except (TypeError, ValueError):
+    return None
 
 async def get_user_by_email(session: AsyncSession, email:str):
   stmt = select(User).where(User.email == email)

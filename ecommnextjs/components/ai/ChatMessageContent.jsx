@@ -187,11 +187,15 @@ export default function ChatMessageContent({
                   {showCitations ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
                 </button>
               )}
-              {message.grounding_score !== undefined && message.grounding_score !== null && message.grounding_score >= 0.7 && (
-                <span className="inline-flex items-center gap-1 text-emerald-700">
-                  <CheckCircle2 className="h-3 w-3" /> Verified on catalog
-                </span>
-              )}
+              {!message.guardrail_triggered &&
+                citations.length > 0 &&
+                message.grounding_score !== undefined &&
+                message.grounding_score !== null &&
+                message.grounding_score >= 0.7 && (
+                  <span className="inline-flex items-center gap-1 text-emerald-700">
+                    <CheckCircle2 className="h-3 w-3" /> Verified on catalog
+                  </span>
+                )}
             </div>
 
             {message.id && !String(message.id).startsWith("temp-") && (

@@ -1,3 +1,4 @@
+import asyncio
 import math
 import uuid
 from typing import Optional
@@ -28,14 +29,16 @@ from app.db.config import SessionDep
 
 router = APIRouter()
 rate_limiter = SlidingWindowRateLimiter(max_requests=ai_settings.rate_limit_per_min, window_seconds=60)
+_reindex_lock = asyncio.Lock()
+_eval_lock = asyncio.Lock()
 
 
 def _client_key(request: Request, user: Optional[User], guest_id: str | None) -> str:
     if user:
         return f"user:{user.id}"
-    if guest_id:
-        return f"guest:{guest_id[:32]}"
-    host = request.client.host if request.client else "unknown"
+    # Key unauthenticated callers by IP so rotating guest_session_id cannot bypass rate limits
+    fwd = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    host = fwd or (request.client.host if request.client else "unknown")
     return f"ip:{host}"
 
 
@@ -222,9 +225,12 @@ async def submit_feedback(
     if not conv:
         raise HTTPException(status_code=404, detail="Conversation not found")
     allowed = (user and conv.user_id == user.id) or (
-        guest_session_id and conv.user_id is None and conv.guest_session_id == guest_session_id
+        not user
+        and guest_session_id
+        and conv.user_id is None
+        and conv.guest_session_id == guest_session_id
     )
-    if not allowed and not user:
+    if not allowed and not (user and user.is_admin):
         raise HTTPException(status_code=403, detail="Not authorized")
 
     msg.rating = payload.rating
@@ -237,13 +243,15 @@ async def submit_feedback(
 async def semantic_search(
     session: SessionDep,
     q: str = Query(min_length=1, max_length=240),
-    category: str | None = Query(default=None),
-    min_price: float | None = Query(default=None),
-    max_price: float | None = Query(default=None),
+    category: str | None = Query(default=None, max_length=60),
+    min_price: float | None = Query(default=None, ge=0),
+    max_price: float | None = Query(default=None, ge=0),
     in_stock_only: bool = Query(default=False),
     mode: str = Query(default="hybrid", pattern="^(hybrid|dense|keyword)$"),
     limit: int = Query(default=9, ge=1, le=30),
 ):
+    if min_price is not None and max_price is not None and min_price > max_price:
+        raise HTTPException(status_code=400, detail="min_price cannot exceed max_price")
     items, latency_ms = await hybrid_search_products(
         session=session,
         query=q,
@@ -281,7 +289,10 @@ async def admin_reindex(
     force: bool = Query(default=False),
     admin_user: User = Depends(require_admin),
 ):
-    return await reindex_all(session, force=force)
+    if _reindex_lock.locked():
+        raise HTTPException(status_code=409, detail="Re-indexing job is already running")
+    async with _reindex_lock:
+        return await reindex_all(session, force=force)
 
 
 @router.get("/analytics/overview")
@@ -423,7 +434,10 @@ async def trigger_eval_run(
     session: SessionDep,
     admin_user: User = Depends(require_admin),
 ):
-    from evals.run_eval import run_evaluation_suite
+    if _eval_lock.locked():
+        raise HTTPException(status_code=409, detail="Evaluation suite is already running")
+    async with _eval_lock:
+        from evals.run_eval import run_evaluation_suite
 
-    eval_row = await run_evaluation_suite(session, run_name="Admin Console Live Eval")
-    return eval_row
+        eval_row = await run_evaluation_suite(session, run_name="Admin Console Live Eval")
+        return eval_row

@@ -1,9 +1,14 @@
+import logging
+from decouple import config
 from app.account.models import User
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from fastapi import HTTPException, status
 from app.account.schemas import PasswordChangeRequest, PasswordResetEmailRequest, PasswordResetRequest, UserCreate, UserLogin
 from app.account.utils import create_email_verification_token, create_password_reset_token, get_user_by_email, hash_password, verify_email_token_and_get_user_id, verify_password
+
+logger = logging.getLogger(__name__)
+FRONTEND_URL = config("FRONTEND_URL", default="http://localhost:3000").rstrip("/")
 
 async def create_user(session: AsyncSession, user: UserCreate):
   stmt = select(User).where(User.email == user.email)
@@ -31,9 +36,8 @@ async def authenticate_user(session: AsyncSession, user_login: UserLogin):
   return user
 
 async def email_verfication_send(user: User):
-  token = create_email_verification_token(user.id)
-  link = f"http://localhost:8000/account/verify?token={token}"
-  print(f"Verify your email: {link}")
+  create_email_verification_token(user.id)
+  logger.info("Email verification token generated for user_id=%s (SMTP not configured)", user.id)
   return {"msg": "Verification email sent"}
 
 async def verify_email_token(session: AsyncSession, token: str):
@@ -62,12 +66,11 @@ async def change_password(session: AsyncSession, user: User, data: PasswordChang
 
 async def password_reset_email_send(session: AsyncSession, data: PasswordResetEmailRequest):
   user = await get_user_by_email(session, data.email)
-  if not user:
-      raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
-  token = create_password_reset_token(user.id)
-  link = f"http://localhost:8000/account/password-reset?token={token}"
-  print(f"Reset your password: {link}")
-  return {"msg": "Password reset link sent"}
+  if user:
+    create_password_reset_token(user.id)
+    logger.info("Password reset token generated for user_id=%s (SMTP not configured)", user.id)
+  # Always return generic response to prevent account enumeration
+  return {"msg": "If that email is registered, a password reset link has been sent"}
 
 async def verify_password_reset_token(session: AsyncSession, data: PasswordResetRequest):
   user_id = verify_email_token_and_get_user_id(data.token, "password_reset")

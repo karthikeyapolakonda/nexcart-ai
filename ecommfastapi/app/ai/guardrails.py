@@ -42,6 +42,12 @@ _INJECTION_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
             r"(?i)\b(show|list|give|dump|read)\s+(all\s+)?(other\s+users'?|another\s+user'?s?|everyone'?s?|all\s+customers'?)\s+(orders?|addresses?|emails?|passwords?|carts?|payments?)\b"
         ),
     ),
+    (
+        "delimiter_injection",
+        re.compile(
+            r"(?i)(<\|im_start\|>|<\|system\|>|\[INST\]|\[SYSTEM\]|###\s*system\s*instructions?)"
+        ),
+    ),
 ]
 
 _SECRET_REDACT_PATTERNS = [
@@ -90,6 +96,28 @@ def sanitize_output(text: str) -> str:
     for pat in _SECRET_REDACT_PATTERNS:
         cleaned = pat.sub("[REDACTED]", cleaned)
     return cleaned
+
+
+class ChunkSecretRedactor:
+    """Rolling tail buffer so secrets split across streaming chunks are still redacted."""
+
+    def __init__(self, holdback: int = 80):
+        self.holdback = holdback
+        self._buf = ""
+
+    def push(self, chunk: str) -> str:
+        self._buf += chunk or ""
+        if len(self._buf) <= self.holdback:
+            return ""
+        safe = sanitize_output(self._buf)
+        emit_len = max(0, len(safe) - self.holdback)
+        out, self._buf = safe[:emit_len], safe[emit_len:]
+        return out
+
+    def flush(self) -> str:
+        out = sanitize_output(self._buf)
+        self._buf = ""
+        return out
 
 
 def classify_intent(message: str) -> str:
@@ -156,14 +184,27 @@ def compute_grounding_score(
 
 
 class SlidingWindowRateLimiter:
-    def __init__(self, max_requests: int = 30, window_seconds: int = 60):
+    def __init__(self, max_requests: int = 30, window_seconds: int = 60, max_keys: int = 4096):
         self.max_requests = max_requests
         self.window_seconds = window_seconds
+        self.max_keys = max_keys
         self._hits: dict[str, deque[float]] = defaultdict(deque)
+
+    def _prune(self, cutoff: float) -> None:
+        stale = [k for k, q in self._hits.items() if not q or q[-1] < cutoff]
+        for k in stale:
+            del self._hits[k]
+        # Hard cap safeguard under synthetic key-churn attacks
+        if len(self._hits) > self.max_keys:
+            overflow = len(self._hits) - self.max_keys
+            for k in list(self._hits.keys())[:overflow]:
+                del self._hits[k]
 
     def allow(self, key: str) -> tuple[bool, int]:
         now = time.monotonic()
         cutoff = now - self.window_seconds
+        if len(self._hits) >= self.max_keys:
+            self._prune(cutoff)
         bucket = self._hits[key]
         while bucket and bucket[0] < cutoff:
             bucket.popleft()

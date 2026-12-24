@@ -4,7 +4,7 @@ from typing import Literal
 from app.payment.models import PaymentGatewayEnum
 
 class PaymentCreate(BaseModel):
-  amount: int
+  amount: int = Field(gt=0)
   shipping_address_id: int
   gateway: Literal["mock", "razorpay"] = Field(default="mock")
   simulate_success: bool | None = None

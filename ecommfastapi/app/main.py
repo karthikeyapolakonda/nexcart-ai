@@ -3,6 +3,7 @@ from pathlib import Path
 
 from decouple import config
 from fastapi import FastAPI, Response
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
@@ -56,6 +57,15 @@ app.add_middleware(
 )
 
 
+@app.middleware("http")
+async def add_security_headers(request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    return response
+
+
 @app.get("/")
 def root():
     return {
@@ -90,14 +100,16 @@ async def health():
     except Exception:
         db_ok = False
 
-    return {
-        "status": "healthy" if db_ok else "degraded",
-        "service": "nexcart-ecommerce-ai-backend",
-        "database": "connected" if db_ok else "unreachable",
-        "pgvector": pgvector_version or "not_installed",
-        "gemini_configured": bool(ai_settings.gemini_api_key),
-        "model": ai_settings.gemini_model,
-    }
+    return JSONResponse(
+        status_code=200 if db_ok else 503,
+        content={
+            "status": "healthy" if db_ok else "degraded",
+            "service": "nexcart-ecommerce-ai-backend",
+            "database": "connected" if db_ok else "unreachable",
+            "pgvector": pgvector_version or "not_installed",
+            "gemini_configured": bool(ai_settings.gemini_api_key),
+        },
+    )
 
 
 @app.head("/health", include_in_schema=False)
