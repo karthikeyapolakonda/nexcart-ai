@@ -1,41 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["cle1"],
-  "services": {
-    "frontend": {
-      "root": "ecommnextjs",
-      "framework": "nextjs",
-      "bindings": [
-        {
-          "type": "service",
-          "service": "backend",
-          "format": "url",
-          "env": "BACKEND_INTERNAL_URL"
-        }
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" }
       ]
     },
-    "backend": {
-      "root": "ecommfastapi",
-      "framework": "fastapi",
-      "entrypoint": "app/main.py",
-      "functions": {
-        "app/main.py": {
-          "maxDuration": 120,
-          "excludeFiles": "{venv/**,.venv/**,__pycache__/**,**/*.pyc,.env,.env.*,media/uploads/**}"
-        }
-      }
-    }
-  },
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": { "service": "backend" } },
-    { "source": "/media/(.*)", "destination": { "service": "backend" } },
-    { "source": "/health", "destination": { "service": "backend" } },
-    { "source": "/docs(.*)", "destination": { "service": "backend" } },
-    { "source": "/openapi.json", "destination": { "service": "backend" } },
-    { "source": "/redoc(.*)", "destination": { "service": "backend" } },
-    { "source": "/(.*)", "destination": { "service": "frontend" } }
-  ],
-  "headers": [
     {
       "source": "/(.*)",
       "headers": [
