@@ -1,0 +1,198 @@
+{
+  "version": "1.0",
+  "purpose": "Held-out 24-query hard product retrieval test set (disjoint from golden_dataset_v2.json and ood_validation_dataset.json) for verifying RRF tuning / query-adaptive fusion generalizes without overfitting.",
+  "product_cases": [
+    {
+      "id": "HT01",
+      "query": "neckband lime yellow fast charge",
+      "expected_slugs": [
+        "velvetstitch-xl-desk-mat"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "HT02",
+      "query": "braided cable Qi pad nightstand",
+      "expected_slugs": [
+        "orbit-magsafe-3in1-stand"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "HT03",
+      "query": "sierra blue triple camera 3x optical zoom",
+      "expected_slugs": [
+        "snapframe-compact-mirrorless-camera"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "HT04",
+      "query": "prism black IP68 ultrasonic fingerprint phone",
+      "expected_slugs": [
+        "thunderbolt-4k-webcam"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "HT05",
+      "query": "curved infinity midnight black smartphone",
+      "expected_slugs": [
+        "galaxy-edge-s8-plus"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "HT06",
+      "query": "space silver 50W flash charging 5G phone",
+      "expected_slugs": [
+        "zenith-f19-pro-plus-5g"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "HT07",
+      "query": "jubilee fluted two tone watch charcoal",
+      "expected_slugs": [
+        "aurum-fluted-steel-watch"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "HT08",
+      "query": "integrated bracelet slate dial steel watch",
+      "expected_slugs": [
+        "ingenieur-steel-automatic-watch"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "HT09",
+      "query": "midnight blue dial brushed gold link watch",
+      "expected_slugs": [
+        "aurelia-gold-mesh-watch"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "HT10",
+      "query": "cobalt pebbled faux leather tote bag",
+      "expected_slugs": [
+        "azure-structured-handbag"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "HT11",
+      "query": "stud outsole forest green field cleats",
+      "expected_slugs": [
+        "velocity-knit-cleat-shoes"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "HT12",
+      "query": "leather off white sneaker red chevron",
+      "expected_slugs": [
+        "cloudstride-crimson-sneakers"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "HT13",
+      "query": "broadcast twin leg fluid pan tilt tripod",
+      "expected_slugs": [
+        "echosense-smart-indoor-camera"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "HT14",
+      "query": "pleated amber bedside reading lamp",
+      "expected_slugs": [
+        "lumos-smart-desk-lamp"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "HT15",
+      "query": "360 degree hinge touchscreen aluminum laptop",
+      "expected_slugs": [
+        "flexbook-yoga-2in1-laptop"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "HT16",
+      "query": "16GB unified memory 512GB NVMe 14 inch laptop",
+      "expected_slugs": [
+        "folio-vegan-leather-laptop-sleeve"
+      ],
+      "type": "identifier_spec"
+    },
+    {
+      "id": "HT17",
+      "query": "tall 3:2 reading display CNC ultrabook",
+      "expected_slugs": [
+        "apexlift-aluminum-laptop-stand"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "HT18",
+      "query": "plum microfiber magnetic wireless case",
+      "expected_slugs": [
+        "magshield-plum-silicone-case"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "HT19",
+      "query": "subzero automatic bezel 100m water watch",
+      "expected_slugs": [
+        "studiobeats-monitor-headphones"
+      ],
+      "type": "partial_name"
+    },
+    {
+      "id": "HT20",
+      "query": "tuberose rangoon creeper daytime floral parfum",
+      "expected_slugs": [
+        "flora-bloom-eau-de-parfum"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "HT21",
+      "query": "snap on white wireless battery sold out",
+      "expected_slugs": [
+        "magcharge-20000mah-power-bank"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "HT22",
+      "query": "speker cosmic grey spherical smart home",
+      "expected_slugs": [
+        "sonora-mini-360-speaker"
+      ],
+      "type": "typo"
+    },
+    {
+      "id": "HT23",
+      "query": "hedset bluetooth ANC flight",
+      "expected_slugs": [
+        "aether-quietpro-anc-headphones"
+      ],
+      "type": "typo"
+    },
+    {
+      "id": "HT24",
+      "query": "massgr deep tissue percusion 480g",
+      "expected_slugs": [
+        "peakpulse-massage-gun"
+      ],
+      "type": "typo"
+    }
+  ]
+}

@@ -1,0 +1,1659 @@
+{
+  "diagnosis_4_regressions": {
+    "SE12": {
+      "query": "cozy flicker-free bedside reading glow at night",
+      "expected": [
+        "lumos-smart-desk-lamp"
+      ],
+      "baseline_hybrid_top5": [
+        "cherrywood-bedside-nightstand",
+        "lumos-smart-desk-lamp",
+        "prismglow-wifi-light-strip",
+        "dockmate-8in1-usbc-hub",
+        "soundbar-arc-compact"
+      ],
+      "dense_top5": [
+        "lumos-smart-desk-lamp",
+        "cherrywood-bedside-nightstand",
+        "prismglow-wifi-light-strip",
+        "dockmate-8in1-usbc-hub",
+        "soundbar-arc-compact"
+      ],
+      "candidates": [
+        {
+          "id": 60,
+          "slug": "cherrywood-bedside-nightstand",
+          "title": "CherryWood Bedside Nightstand",
+          "stock_quantity": 5,
+          "d_rnk": 2,
+          "vector_score": 0.6459085556323301,
+          "s_rnk": 1,
+          "fts_score": 0.08888888955116273,
+          "ts_rank": 0.0,
+          "title_sim": 0.2222222238779068,
+          "is_like": 0
+        },
+        {
+          "id": 32,
+          "slug": "lumos-smart-desk-lamp",
+          "title": "Lumos Warm Ambient Table Lamp",
+          "stock_quantity": 16,
+          "d_rnk": 1,
+          "vector_score": 0.7116662051777337,
+          "s_rnk": null,
+          "fts_score": 0.0,
+          "ts_rank": 0.0,
+          "title_sim": 0.0,
+          "is_like": 0
+        },
+        {
+          "id": 34,
+          "slug": "prismglow-wifi-light-strip",
+          "title": "HaloRing LED Studio Ring Light",
+          "stock_quantity": 24,
+          "d_rnk": 3,
+          "vector_score": 0.6379509023515768,
+          "s_rnk": null,
+          "fts_score": 0.0,
+          "ts_rank": 0.0,
+          "title_sim": 0.0,
+          "is_like": 0
+        },
+        {
+          "id": 14,
+          "slug": "dockmate-8in1-usbc-hub",
+          "title": "TabMini 8.3 Compact Tablet",
+          "stock_quantity": 15,
+          "d_rnk": 4,
+          "vector_score": 0.6301827871581615,
+          "s_rnk": null,
+          "fts_score": 0.0,
+          "ts_rank": 0.0,
+          "title_sim": 0.0,
+          "is_like": 0
+        },
+        {
+          "id": 21,
+          "slug": "soundbar-arc-compact",
+          "title": "EchoPulse 360 Fabric Speaker",
+          "stock_quantity": 17,
+          "d_rnk": 5,
+          "vector_score": 0.6134508712946374,
+          "s_rnk": null,
+          "fts_score": 0.0,
+          "ts_rank": 0.0,
+          "title_sim": 0.0,
+          "is_like": 0
+        }
+      ]
+    },
+    "SY01": {
+      "query": "noise cancelling headset for remote work",
+      "expected": [
+        "aether-quietpro-anc-headphones"
+      ],
+      "baseline_hybrid_top5": [
+        "lenscraft-travel-cable-organizer",
+        "aether-quietpro-anc-headphones",
+        "flexbook-yoga-2in1-laptop",
+        "folio-vegan-leather-laptop-sleeve",
+        "apexlift-aluminum-laptop-stand"
+      ],
+      "dense_top5": [
+        "aether-quietpro-anc-headphones",
+        "flexbook-yoga-2in1-laptop",
+        "folio-vegan-leather-laptop-sleeve",
+        "apexlift-aluminum-laptop-stand",
+        "visionwide-27-2k-ips-monitor"
+      ],
+      "candidates": [
+        {
+          "id": 27,
+          "slug": "lenscraft-travel-cable-organizer",
+          "title": "NoirCraft Structured Work Tote",
+          "stock_quantity": 14,
+          "d_rnk": 10,
+          "vector_score": 0.5766405039024506,
+          "s_rnk": 1,
+          "fts_score": 0.06451612710952759,
+          "ts_rank": 0.0,
+          "title_sim": 0.16129031777381897,
+          "is_like": 0
+        },
+        {
+          "id": 1,
+          "slug": "aether-quietpro-anc-headphones",
+          "title": "Aether QuietPro ANC Headphones",
+          "stock_quantity": 18,
+          "d_rnk": 1,
+          "vector_score": 0.677364448387493,
+          "s_rnk": null,
+          "fts_score": 0.0,
+          "ts_rank": 0.0,
+          "title_sim": 0.0,
+          "is_like": 0
+        },
+        {
+          "id": 37,
+          "slug": "flexbook-yoga-2in1-laptop",
+          "title": "FlexBook Yoga 2-in-1 Convertible",
+          "stock_quantity": 7,
+          "d_rnk": 2,
+          "vector_score": 0.5988459647733667,
+          "s_rnk": null,
+          "fts_score": 0.0,
+          "ts_rank": 0.0,
+          "title_sim": 0.0,
+          "is_like": 0
+        },
+        {
+          "id": 22,
+          "slug": "folio-vegan-leather-laptop-sleeve",
+          "title": "ProBook 14 Space Grey Laptop",
+          "stock_quantity": 6,
+          "d_rnk": 3,
+          "vector_score": 0.5930640278179656,
+          "s_rnk": null,
+          "fts_score": 0.0,
+          "ts_rank": 0.0,
+          "title_sim": 0.0,
+          "is_like": 0
+        },
+        {
+          "id": 9,
+          "slug": "apexlift-aluminum-laptop-stand",
+          "title": "MateBook Air 14 Ultrabook",
+          "stock_quantity": 10,
+          "d_rnk": 4,
+          "vector_score": 0.5884106334570242,
+          "s_rnk": null,
+          "fts_score": 0.0,
+          "ts_rank": 0.0,
+          "title_sim": 0.0,
+          "is_like": 0
+        }
+      ]
+    },
+    "TY07": {
+      "query": "bascetbal size 7 court",
+      "expected": [
+        "hooppro-court-basketball"
+      ],
+      "baseline_hybrid_top5": [
+        "trailbeam-rechargeable-headlamp",
+        "hooppro-court-basketball",
+        "aerospike-match-volleyball",
+        "aligncore-6mm-tpe-yoga-mat",
+        "grandslam-match-cricket-bat"
+      ],
+      "dense_top5": [
+        "hooppro-court-basketball",
+        "trailbeam-rechargeable-headlamp",
+        "aerospike-match-volleyball",
+        "aligncore-6mm-tpe-yoga-mat",
+        "grandslam-match-cricket-bat"
+      ],
+      "candidates": [
+        {
+          "id": 29,
+          "slug": "trailbeam-rechargeable-headlamp",
+          "title": "CourtHigh Crimson Basketball Shoes",
+          "stock_quantity": 13,
+          "d_rnk": 2,
+          "vector_score": 0.6420852733279849,
+          "s_rnk": 1,
+          "fts_score": 0.10666667222976685,
+          "ts_rank": 0.0,
+          "title_sim": 0.2666666805744171,
+          "is_like": 0
+        },
+        {
+          "id": 57,
+          "slug": "hooppro-court-basketball",
+          "title": "HoopPro Grip Match Basketball",
+          "stock_quantity": 28,
+          "d_rnk": 1,
+          "vector_score": 0.6703297292793168,
+          "s_rnk": null,
+          "fts_score": 0.0,
+          "ts_rank": 0.0,
+          "title_sim": 0.0,
+          "is_like": 0
+        },
+        {
+          "id": 58,
+          "slug": "aerospike-match-volleyball",
+          "title": "AeroSpike Soft-Touch Volleyball",
+          "stock_quantity": 25,
+          "d_rnk": 3,
+          "vector_score": 0.6111778020858765,
+          "s_rnk": null,
+          "fts_score": 0.0,
+          "ts_rank": 0.0,
+          "title_sim": 0.0,
+          "is_like": 0
+        },
+        {
+          "id": 17,
+          "slug": "aligncore-6mm-tpe-yoga-mat",
+          "title": "ProStrike Match Football",
+          "stock_quantity": 30,
+          "d_rnk": 4,
+          "vector_score": 0.5980733516128879,
+          "s_rnk": null,
+          "fts_score": 0.0,
+          "ts_rank": 0.0,
+          "title_sim": 0.0,
+          "is_like": 0
+        },
+        {
+          "id": 54,
+          "slug": "grandslam-match-cricket-bat",
+          "title": "GrandSlam English Willow Cricket Bat",
+          "stock_quantity": 9,
+          "d_rnk": 5,
+          "vector_score": 0.5921366214752197,
+          "s_rnk": null,
+          "fts_score": 0.0,
+          "ts_rank": 0.0,
+          "title_sim": 0.0,
+          "is_like": 0
+        }
+      ]
+    },
+    "NL04": {
+      "query": "looking for a sleek smart home speaker with cyan light ring",
+      "expected": [
+        "soundbar-arc-compact"
+      ],
+      "baseline_hybrid_top5": [
+        "sonora-mini-360-speaker",
+        "prismglow-wifi-light-strip",
+        "soundbar-arc-compact",
+        "lumos-smart-desk-lamp",
+        "auratemp-smart-thermostat-mug"
+      ],
+      "dense_top5": [
+        "soundbar-arc-compact",
+        "sonora-mini-360-speaker",
+        "prismglow-wifi-light-strip",
+        "lumos-smart-desk-lamp",
+        "auratemp-smart-thermostat-mug"
+      ],
+      "candidates": [
+        {
+          "id": 3,
+          "slug": "sonora-mini-360-speaker",
+          "title": "Sonora Mini 360 Smart Speaker",
+          "stock_quantity": 14,
+          "d_rnk": 2,
+          "vector_score": 0.691507199659744,
+          "s_rnk": 2,
+          "fts_score": 0.07428571581840515,
+          "ts_rank": 0.0,
+          "title_sim": 0.18571428954601288,
+          "is_like": 0
+        },
+        {
+          "id": 34,
+          "slug": "prismglow-wifi-light-strip",
+          "title": "HaloRing LED Studio Ring Light",
+          "stock_quantity": 24,
+          "d_rnk": 3,
+          "vector_score": 0.6657242776648513,
+          "s_rnk": 1,
+          "fts_score": 0.07536231875419618,
+          "ts_rank": 0.0,
+          "title_sim": 0.18840579688549042,
+          "is_like": 0
+        },
+        {
+          "id": 21,
+          "slug": "soundbar-arc-compact",
+          "title": "EchoPulse 360 Fabric Speaker",
+          "stock_quantity": 17,
+          "d_rnk": 1,
+          "vector_score": 0.7081405272316355,
+          "s_rnk": null,
+          "fts_score": 0.0,
+          "ts_rank": 0.0,
+          "title_sim": 0.0,
+          "is_like": 0
+        },
+        {
+          "id": 32,
+          "slug": "lumos-smart-desk-lamp",
+          "title": "Lumos Warm Ambient Table Lamp",
+          "stock_quantity": 16,
+          "d_rnk": 4,
+          "vector_score": 0.6499703928837205,
+          "s_rnk": null,
+          "fts_score": 0.0,
+          "ts_rank": 0.0,
+          "title_sim": 0.0,
+          "is_like": 0
+        },
+        {
+          "id": 33,
+          "slug": "auratemp-smart-thermostat-mug",
+          "title": "AuraTemp Matte Black Smart Mug",
+          "stock_quantity": 22,
+          "d_rnk": 5,
+          "vector_score": 0.6442882438640448,
+          "s_rnk": null,
+          "fts_score": 0.0,
+          "ts_rank": 0.0,
+          "title_sim": 0.0,
+          "is_like": 0
+        }
+      ]
+    }
+  },
+  "ood_validation_distributions": {
+    "val_id_top_vec": {
+      "n": 20,
+      "min": 0.666,
+      "p10": 0.6743,
+      "p25": 0.6828,
+      "p50": 0.6888,
+      "p75": 0.698,
+      "p90": 0.7124,
+      "max": 0.7342,
+      "mean": 0.6935
+    },
+    "val_ood_top_vec": {
+      "n": 20,
+      "min": 0.5476,
+      "p10": 0.5623,
+      "p25": 0.5819,
+      "p50": 0.5951,
+      "p75": 0.6039,
+      "p90": 0.6069,
+      "max": 0.6327,
+      "mean": 0.5925
+    },
+    "val_id_has_strong_lex": "3/20",
+    "val_ood_has_strong_lex": "0/20",
+    "val_ood_cases": [
+      {
+        "id": "VOOD01",
+        "query": "mechanical espresso coffee maker with milk frother",
+        "category_ood": "kitchen_missing",
+        "top_slug": "powerwhip-immersion-hand-blender",
+        "top_vec": 0.6049,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.0
+      },
+      {
+        "id": "VOOD02",
+        "query": "robot vacuum cleaner with LiDAR mopping dock",
+        "category_ood": "appliance_missing",
+        "top_slug": "orbit-magsafe-3in1-stand",
+        "top_vec": 0.596,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.0
+      },
+      {
+        "id": "VOOD03",
+        "query": "4K curved ultrawide OLED gaming monitor 240Hz",
+        "category_ood": "pc_peripheral_missing",
+        "top_slug": "thunderbolt-4k-webcam",
+        "top_vec": 0.6293,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.0
+      },
+      {
+        "id": "VOOD04",
+        "query": "NVIDIA GeForce RTX 4090 graphics card",
+        "category_ood": "pc_component_missing",
+        "top_slug": "snapframe-compact-mirrorless-camera",
+        "top_vec": 0.5923,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.2105
+      },
+      {
+        "id": "VOOD05",
+        "query": "ergonomic split mechanical keyboard hot swappable",
+        "category_ood": "pc_peripheral_missing",
+        "top_slug": "keyforge-75-mechanical-keyboard",
+        "top_vec": 0.6069,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.0
+      },
+      {
+        "id": "VOOD06",
+        "query": "wireless vertical ergonomic trackball mouse",
+        "category_ood": "pc_peripheral_missing",
+        "top_slug": "dockmate-8in1-usbc-hub",
+        "top_vec": 0.5836,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.1739
+      },
+      {
+        "id": "VOOD07",
+        "query": "front load 8kg washing machine inverter",
+        "category_ood": "major_appliance",
+        "top_slug": "counterpro-compact-microwave",
+        "top_vec": 0.5966,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.0
+      },
+      {
+        "id": "VOOD08",
+        "query": "split air conditioner 1.5 ton 5 star",
+        "category_ood": "major_appliance",
+        "top_slug": "zenith-f19-pro-plus-5g",
+        "top_vec": 0.6039,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.0
+      },
+      {
+        "id": "VOOD09",
+        "query": "electric cordless drill driver toolkit 20V",
+        "category_ood": "hardware_tools",
+        "top_slug": "zenith-f19-pro-plus-5g",
+        "top_vec": 0.5868,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.0
+      },
+      {
+        "id": "VOOD10",
+        "query": "memory foam queen size orthopedic mattress",
+        "category_ood": "furniture_missing",
+        "top_slug": "cloudstride-crimson-sneakers",
+        "top_vec": 0.5851,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.0
+      },
+      {
+        "id": "VOOD11",
+        "query": "hardcover software engineering textbook system design",
+        "category_ood": "books",
+        "top_slug": "folio-vegan-leather-laptop-sleeve",
+        "top_vec": 0.5775,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.0
+      },
+      {
+        "id": "VOOD12",
+        "query": "organic basmati rice 10kg grocery pack",
+        "category_ood": "grocery",
+        "top_slug": "grandslam-match-cricket-bat",
+        "top_vec": 0.5623,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.1724
+      },
+      {
+        "id": "VOOD13",
+        "query": "stainless steel electric hair trimmer beard shaver",
+        "category_ood": "grooming",
+        "top_slug": "powerwhip-immersion-hand-blender",
+        "top_vec": 0.6062,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.2154
+      },
+      {
+        "id": "VOOD14",
+        "query": "car dashcam GPS dual channel rear camera",
+        "category_ood": "automotive",
+        "top_slug": "chronofit-gps-smartwatch-s4",
+        "top_vec": 0.5959,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.0
+      },
+      {
+        "id": "VOOD15",
+        "query": "adjustable dumbbell set 24kg home gym weights",
+        "category_ood": "gym_weights_missing",
+        "top_slug": "peakpulse-massage-gun",
+        "top_vec": 0.5674,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.0
+      },
+      {
+        "id": "VOOD16",
+        "query": "camping dome tent waterproof 4 person",
+        "category_ood": "camping",
+        "top_slug": "proshield-cricket-helmet",
+        "top_vec": 0.5819,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.0
+      },
+      {
+        "id": "VOOD17",
+        "query": "dog chew leash harness nylon large breed",
+        "category_ood": "pet_supplies",
+        "top_slug": "aerospike-match-volleyball",
+        "top_vec": 0.5476,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.0
+      },
+      {
+        "id": "VOOD18",
+        "query": "cotton slim fit denim jeans blue 32",
+        "category_ood": "apparel",
+        "top_slug": "azure-structured-handbag",
+        "top_vec": 0.5991,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.0
+      },
+      {
+        "id": "VOOD19",
+        "query": "digital mirrorless DSLR camera 24MP body only",
+        "category_ood": "camera_missing",
+        "top_slug": "snapframe-compact-mirrorless-camera",
+        "top_vec": 0.6327,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.1791
+      },
+      {
+        "id": "VOOD20",
+        "query": "laser monochrome duplex office printer Wi-Fi",
+        "category_ood": "office_printer",
+        "top_slug": "folio-vegan-leather-laptop-sleeve",
+        "top_vec": 0.5951,
+        "has_strong_lex": false,
+        "max_ts_rank": 0.0,
+        "max_title_sim": 0.0
+      }
+    ]
+  },
+  "ood_calibration_best_gated": {
+    "tau_no_fts": 0.64,
+    "tau_with_fts": 0.56,
+    "tp_id_accepted": 20,
+    "fn_id_rejected": 0,
+    "tn_ood_rejected": 20,
+    "fp_ood_accepted": 0,
+    "tpr": 1.0,
+    "fnr": 0.0,
+    "tnr": 1.0,
+    "fpr": 0.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "youden_j": 1.0
+  },
+  "ood_calibration_best_pure_cosine": {
+    "tau": 0.64,
+    "tp": 20,
+    "fn": 0,
+    "tn": 20,
+    "fp": 0,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "f1": 1.0,
+    "youden_j": 1.0
+  },
+  "ood_sweep_gated": [
+    {
+      "tau_no_fts": 0.48,
+      "tau_with_fts": 0.4,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 0,
+      "fp_ood_accepted": 20,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 0.0,
+      "fpr": 1.0,
+      "precision": 0.5,
+      "f1": 0.6667,
+      "youden_j": 0.0
+    },
+    {
+      "tau_no_fts": 0.49,
+      "tau_with_fts": 0.41,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 0,
+      "fp_ood_accepted": 20,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 0.0,
+      "fpr": 1.0,
+      "precision": 0.5,
+      "f1": 0.6667,
+      "youden_j": 0.0
+    },
+    {
+      "tau_no_fts": 0.5,
+      "tau_with_fts": 0.42,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 0,
+      "fp_ood_accepted": 20,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 0.0,
+      "fpr": 1.0,
+      "precision": 0.5,
+      "f1": 0.6667,
+      "youden_j": 0.0
+    },
+    {
+      "tau_no_fts": 0.51,
+      "tau_with_fts": 0.43,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 0,
+      "fp_ood_accepted": 20,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 0.0,
+      "fpr": 1.0,
+      "precision": 0.5,
+      "f1": 0.6667,
+      "youden_j": 0.0
+    },
+    {
+      "tau_no_fts": 0.52,
+      "tau_with_fts": 0.44,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 0,
+      "fp_ood_accepted": 20,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 0.0,
+      "fpr": 1.0,
+      "precision": 0.5,
+      "f1": 0.6667,
+      "youden_j": 0.0
+    },
+    {
+      "tau_no_fts": 0.53,
+      "tau_with_fts": 0.45,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 0,
+      "fp_ood_accepted": 20,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 0.0,
+      "fpr": 1.0,
+      "precision": 0.5,
+      "f1": 0.6667,
+      "youden_j": 0.0
+    },
+    {
+      "tau_no_fts": 0.54,
+      "tau_with_fts": 0.46,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 0,
+      "fp_ood_accepted": 20,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 0.0,
+      "fpr": 1.0,
+      "precision": 0.5,
+      "f1": 0.6667,
+      "youden_j": 0.0
+    },
+    {
+      "tau_no_fts": 0.55,
+      "tau_with_fts": 0.47,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 1,
+      "fp_ood_accepted": 19,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 0.05,
+      "fpr": 0.95,
+      "precision": 0.5128,
+      "f1": 0.678,
+      "youden_j": 0.05
+    },
+    {
+      "tau_no_fts": 0.56,
+      "tau_with_fts": 0.48,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 1,
+      "fp_ood_accepted": 19,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 0.05,
+      "fpr": 0.95,
+      "precision": 0.5128,
+      "f1": 0.678,
+      "youden_j": 0.05
+    },
+    {
+      "tau_no_fts": 0.57,
+      "tau_with_fts": 0.49,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 3,
+      "fp_ood_accepted": 17,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 0.15,
+      "fpr": 0.85,
+      "precision": 0.5405,
+      "f1": 0.7018,
+      "youden_j": 0.15
+    },
+    {
+      "tau_no_fts": 0.58,
+      "tau_with_fts": 0.5,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 4,
+      "fp_ood_accepted": 16,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 0.2,
+      "fpr": 0.8,
+      "precision": 0.5556,
+      "f1": 0.7143,
+      "youden_j": 0.2
+    },
+    {
+      "tau_no_fts": 0.59,
+      "tau_with_fts": 0.51,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 8,
+      "fp_ood_accepted": 12,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 0.4,
+      "fpr": 0.6,
+      "precision": 0.625,
+      "f1": 0.7692,
+      "youden_j": 0.4
+    },
+    {
+      "tau_no_fts": 0.6,
+      "tau_with_fts": 0.52,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 14,
+      "fp_ood_accepted": 6,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 0.7,
+      "fpr": 0.3,
+      "precision": 0.7692,
+      "f1": 0.8696,
+      "youden_j": 0.7
+    },
+    {
+      "tau_no_fts": 0.61,
+      "tau_with_fts": 0.53,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 18,
+      "fp_ood_accepted": 2,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 0.9,
+      "fpr": 0.1,
+      "precision": 0.9091,
+      "f1": 0.9524,
+      "youden_j": 0.9
+    },
+    {
+      "tau_no_fts": 0.62,
+      "tau_with_fts": 0.54,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 18,
+      "fp_ood_accepted": 2,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 0.9,
+      "fpr": 0.1,
+      "precision": 0.9091,
+      "f1": 0.9524,
+      "youden_j": 0.9
+    },
+    {
+      "tau_no_fts": 0.63,
+      "tau_with_fts": 0.55,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 19,
+      "fp_ood_accepted": 1,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 0.95,
+      "fpr": 0.05,
+      "precision": 0.9524,
+      "f1": 0.9756,
+      "youden_j": 0.95
+    },
+    {
+      "tau_no_fts": 0.64,
+      "tau_with_fts": 0.56,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 20,
+      "fp_ood_accepted": 0,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "youden_j": 1.0
+    },
+    {
+      "tau_no_fts": 0.65,
+      "tau_with_fts": 0.57,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 20,
+      "fp_ood_accepted": 0,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "youden_j": 1.0
+    },
+    {
+      "tau_no_fts": 0.66,
+      "tau_with_fts": 0.58,
+      "tp_id_accepted": 20,
+      "fn_id_rejected": 0,
+      "tn_ood_rejected": 20,
+      "fp_ood_accepted": 0,
+      "tpr": 1.0,
+      "fnr": 0.0,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "youden_j": 1.0
+    },
+    {
+      "tau_no_fts": 0.67,
+      "tau_with_fts": 0.59,
+      "tp_id_accepted": 19,
+      "fn_id_rejected": 1,
+      "tn_ood_rejected": 20,
+      "fp_ood_accepted": 0,
+      "tpr": 0.95,
+      "fnr": 0.05,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9744,
+      "youden_j": 0.95
+    },
+    {
+      "tau_no_fts": 0.68,
+      "tau_with_fts": 0.6,
+      "tp_id_accepted": 18,
+      "fn_id_rejected": 2,
+      "tn_ood_rejected": 20,
+      "fp_ood_accepted": 0,
+      "tpr": 0.9,
+      "fnr": 0.1,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.9474,
+      "youden_j": 0.9
+    },
+    {
+      "tau_no_fts": 0.69,
+      "tau_with_fts": 0.61,
+      "tp_id_accepted": 10,
+      "fn_id_rejected": 10,
+      "tn_ood_rejected": 20,
+      "fp_ood_accepted": 0,
+      "tpr": 0.5,
+      "fnr": 0.5,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.6667,
+      "youden_j": 0.5
+    },
+    {
+      "tau_no_fts": 0.7,
+      "tau_with_fts": 0.62,
+      "tp_id_accepted": 7,
+      "fn_id_rejected": 13,
+      "tn_ood_rejected": 20,
+      "fp_ood_accepted": 0,
+      "tpr": 0.35,
+      "fnr": 0.65,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.5185,
+      "youden_j": 0.35
+    },
+    {
+      "tau_no_fts": 0.71,
+      "tau_with_fts": 0.63,
+      "tp_id_accepted": 5,
+      "fn_id_rejected": 15,
+      "tn_ood_rejected": 20,
+      "fp_ood_accepted": 0,
+      "tpr": 0.25,
+      "fnr": 0.75,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.4,
+      "youden_j": 0.25
+    },
+    {
+      "tau_no_fts": 0.72,
+      "tau_with_fts": 0.64,
+      "tp_id_accepted": 4,
+      "fn_id_rejected": 16,
+      "tn_ood_rejected": 20,
+      "fp_ood_accepted": 0,
+      "tpr": 0.2,
+      "fnr": 0.8,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.3333,
+      "youden_j": 0.2
+    },
+    {
+      "tau_no_fts": 0.73,
+      "tau_with_fts": 0.65,
+      "tp_id_accepted": 4,
+      "fn_id_rejected": 16,
+      "tn_ood_rejected": 20,
+      "fp_ood_accepted": 0,
+      "tpr": 0.2,
+      "fnr": 0.8,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.3333,
+      "youden_j": 0.2
+    },
+    {
+      "tau_no_fts": 0.74,
+      "tau_with_fts": 0.66,
+      "tp_id_accepted": 3,
+      "fn_id_rejected": 17,
+      "tn_ood_rejected": 20,
+      "fp_ood_accepted": 0,
+      "tpr": 0.15,
+      "fnr": 0.85,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.2609,
+      "youden_j": 0.15
+    },
+    {
+      "tau_no_fts": 0.75,
+      "tau_with_fts": 0.67,
+      "tp_id_accepted": 3,
+      "fn_id_rejected": 17,
+      "tn_ood_rejected": 20,
+      "fp_ood_accepted": 0,
+      "tpr": 0.15,
+      "fnr": 0.85,
+      "tnr": 1.0,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.2609,
+      "youden_j": 0.15
+    }
+  ],
+  "ood_sweep_pure_cosine": [
+    {
+      "tau": 0.52,
+      "tp": 20,
+      "fn": 0,
+      "tn": 0,
+      "fp": 20,
+      "tpr": 1.0,
+      "fpr": 1.0,
+      "f1": 0.6667,
+      "youden_j": 0.0
+    },
+    {
+      "tau": 0.53,
+      "tp": 20,
+      "fn": 0,
+      "tn": 0,
+      "fp": 20,
+      "tpr": 1.0,
+      "fpr": 1.0,
+      "f1": 0.6667,
+      "youden_j": 0.0
+    },
+    {
+      "tau": 0.54,
+      "tp": 20,
+      "fn": 0,
+      "tn": 0,
+      "fp": 20,
+      "tpr": 1.0,
+      "fpr": 1.0,
+      "f1": 0.6667,
+      "youden_j": 0.0
+    },
+    {
+      "tau": 0.55,
+      "tp": 20,
+      "fn": 0,
+      "tn": 1,
+      "fp": 19,
+      "tpr": 1.0,
+      "fpr": 0.95,
+      "f1": 0.678,
+      "youden_j": 0.05
+    },
+    {
+      "tau": 0.56,
+      "tp": 20,
+      "fn": 0,
+      "tn": 1,
+      "fp": 19,
+      "tpr": 1.0,
+      "fpr": 0.95,
+      "f1": 0.678,
+      "youden_j": 0.05
+    },
+    {
+      "tau": 0.57,
+      "tp": 20,
+      "fn": 0,
+      "tn": 3,
+      "fp": 17,
+      "tpr": 1.0,
+      "fpr": 0.85,
+      "f1": 0.7018,
+      "youden_j": 0.15
+    },
+    {
+      "tau": 0.58,
+      "tp": 20,
+      "fn": 0,
+      "tn": 4,
+      "fp": 16,
+      "tpr": 1.0,
+      "fpr": 0.8,
+      "f1": 0.7143,
+      "youden_j": 0.2
+    },
+    {
+      "tau": 0.59,
+      "tp": 20,
+      "fn": 0,
+      "tn": 8,
+      "fp": 12,
+      "tpr": 1.0,
+      "fpr": 0.6,
+      "f1": 0.7692,
+      "youden_j": 0.4
+    },
+    {
+      "tau": 0.6,
+      "tp": 20,
+      "fn": 0,
+      "tn": 14,
+      "fp": 6,
+      "tpr": 1.0,
+      "fpr": 0.3,
+      "f1": 0.8696,
+      "youden_j": 0.7
+    },
+    {
+      "tau": 0.61,
+      "tp": 20,
+      "fn": 0,
+      "tn": 18,
+      "fp": 2,
+      "tpr": 1.0,
+      "fpr": 0.1,
+      "f1": 0.9524,
+      "youden_j": 0.9
+    },
+    {
+      "tau": 0.62,
+      "tp": 20,
+      "fn": 0,
+      "tn": 18,
+      "fp": 2,
+      "tpr": 1.0,
+      "fpr": 0.1,
+      "f1": 0.9524,
+      "youden_j": 0.9
+    },
+    {
+      "tau": 0.63,
+      "tp": 20,
+      "fn": 0,
+      "tn": 19,
+      "fp": 1,
+      "tpr": 1.0,
+      "fpr": 0.05,
+      "f1": 0.9756,
+      "youden_j": 0.95
+    },
+    {
+      "tau": 0.64,
+      "tp": 20,
+      "fn": 0,
+      "tn": 20,
+      "fp": 0,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "f1": 1.0,
+      "youden_j": 1.0
+    },
+    {
+      "tau": 0.65,
+      "tp": 20,
+      "fn": 0,
+      "tn": 20,
+      "fp": 0,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "f1": 1.0,
+      "youden_j": 1.0
+    },
+    {
+      "tau": 0.66,
+      "tp": 20,
+      "fn": 0,
+      "tn": 20,
+      "fp": 0,
+      "tpr": 1.0,
+      "fpr": 0.0,
+      "f1": 1.0,
+      "youden_j": 1.0
+    },
+    {
+      "tau": 0.67,
+      "tp": 19,
+      "fn": 1,
+      "tn": 20,
+      "fp": 0,
+      "tpr": 0.95,
+      "fpr": 0.0,
+      "f1": 0.9744,
+      "youden_j": 0.95
+    },
+    {
+      "tau": 0.68,
+      "tp": 18,
+      "fn": 2,
+      "tn": 20,
+      "fp": 0,
+      "tpr": 0.9,
+      "fpr": 0.0,
+      "f1": 0.9474,
+      "youden_j": 0.9
+    },
+    {
+      "tau": 0.69,
+      "tp": 10,
+      "fn": 10,
+      "tn": 20,
+      "fp": 0,
+      "tpr": 0.5,
+      "fpr": 0.0,
+      "f1": 0.6667,
+      "youden_j": 0.5
+    },
+    {
+      "tau": 0.7,
+      "tp": 5,
+      "fn": 15,
+      "tn": 20,
+      "fp": 0,
+      "tpr": 0.25,
+      "fpr": 0.0,
+      "f1": 0.4,
+      "youden_j": 0.25
+    },
+    {
+      "tau": 0.71,
+      "tp": 3,
+      "fn": 17,
+      "tn": 20,
+      "fp": 0,
+      "tpr": 0.15,
+      "fpr": 0.0,
+      "f1": 0.2609,
+      "youden_j": 0.15
+    },
+    {
+      "tau": 0.72,
+      "tp": 2,
+      "fn": 18,
+      "tn": 20,
+      "fp": 0,
+      "tpr": 0.1,
+      "fpr": 0.0,
+      "f1": 0.1818,
+      "youden_j": 0.1
+    },
+    {
+      "tau": 0.73,
+      "tp": 1,
+      "fn": 19,
+      "tn": 20,
+      "fp": 0,
+      "tpr": 0.05,
+      "fpr": 0.0,
+      "f1": 0.0952,
+      "youden_j": 0.05
+    },
+    {
+      "tau": 0.74,
+      "tp": 0,
+      "fn": 20,
+      "tn": 20,
+      "fp": 0,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "f1": 0.0,
+      "youden_j": 0.0
+    },
+    {
+      "tau": 0.75,
+      "tp": 0,
+      "fn": 20,
+      "tn": 20,
+      "fp": 0,
+      "tpr": 0.0,
+      "fpr": 0.0,
+      "f1": 0.0,
+      "youden_j": 0.0
+    }
+  ],
+  "ood_heldout_v2_gated": {
+    "tau_no_fts": 0.64,
+    "tau_with_fts": 0.56,
+    "tp_id_accepted": 109,
+    "fn_id_rejected": 1,
+    "tn_ood_rejected": 6,
+    "fp_ood_accepted": 0,
+    "tpr": 0.9909,
+    "fnr": 0.0091,
+    "tnr": 1.0,
+    "fpr": 0.0,
+    "precision": 1.0,
+    "f1": 0.9954,
+    "youden_j": 0.9909
+  },
+  "ood_heldout_ht_gated_accepted": "24/24",
+  "ood_heldout_pure_cosine": {
+    "tau": 0.64,
+    "v2_id_accepted": 109,
+    "v2_id_total": 110,
+    "v2_ood_rejected": 6,
+    "v2_ood_total": 6,
+    "ht_id_accepted": 24,
+    "ht_id_total": 24
+  },
+  "fusion_ablation": {
+    "keyword_only": {
+      "v2_110": {
+        "n": 110,
+        "r1": 0.7182,
+        "r3": 0.7076,
+        "r5": 0.7053,
+        "mrr": 0.7318,
+        "ndcg": 0.7041
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 0.3,
+        "r3": 0.275,
+        "r5": 0.275,
+        "mrr": 0.3,
+        "ndcg": 0.2807
+      },
+      "hard_test_24": {
+        "n": 24,
+        "r1": 0.6667,
+        "r3": 0.7917,
+        "r5": 0.7917,
+        "mrr": 0.7292,
+        "ndcg": 0.7455
+      }
+    },
+    "dense_only": {
+      "v2_110": {
+        "n": 110,
+        "r1": 0.9909,
+        "r3": 0.9939,
+        "r5": 1.0,
+        "mrr": 0.9955,
+        "ndcg": 0.9955
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 1.0,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.996
+      },
+      "hard_test_24": {
+        "n": 24,
+        "r1": 1.0,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "rrf_k60_62_38": {
+      "v2_110": {
+        "n": 110,
+        "r1": 0.9545,
+        "r3": 0.9939,
+        "r5": 1.0,
+        "mrr": 0.9758,
+        "ndcg": 0.9816
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 0.8,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.8917,
+        "ndcg": 0.9156
+      },
+      "hard_test_24": {
+        "n": 24,
+        "r1": 0.9167,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.9514,
+        "ndcg": 0.9638
+      }
+    },
+    "rrf_k60_75_25": {
+      "v2_110": {
+        "n": 110,
+        "r1": 0.9545,
+        "r3": 0.9939,
+        "r5": 1.0,
+        "mrr": 0.9758,
+        "ndcg": 0.9816
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 0.8,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.8917,
+        "ndcg": 0.9156
+      },
+      "hard_test_24": {
+        "n": 24,
+        "r1": 0.9167,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.9514,
+        "ndcg": 0.9638
+      }
+    },
+    "rrf_k60_80_20": {
+      "v2_110": {
+        "n": 110,
+        "r1": 0.9545,
+        "r3": 0.9939,
+        "r5": 1.0,
+        "mrr": 0.9758,
+        "ndcg": 0.9816
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 0.8,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.8917,
+        "ndcg": 0.9156
+      },
+      "hard_test_24": {
+        "n": 24,
+        "r1": 0.9167,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.9514,
+        "ndcg": 0.9638
+      }
+    },
+    "rrf_k60_85_15": {
+      "v2_110": {
+        "n": 110,
+        "r1": 0.9545,
+        "r3": 0.9939,
+        "r5": 1.0,
+        "mrr": 0.9758,
+        "ndcg": 0.9816
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 0.85,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.9167,
+        "ndcg": 0.9341
+      },
+      "hard_test_24": {
+        "n": 24,
+        "r1": 0.9583,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.9722,
+        "ndcg": 0.9792
+      }
+    },
+    "rrf_k20_80_20": {
+      "v2_110": {
+        "n": 110,
+        "r1": 0.9636,
+        "r3": 0.9939,
+        "r5": 1.0,
+        "mrr": 0.9803,
+        "ndcg": 0.985
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 0.85,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.9167,
+        "ndcg": 0.9341
+      },
+      "hard_test_24": {
+        "n": 24,
+        "r1": 0.9583,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.9792,
+        "ndcg": 0.9846
+      }
+    },
+    "rrf_k10_85_15": {
+      "v2_110": {
+        "n": 110,
+        "r1": 0.9636,
+        "r3": 0.9939,
+        "r5": 1.0,
+        "mrr": 0.9803,
+        "ndcg": 0.985
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 0.9,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.95,
+        "ndcg": 0.9591
+      },
+      "hard_test_24": {
+        "n": 24,
+        "r1": 1.0,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "score_norm_80_20": {
+      "v2_110": {
+        "n": 110,
+        "r1": 0.9727,
+        "r3": 0.9939,
+        "r5": 1.0,
+        "mrr": 0.9864,
+        "ndcg": 0.9903
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 0.9,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.95,
+        "ndcg": 0.9591
+      },
+      "hard_test_24": {
+        "n": 24,
+        "r1": 1.0,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    "score_norm_70_30": {
+      "v2_110": {
+        "n": 110,
+        "r1": 0.9727,
+        "r3": 0.9939,
+        "r5": 1.0,
+        "mrr": 0.9848,
+        "ndcg": 0.9891
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 0.9,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.9417,
+        "ndcg": 0.9525
+      },
+      "hard_test_24": {
+        "n": 24,
+        "r1": 0.9583,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.9792,
+        "ndcg": 0.9846
+      }
+    },
+    "query_adaptive_rrf": {
+      "v2_110": {
+        "n": 110,
+        "r1": 0.9636,
+        "r3": 0.9939,
+        "r5": 1.0,
+        "mrr": 0.9803,
+        "ndcg": 0.985
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 0.85,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.9167,
+        "ndcg": 0.9341
+      },
+      "hard_test_24": {
+        "n": 24,
+        "r1": 0.9583,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.9722,
+        "ndcg": 0.9792
+      }
+    },
+    "cosine_gated_rrf": {
+      "v2_110": {
+        "n": 110,
+        "r1": 0.9636,
+        "r3": 0.9939,
+        "r5": 1.0,
+        "mrr": 0.9803,
+        "ndcg": 0.985
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 0.9,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.9417,
+        "ndcg": 0.9525
+      },
+      "hard_test_24": {
+        "n": 24,
+        "r1": 0.9583,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.9792,
+        "ndcg": 0.9846
+      }
+    },
+    "lightweight_exact_rerank": {
+      "v2_110": {
+        "n": 110,
+        "r1": 0.9818,
+        "r3": 0.9939,
+        "r5": 1.0,
+        "mrr": 0.9909,
+        "ndcg": 0.9942
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 1.0,
+        "r3": 0.975,
+        "r5": 1.0,
+        "mrr": 1.0,
+        "ndcg": 0.9939
+      },
+      "hard_test_24": {
+        "n": 24,
+        "r1": 1.0,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    }
+  }
+}

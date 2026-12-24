@@ -3,6 +3,7 @@ import logging
 import math
 import threading
 import time
+from collections import OrderedDict
 from typing import Any
 
 from google import genai
@@ -13,6 +14,10 @@ from app.ai.config import ai_settings
 logger = logging.getLogger(__name__)
 
 _client: genai.Client | None = None
+_QUERY_EMBED_CACHE: OrderedDict[str, tuple[float, list[float]]] = OrderedDict()
+_QUERY_EMBED_LOCK = threading.Lock()
+_QUERY_EMBED_CACHE_MAX = 256
+_QUERY_EMBED_CACHE_TTL_S = 600.0
 
 
 def get_genai_client() -> genai.Client:
@@ -84,7 +89,21 @@ def _embed_batch_sync(texts: list[str], task_type: str) -> list[list[float]]:
 
 
 async def embed_query(text: str) -> list[float]:
-    return await asyncio.to_thread(_embed_sync, text.strip()[:2000], "RETRIEVAL_QUERY")
+    cleaned = text.strip()[:2000]
+    cache_key = f"{ai_settings.gemini_embedding_model}|{ai_settings.gemini_embedding_dim}|{cleaned.lower()}"
+    now = time.monotonic()
+    with _QUERY_EMBED_LOCK:
+        hit = _QUERY_EMBED_CACHE.get(cache_key)
+        if hit and (now - hit[0]) < _QUERY_EMBED_CACHE_TTL_S:
+            _QUERY_EMBED_CACHE.move_to_end(cache_key)
+            return hit[1]
+    vec = await asyncio.to_thread(_embed_sync, cleaned, "RETRIEVAL_QUERY")
+    with _QUERY_EMBED_LOCK:
+        _QUERY_EMBED_CACHE[cache_key] = (now, vec)
+        _QUERY_EMBED_CACHE.move_to_end(cache_key)
+        while len(_QUERY_EMBED_CACHE) > _QUERY_EMBED_CACHE_MAX:
+            _QUERY_EMBED_CACHE.popitem(last=False)
+    return vec
 
 
 async def embed_document(text: str) -> list[float]:

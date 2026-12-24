@@ -1,3 +1,4 @@
+import contextlib
 import time
 from dataclasses import dataclass, field
 from typing import Any, Optional
@@ -594,6 +595,8 @@ async def execute_tool(
 
     except Exception as exc:
         ok = False
+        with contextlib.suppress(Exception):
+            await session.rollback()
         detail = getattr(exc, "detail", str(exc))
         result = {"error": str(detail)}
 

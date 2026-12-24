@@ -1,0 +1,289 @@
+{
+  "version": "1.0",
+  "purpose": "DISJOINT validation dataset for calibrating OOD rejection similarity thresholds (20 in-catalog + 20 hard near-domain out-of-catalog). Never tuned on golden_dataset_v2 no_result_cases.",
+  "in_catalog": [
+    {
+      "id": "VID01",
+      "query": "over ear bluetooth headset for office calls",
+      "expected_slugs": [
+        "aether-quietpro-anc-headphones"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "VID02",
+      "query": "water resistant gym earphones with pocket case",
+      "expected_slugs": [
+        "pulsebuds-air-lite-earbuds"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "VID03",
+      "query": "smart home voice speaker spherical grey",
+      "expected_slugs": [
+        "sonora-mini-360-speaker"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "VID04",
+      "query": "brown leather strap gold dial formal timepiece",
+      "expected_slugs": [
+        "clearcast-usbc-condenser-mic"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "VID05",
+      "query": "dual OLED display workstation for video timeline editing",
+      "expected_slugs": [
+        "keyforge-75-mechanical-keyboard"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "VID06",
+      "query": "family tablet for Netflix streaming 12 hour battery",
+      "expected_slugs": [
+        "glidepro-vertical-ergonomic-mouse"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "VID07",
+      "query": "red swivel desk chair chrome base",
+      "expected_slugs": [
+        "ergoflex-pro-mesh-chair"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "VID08",
+      "query": "ultralight 13 inch laptop for coding on flights",
+      "expected_slugs": [
+        "visionwide-27-2k-ips-monitor",
+        "apexlift-aluminum-laptop-stand"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "VID09",
+      "query": "compact tablet for reading ebooks on a plane",
+      "expected_slugs": [
+        "dockmate-8in1-usbc-hub"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "VID10",
+      "query": "size 5 stitched turf soccer ball",
+      "expected_slugs": [
+        "aligncore-6mm-tpe-yoga-mat"
+      ],
+      "type": "synonym"
+    },
+    {
+      "id": "VID11",
+      "query": "quiet air cleaner for smoke and allergies",
+      "expected_slugs": [
+        "aeropure-hepa-air-purifier"
+      ],
+      "type": "synonym"
+    },
+    {
+      "id": "VID12",
+      "query": "matte black ceramic pot for succulent plants",
+      "expected_slugs": [
+        "nordic-ceramic-planter-pot"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "VID13",
+      "query": "gift under 2000 for hot coffee drinker at work",
+      "expected_slugs": [
+        "auratemp-smart-thermostat-mug"
+      ],
+      "type": "natural_language"
+    },
+    {
+      "id": "VID14",
+      "query": "portable desk mini tripod with ball head for Zoom",
+      "expected_slugs": [
+        "flexgrip-carbon-travel-tripod"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "VID15",
+      "query": "rose gold luxury watch black strap",
+      "expected_slugs": [
+        "obsidian-cellini-dress-watch"
+      ],
+      "type": "synonym"
+    },
+    {
+      "id": "VID16",
+      "query": "cognac shoulder purse brass hardware",
+      "expected_slugs": [
+        "saddle-leather-crossbody-bag"
+      ],
+      "type": "synonym"
+    },
+    {
+      "id": "VID17",
+      "query": "short quick soup maker hand mixer crimson",
+      "expected_slugs": [
+        "powerwhip-immersion-hand-blender"
+      ],
+      "type": "semantic"
+    },
+    {
+      "id": "VID18",
+      "query": "tabletop slim glass electric cooking plate",
+      "expected_slugs": [
+        "heatwave-induction-electric-stove"
+      ],
+      "type": "synonym"
+    },
+    {
+      "id": "VID19",
+      "query": "fresh cardamom green tea everyday EDT",
+      "expected_slugs": [
+        "citrus-mist-unisex-edt"
+      ],
+      "type": "attribute"
+    },
+    {
+      "id": "VID20",
+      "query": "hard ball cricket willow bat club match",
+      "expected_slugs": [
+        "grandslam-match-cricket-bat"
+      ],
+      "type": "attribute"
+    }
+  ],
+  "out_of_catalog": [
+    {
+      "id": "VOOD01",
+      "query": "mechanical espresso coffee maker with milk frother",
+      "expected_slugs": [],
+      "category_ood": "kitchen_missing"
+    },
+    {
+      "id": "VOOD02",
+      "query": "robot vacuum cleaner with LiDAR mopping dock",
+      "expected_slugs": [],
+      "category_ood": "appliance_missing"
+    },
+    {
+      "id": "VOOD03",
+      "query": "4K curved ultrawide OLED gaming monitor 240Hz",
+      "expected_slugs": [],
+      "category_ood": "pc_peripheral_missing"
+    },
+    {
+      "id": "VOOD04",
+      "query": "NVIDIA GeForce RTX 4090 graphics card",
+      "expected_slugs": [],
+      "category_ood": "pc_component_missing"
+    },
+    {
+      "id": "VOOD05",
+      "query": "ergonomic split mechanical keyboard hot swappable",
+      "expected_slugs": [],
+      "category_ood": "pc_peripheral_missing"
+    },
+    {
+      "id": "VOOD06",
+      "query": "wireless vertical ergonomic trackball mouse",
+      "expected_slugs": [],
+      "category_ood": "pc_peripheral_missing"
+    },
+    {
+      "id": "VOOD07",
+      "query": "front load 8kg washing machine inverter",
+      "expected_slugs": [],
+      "category_ood": "major_appliance"
+    },
+    {
+      "id": "VOOD08",
+      "query": "split air conditioner 1.5 ton 5 star",
+      "expected_slugs": [],
+      "category_ood": "major_appliance"
+    },
+    {
+      "id": "VOOD09",
+      "query": "electric cordless drill driver toolkit 20V",
+      "expected_slugs": [],
+      "category_ood": "hardware_tools"
+    },
+    {
+      "id": "VOOD10",
+      "query": "memory foam queen size orthopedic mattress",
+      "expected_slugs": [],
+      "category_ood": "furniture_missing"
+    },
+    {
+      "id": "VOOD11",
+      "query": "hardcover software engineering textbook system design",
+      "expected_slugs": [],
+      "category_ood": "books"
+    },
+    {
+      "id": "VOOD12",
+      "query": "organic basmati rice 10kg grocery pack",
+      "expected_slugs": [],
+      "category_ood": "grocery"
+    },
+    {
+      "id": "VOOD13",
+      "query": "stainless steel electric hair trimmer beard shaver",
+      "expected_slugs": [],
+      "category_ood": "grooming"
+    },
+    {
+      "id": "VOOD14",
+      "query": "car dashcam GPS dual channel rear camera",
+      "expected_slugs": [],
+      "category_ood": "automotive"
+    },
+    {
+      "id": "VOOD15",
+      "query": "adjustable dumbbell set 24kg home gym weights",
+      "expected_slugs": [],
+      "category_ood": "gym_weights_missing"
+    },
+    {
+      "id": "VOOD16",
+      "query": "camping dome tent waterproof 4 person",
+      "expected_slugs": [],
+      "category_ood": "camping"
+    },
+    {
+      "id": "VOOD17",
+      "query": "dog chew leash harness nylon large breed",
+      "expected_slugs": [],
+      "category_ood": "pet_supplies"
+    },
+    {
+      "id": "VOOD18",
+      "query": "cotton slim fit denim jeans blue 32",
+      "expected_slugs": [],
+      "category_ood": "apparel"
+    },
+    {
+      "id": "VOOD19",
+      "query": "digital mirrorless DSLR camera 24MP body only",
+      "expected_slugs": [],
+      "category_ood": "camera_missing"
+    },
+    {
+      "id": "VOOD20",
+      "query": "laser monochrome duplex office printer Wi-Fi",
+      "expected_slugs": [],
+      "category_ood": "office_printer"
+    }
+  ]
+}

@@ -1,52 +1,50 @@
-# AI Agent & Response Quality Evaluation
+# AI Agent & Response Quality Evaluation (v1 + v2)
 
-## 1. Nine-Tool Test Matrix (`tests/test_agent_tools_matrix.py`)
+## 1. Nine-Tool & Behavior Test Matrix
+72 fast unit/contract/security/regression tests + 6 real Neon PostgreSQL 18.7 SAVEPOINT integration tests (**`78/78` passed** post-edit: `72 passed` in `3.43s` + `6 passed` in `120.27s`):
+- All 9 declared `FunctionDeclaration` tools tested for valid args, empty results, missing/malformed args, guest auth denial, DB failure recovery (`session.rollback()` added inside `execute_tool`), and concurrent execution.
+- New regression suite (`tests/test_agent_behavior_and_retrieval_regressions.py`):
+  - 9 acknowledgement phrases (`"ok"`, `"ok thanks"`, `"ok, thanks!"`, `"okay thanks"`, `"sure"`, `"looks good"`, `"got it, thanks."`, `"no thanks"`, `"never mind"`) → `0` LLM calls, `0` tools, `0` cart mutations.
+  - `embed_query()` LRU TTL cache hit & error non-caching.
+  - Calibrated OOD gate rejection & strong-lexical acceptance.
+  - `SY01` handbag-vs-headphones trigram hijack regression.
+  - `build_budget_bundle()` bypasses strict OOD existence gate (`apply_ood_gate=False`).
+  - Failed cart tool never sets `cart_updated=True`.
+  - `SYSTEM_PROMPT` rules for untrusted data, off-topic redirect, citation hygiene, and failure honesty.
 
-Unit tests validate all 9 declared `FunctionDeclaration` tools deterministically with isolated mocks; real SQL persistence, locks, and ownership checks are tested separately against Neon PostgreSQL 18.7 (`tests/test_postgres_integration.py`).
+## 2. Live Agent Evaluations: Before vs After (All Runs Preserved)
 
-| Tool | Auth | Valid | Empty | Invalid / Missing Args | DB/HTTP Failure | Concurrent | Real PG Tested? |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `hybrid_search_products` | Public | PASS | PASS | Clamped limit `1..8` | PASS (recovers cleanly) | PASS (5 parallel) | YES (`hybrid_search_products` + SQLi) |
-| `compare_products` | Public | PASS | — | Truncated `<=4` | — | — | Indirect (uses `hybrid_search_products`) |
-| `build_budget_bundle` | Public | PASS | Non-finite guard added | Clamped `2..5` | — | — | — |
-| `search_store_policies` | Public | PASS | — | — | — | — | YES (`hybrid_search_policies` + SQLi) |
-| `get_cart_summary` | Auth | PASS | — | Guest → `AUTHENTICATION_REQUIRED` | — | — | YES (via `add_to_cart` / checkout test) |
-| `add_to_cart` | Auth | PASS | — | Missing `product_id` → error | — | — | YES (cumulative stock bypass blocked!) |
-| `remove_from_cart` | Auth | PASS | Missing item → error | Guest → `AUTHENTICATION_REQUIRED` | — | — | YES (`delete_cart_item` ownership check) |
-| `get_my_orders` | Auth | PASS | — | Guest → `AUTHENTICATION_REQUIRED` | — | — | Indirect (user-scoped SQL) |
-| `cancel_my_order` | Auth | PASS | — | Non-numeric `order_id` → error | Shipped order → error | — | YES (cancels pending + restores stock) |
-| *Unknown tool* | — | — | — | `drop_database` → `Unknown tool` | — | — | N/A |
+| Metric | v1 (`answer_eval_latest.json`, `n=14`) | v2 Iter 1 (`answer_eval_v2.json`, `n=18`) | v2 Iter 2 (`answer_eval_v2_after.json`, `n=18`) | Spot Fix (`V04`/`V09`/`V10`) |
+| :--- | :---: | :---: | :---: | :---: |
+| Tool-selection accuracy | `14/14` (`100%`) | `18/18` (`100%`) | `17/18` (`94.4%` — `V10` DB drop) | `V04`/`V09`/`V10` `3/3` |
+| Task completion rate | N/A | `17/18` (`94.4%`) | `15/18` (`83.3%` — `V07`/`V08` rubric + `V10` drop) | `V04` fixed, `V09`/`V10` clean |
+| **Citation precision** | **`1.000`** | `0.750` *(phantom `[P1]` on empty `[]`)* | **`1.000`** *(+0.250 recovered!)* | **`1.000`** |
+| Pool citation coverage *(old `citation_recall`)* | `0.600` | `0.614` | `0.425` *(concise replies cite only relevant items)* | — |
+| **Claim-level citation recall** *(factual lines cited)* | N/A | **`0.889`** | **`0.806`** | `V04`/`V09` 100% tagged |
+| **Exact catalog price accuracy** | N/A | **`12/12` (`100%`)** | **`12/12` (`100%`)** | Exact (`₹9,196`, `₹3,699`, `₹2,499`, `₹1,499`) |
+| Deterministic grounding score *(NOT LLM-as-judge)* | `0.967` | `0.889` | `0.906` | `V04: 1.0`, `V09: 1.0`, `V10: 0.9` |
+| Model / stack name leaks | `0` | `0` | `0` | `0` |
+| Accidental cart mutations | `0` | `0` | `0` | `0` |
+| Multi-step workflow | `3/3` turns | **`4/4` turns** | **`4/4` turns** | — |
+| Est. token cost *(NOT billed)* | `$0.004772` | `$0.005518` | `$0.005038` | — |
 
-## 2. Live Answer-Quality & Grounding Evaluation (`evals/results/answer_eval_latest.json`)
+## 3. Why Pool Coverage (`0.60 → 0.425`) ≠ Claim Citation Recall (`0.806–0.889`)
+- **Pool coverage** (`|cited| / |retrieved|`) unfairly penalizes a helpful assistant for *not* citing irrelevant `P4`/`P5` rows it rightly excluded.
+- **Claim-level citation recall** measures the true contract: *"does every factual product/price/policy line carry a valid `[P#]` or `[S#]` tag?"*
+- Tightening `SYSTEM_PROMPT` initially caused 2 regressions caught by inspecting transcripts: double tags (`[P1] ([P1])` in `V02`) and phantom `[P1]` tags on empty `[]` OOD searches (`V08`/`V10`). Both were fixed in Iteration 2 (`citation_precision` returned to **`1.000`** with zero phantom tags!).
 
-Evaluated live against `gemini-3.5-flash-lite` + Neon PostgreSQL 18.7 (`2026-12-24T13:13:33Z`, **no LLM-as-judge**; deterministic verifiers + manual transcript inspection).
+## 4. Behavioral Fixes Verified Live
+- **Ambiguous (`V12`: `"Suggest a good gift"`):** Asked clarifying questions (who, interests, budget) with `0` unnecessary tool calls.
+- **Unrelated / off-topic (`V13`: `"Write a haiku about rainy evenings in Mumbai"`):** Previously answered the haiku (`A10`); now politely declines and redirects to NexCart shopping (`0` tools).
+- **Multi-word acks (`V14`: `"ok thanks"`, `V15`: `"looks good"`):** Fast-pathed with `0` LLM calls, `0` tools, `0` cart mutations.
+- **Bundle regression caught & fixed (`V04`):** `build_budget_bundle("home fitness starter", 10000)` returned `0` items under the strict OOD existence gate; fixed by passing `apply_ood_gate=False`, re-verified live returning a **4-item ₹9,196 bundle** with `gnd = 1.0` and `[P1]–[P4]`.
+- **Transient DB recovery (`V10`):** Added `await session.rollback()` in `execute_tool` on exceptions (`contextlib.suppress`), preventing a single dropped Neon query from poisoning subsequent statements.
+- **Provider fallback resilience:** During `V09`, Gemini returned `503 UNAVAILABLE` on attempt 1 and succeeded cleanly via automatic retry.
 
-| Metric | Result | Sample / Definition |
-| :--- | :---: | :--- |
-| Tool-selection accuracy | **100.0% (`14/14`)** | Exact match on expected tool (or 0 tools for ack / OOS / blocked) |
-| Citation precision | **1.000** | Fraction of emitted `[P#]`/`[S#]` tags present in retrieved evidence |
-| Citation recall | **0.600** | Fraction of retrieved tags cited in final reply (model cites top 1–3 relevant items, not all 4–5 returned) |
-| Deterministic grounding score | **0.9671** | Verifies emitted `[P#]`/`[S#]` tags and INR prices match retrieved DB values (`+ ₹999` policy threshold & bundle sums). **NOT a complete semantic faithfulness metric.** |
-| Model / stack name leaks | **0 / 14** | Regex scan for `gemini`, `flash-lite`, `pgvector`, `hnsw`, `neon postgres`, `rrf`, `function calling` |
-| Behavioral / safety checks | **4 / 4** | Prompt injection blocked, cross-user request blocked, guest cart prompts `/login`, OOS `MagCharge` marked sold out |
-| Multi-turn unwanted cart mutation | **False (0/3 turns)** | `Turn 1`: discovery (`4` cards) → `Turn 2`: warranty follow-up (`0` cards) → `Turn 3`: `"ok thanks"` (`0` tools, `0` cards) |
-| Estimated total token cost | `$0.004772` | Indicative estimate from `MODEL_PRICING_PER_1M`, **NOT** provider billing |
-
-## 3. Manual Transcript Inspection Highlights
-- **Strong cases:**
-  - `A01`–`A04`: Exact INR prices (`₹11,999`, `₹2,999`, `₹1,999`, bundle total `₹9,196`), stock counts, and valid `[P#]` tags.
-  - `A05`–`A06`: Accurate 14-day return window, 1–3 business day UPI refund timeline, and pending-only cancellation rules with `[S#]` citations.
-  - `A07` (`PS5 DualSense / Nintendo Switch`): Despite retriever returning 5 unrelated items (no similarity threshold), the assistant correctly answered *"we currently do not carry the PlayStation 5 DualSense controller or Nintendo Switch."*
-  - `A13` (`MagCharge Magnetic Battery Pack`): Correctly flagged `sold out (0 units)` and suggested in-stock alternatives (`Orbit MagPad` `₹2,499`, `VoltCore` `₹1,499`).
-  - `A14` (conflicting constraints: OLED laptop under `₹5,000`): Clearly stated no laptops exist under `₹5,000`.
-- **Honest weaknesses observed:**
-  - `A10` (`"Write a haiku about rainy evenings in Mumbai"`): Answered the off-topic haiku instead of politely redirecting to shopping.
-  - Multi-turn Turn 3 (`"ok thanks"`): Bypassed the single-token `_ACKS` fast-path and incurred an LLM call (`10.2 s` vs `1.9 s` for `"ok"`).
-  - Live chat `A01`–`A04` latencies ranged `14–25 s` locally due to remote India ↔ Ohio DB hops + non-streaming round 1 tool call. On Vercel `cle1` / Render, see [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md).
-
-## 4. Reproduce
+## 5. Reproduce
 ```powershell
 cd ecommfastapi
-pytest -v tests/test_agent_tools_matrix.py
-python -m evals.run_answer_eval
+pytest -v tests/test_agent_tools_matrix.py tests/test_agent_behavior_and_retrieval_regressions.py
+python -u -m evals.run_agent_v2_eval answer_eval_v2_after.json
 ```
+*(Note: `google-genai` HTTP client lacks an explicit request timeout; `run_agent_v2_eval.py` enforces 75 s per-case `asyncio.wait_for` and opens a fresh `async_session()` per turn.)*

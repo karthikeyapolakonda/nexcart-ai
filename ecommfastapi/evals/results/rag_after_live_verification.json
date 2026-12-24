@@ -1,0 +1,85 @@
+{
+  "timestamp_utc": "2026-12-24T13:34:05.131676+00:00",
+  "thresholds": {
+    "ood_vec_no_lex": 0.64,
+    "ood_vec_with_lex": 0.56
+  },
+  "v2_product_110": {
+    "n": 110,
+    "recall_at_1": 0.9727,
+    "recall_at_3": 0.9848,
+    "recall_at_5": 0.9909,
+    "hit_at_5": 0.9909,
+    "mrr_at_5": 0.9818,
+    "ndcg_at_5": 0.9851,
+    "accepted_count": 109,
+    "false_negative_count": 1,
+    "fnr": 0.0091,
+    "false_negatives": [
+      {
+        "id": "SE03",
+        "query": "relieve sore muscles after heavy gym leg day"
+      }
+    ],
+    "misses": [
+      {
+        "id": "SE03",
+        "query": "relieve sore muscles after heavy gym leg day",
+        "preds": [],
+        "expected": [
+          "peakpulse-massage-gun"
+        ]
+      }
+    ],
+    "db_p50_ms": 1734.78,
+    "db_p95_ms": 2267.06
+  },
+  "v2_ood_6": {
+    "n": 6,
+    "rejected_count": 6,
+    "false_positive_count": 0,
+    "tnr": 1.0,
+    "fpr": 0.0,
+    "false_positives": []
+  },
+  "val_id_20": {
+    "n": 20,
+    "recall_at_1": 1.0,
+    "recall_at_3": 0.975,
+    "recall_at_5": 1.0,
+    "hit_at_5": 1.0,
+    "mrr_at_5": 1.0,
+    "ndcg_at_5": 0.9939,
+    "accepted_count": 20,
+    "false_negative_count": 0,
+    "fnr": 0.0,
+    "false_negatives": [],
+    "misses": [],
+    "db_p50_ms": 1742.71,
+    "db_p95_ms": 2508.31
+  },
+  "val_ood_20": {
+    "n": 20,
+    "rejected_count": 20,
+    "false_positive_count": 0,
+    "tnr": 1.0,
+    "fpr": 0.0,
+    "false_positives": []
+  },
+  "hard_test_24": {
+    "n": 24,
+    "recall_at_1": 1.0,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "hit_at_5": 1.0,
+    "mrr_at_5": 1.0,
+    "ndcg_at_5": 1.0,
+    "accepted_count": 24,
+    "false_negative_count": 0,
+    "fnr": 0.0,
+    "false_negatives": [],
+    "misses": [],
+    "db_p50_ms": 1772.55,
+    "db_p95_ms": 2196.39
+  }
+}

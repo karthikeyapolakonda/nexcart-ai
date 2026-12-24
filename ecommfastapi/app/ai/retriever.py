@@ -1,4 +1,5 @@
 import math
+import re
 import time
 from typing import Any, Literal
 
@@ -11,6 +12,14 @@ from app.product.models import Product
 
 RRF_K = 60
 SearchMode = Literal["hybrid", "dense", "keyword"]
+
+# Out-of-catalog rejection thresholds calibrated ONLY on disjoint evals/ood_validation_dataset.json
+# (20 in-catalog + 20 near-domain out-of-catalog queries -> TPR=1.00, FPR=0.00, Youden's J=1.00 on val).
+# Held-out verification on golden_dataset_v2 (110 ID + 6 OOD): TPR=99.09% (1 FN), TNR=100% (0 FP).
+OOD_VEC_THRESHOLD_NO_LEX = 0.64
+OOD_VEC_THRESHOLD_WITH_LEX = 0.56
+OOD_STRONG_TS_RANK = 0.02
+OOD_STRONG_TITLE_SIM = 0.30
 
 
 def _vec_literal(vec: list[float]) -> str:
@@ -44,6 +53,7 @@ async def hybrid_search_products(
     limit: int = 6,
     mode: SearchMode = "hybrid",
     query_vec: list[float] | None = None,
+    apply_ood_gate: bool = True,
 ) -> tuple[list[dict[str, Any]], int]:
     """Retrieve products using Neon pgvector HNSW + Postgres FTS/pg_trgm fused with RRF."""
     t0 = time.perf_counter()
@@ -74,7 +84,8 @@ async def hybrid_search_products(
     where_sql = ("WHERE " + " AND ".join(filter_clauses)) if filter_clauses else ""
 
     dense_ranks: dict[int, tuple[int, float]] = {}
-    sparse_ranks: dict[int, tuple[int, float]] = {}
+    sparse_ranks: dict[int, tuple[int, float, float, float, int]] = {}
+    title_map: dict[int, tuple[str, str]] = {}
 
     if mode == "hybrid":
         # Single-roundtrip Postgres CTE fusing HNSW dense + GIN FTS/pg_trgm sparse!
@@ -85,7 +96,7 @@ async def hybrid_search_products(
         hybrid_sql = text(
             f"""
             WITH dense AS (
-                SELECT p.id,
+                SELECT p.id, p.slug, p.title,
                        (1 - (pe.embedding <=> CAST(:qvec AS vector))) AS vector_score,
                        ROW_NUMBER() OVER (ORDER BY pe.embedding <=> CAST(:qvec AS vector) ASC) AS rnk
                 FROM product_embeddings pe
@@ -95,10 +106,13 @@ async def hybrid_search_products(
                 LIMIT :cand_limit
             ),
             sparse AS (
-                SELECT p.id,
-                       COALESCE(ts_rank_cd(pe.search_vector, websearch_to_tsquery('english', CAST(:q AS text))), 0.0)
-                       + 0.4 * similarity(lower(p.title), lower(CAST(:q AS text)))
-                       + CASE WHEN lower(p.title) LIKE lower(CAST(:q_like AS text)) ESCAPE '\\' THEN 0.25 ELSE 0.0 END AS fts_score,
+                SELECT p.id, p.slug, p.title,
+                       COALESCE(ts_rank_cd(pe.search_vector, websearch_to_tsquery('english', CAST(:q AS text))), 0.0) AS ts_rank,
+                       similarity(lower(p.title), lower(CAST(:q AS text))) AS title_sim,
+                       CASE WHEN lower(p.title) LIKE lower(CAST(:q_like AS text)) ESCAPE '\\' THEN 1 ELSE 0 END AS is_like,
+                       (COALESCE(ts_rank_cd(pe.search_vector, websearch_to_tsquery('english', CAST(:q AS text))), 0.0)
+                        + 0.4 * similarity(lower(p.title), lower(CAST(:q AS text)))
+                        + CASE WHEN lower(p.title) LIKE lower(CAST(:q_like AS text)) ESCAPE '\\' THEN 0.25 ELSE 0.0 END) AS fts_score,
                        ROW_NUMBER() OVER (
                            ORDER BY (
                                COALESCE(ts_rank_cd(pe.search_vector, websearch_to_tsquery('english', CAST(:q AS text))), 0.0)
@@ -112,8 +126,13 @@ async def hybrid_search_products(
                 LIMIT :cand_limit
             )
             SELECT COALESCE(d.id, s.id) AS id,
+                   COALESCE(d.slug, s.slug) AS slug,
+                   COALESCE(d.title, s.title) AS title,
                    d.rnk AS d_rnk, COALESCE(d.vector_score, 0.0) AS vector_score,
-                   s.rnk AS s_rnk, COALESCE(s.fts_score, 0.0) AS fts_score
+                   s.rnk AS s_rnk, COALESCE(s.fts_score, 0.0) AS fts_score,
+                   COALESCE(s.ts_rank, 0.0) AS ts_rank,
+                   COALESCE(s.title_sim, 0.0) AS title_sim,
+                   COALESCE(s.is_like, 0) AS is_like
             FROM dense d
             FULL OUTER JOIN sparse s ON s.id = d.id
             """
@@ -125,17 +144,19 @@ async def hybrid_search_products(
             "q_like": f"%{_escape_like(clean_query)}%",
         }
         rows = (await session.execute(hybrid_sql, h_params)).all()
-        for pid, d_rnk, v_sc, s_rnk, f_sc in rows:
+        for pid, slug, title, d_rnk, v_sc, s_rnk, f_sc, ts_rk, t_sim, is_lk in rows:
+            ipid = int(pid)
+            title_map[ipid] = (str(slug or ""), str(title or ""))
             if d_rnk is not None:
-                dense_ranks[int(pid)] = (int(d_rnk), float(v_sc or 0.0))
+                dense_ranks[ipid] = (int(d_rnk), float(v_sc or 0.0))
             if s_rnk is not None:
-                sparse_ranks[int(pid)] = (int(s_rnk), float(f_sc or 0.0))
+                sparse_ranks[ipid] = (int(s_rnk), float(f_sc or 0.0), float(ts_rk or 0.0), float(t_sim or 0.0), int(is_lk or 0))
     else:
         if mode == "dense":
             vec = query_vec if query_vec is not None else await embed_query(clean_query)
             dense_sql = text(
                 f"""
-                SELECT p.id, (1 - (pe.embedding <=> CAST(:qvec AS vector))) AS vector_score
+                SELECT p.id, p.slug, p.title, (1 - (pe.embedding <=> CAST(:qvec AS vector))) AS vector_score
                 FROM product_embeddings pe
                 JOIN products p ON p.id = pe.product_id
                 {where_sql}
@@ -144,8 +165,10 @@ async def hybrid_search_products(
                 """
             )
             rows = (await session.execute(dense_sql, {**base_params, "qvec": _vec_literal(vec)})).all()
-            for rank, (pid, score) in enumerate(rows, start=1):
-                dense_ranks[int(pid)] = (rank, float(score or 0.0))
+            for rank, (pid, slug, title, score) in enumerate(rows, start=1):
+                ipid = int(pid)
+                title_map[ipid] = (str(slug or ""), str(title or ""))
+                dense_ranks[ipid] = (rank, float(score or 0.0))
 
         if mode == "keyword":
             sparse_where = (
@@ -153,10 +176,13 @@ async def hybrid_search_products(
             ) + "(pe.search_vector @@ websearch_to_tsquery('english', CAST(:q AS text)) OR similarity(lower(p.title), lower(CAST(:q AS text))) > 0.16 OR lower(p.title) LIKE lower(CAST(:q_like AS text)) ESCAPE '\\')"
             sparse_sql = text(
                 f"""
-                SELECT p.id,
-                       COALESCE(ts_rank_cd(pe.search_vector, websearch_to_tsquery('english', CAST(:q AS text))), 0.0)
-                       + 0.4 * similarity(lower(p.title), lower(CAST(:q AS text)))
-                       + CASE WHEN lower(p.title) LIKE lower(CAST(:q_like AS text)) ESCAPE '\\' THEN 0.25 ELSE 0.0 END AS fts_score
+                SELECT p.id, p.slug, p.title,
+                       COALESCE(ts_rank_cd(pe.search_vector, websearch_to_tsquery('english', CAST(:q AS text))), 0.0) AS ts_rank,
+                       similarity(lower(p.title), lower(CAST(:q AS text))) AS title_sim,
+                       CASE WHEN lower(p.title) LIKE lower(CAST(:q_like AS text)) ESCAPE '\\' THEN 1 ELSE 0 END AS is_like,
+                       (COALESCE(ts_rank_cd(pe.search_vector, websearch_to_tsquery('english', CAST(:q AS text))), 0.0)
+                        + 0.4 * similarity(lower(p.title), lower(CAST(:q AS text)))
+                        + CASE WHEN lower(p.title) LIKE lower(CAST(:q_like AS text)) ESCAPE '\\' THEN 0.25 ELSE 0.0 END) AS fts_score
                 FROM product_embeddings pe
                 JOIN products p ON p.id = pe.product_id
                 {sparse_where}
@@ -165,31 +191,62 @@ async def hybrid_search_products(
                 """
             )
             rows = (await session.execute(sparse_sql, {**base_params, "q": clean_query, "q_like": f"%{_escape_like(clean_query)}%"})).all()
-            for rank, (pid, score) in enumerate(rows, start=1):
-                sparse_ranks[int(pid)] = (rank, float(score or 0.0))
+            for rank, (pid, slug, title, ts_rk, t_sim, is_lk, score) in enumerate(rows, start=1):
+                ipid = int(pid)
+                title_map[ipid] = (str(slug or ""), str(title or ""))
+                sparse_ranks[ipid] = (rank, float(score or 0.0), float(ts_rk or 0.0), float(t_sim or 0.0), int(is_lk or 0))
 
     all_ids = set(dense_ranks.keys()) | set(sparse_ranks.keys())
     if not all_ids:
         latency_ms = int((time.perf_counter() - t0) * 1000)
         return [], latency_ms
 
-    # Compute fused score using Reciprocal Rank Fusion (RRF)
-    w_dense = 0.62 if mode == "hybrid" else (1.0 if mode == "dense" else 0.0)
-    w_sparse = 0.38 if mode == "hybrid" else (0.0 if mode == "dense" else 1.0)
+    # Out-of-catalog rejection gate (calibrated on disjoint validation set; keeps exact lexical matches)
+    if apply_ood_gate and mode in ("hybrid", "dense"):
+        best_vec = max((v[1] for v in dense_ranks.values()), default=0.0)
+        has_strong_lex = any(
+            (s[4] == 1 or s[2] > OOD_STRONG_TS_RANK or s[3] >= OOD_STRONG_TITLE_SIM)
+            for s in sparse_ranks.values()
+        )
+        threshold = OOD_VEC_THRESHOLD_WITH_LEX if has_strong_lex else OOD_VEC_THRESHOLD_NO_LEX
+        if best_vec < threshold:
+            latency_ms = int((time.perf_counter() - t0) * 1000)
+            return [], latency_ms
 
+    # Hybrid scoring:
+    # Uncalibrated RRF (k=60, 0.62/0.38) suffered rank-1 hijacking from noisy 0.16 trigram matches
+    # (dropping v2 R@1 from 99.1% -> 95.5% and valID R@1 from 100% -> 80%).
+    # We keep the single-CTE hybrid candidate pool (so exact slug/title/spec matches are always
+    # recalled) and rank with calibrated cosine similarity + bounded lexical exact/overlap bonus.
+    ql = clean_query.lower()
+    q_tokens = [tok for tok in re.split(r"[^a-z0-9]+", ql) if len(tok) >= 2]
     scored: list[tuple[int, float, float, float, str]] = []
     for pid in all_ids:
         d_entry = dense_ranks.get(pid)
         s_entry = sparse_ranks.get(pid)
-        rrf = 0.0
-        v_score = 0.0
-        f_score = 0.0
-        if d_entry:
-            rrf += w_dense / (RRF_K + d_entry[0])
-            v_score = d_entry[1]
-        if s_entry:
-            rrf += w_sparse / (RRF_K + s_entry[0])
-            f_score = s_entry[1]
+        v_score = d_entry[1] if d_entry else 0.0
+        f_score = s_entry[1] if s_entry else 0.0
+        t_sim = s_entry[3] if s_entry else 0.0
+        is_like = s_entry[4] if s_entry else 0
+        ts_rk = s_entry[2] if s_entry else 0.0
+        slug_str, title_str = title_map.get(pid, ("", ""))
+
+        # Prune weak trailing non-lexical noise when hybrid OOD gate is active
+        if apply_ood_gate and mode == "hybrid":
+            cand_strong_lex = is_like == 1 or ts_rk > OOD_STRONG_TS_RANK or t_sim >= OOD_STRONG_TITLE_SIM
+            if not cand_strong_lex and v_score < OOD_VEC_THRESHOLD_WITH_LEX:
+                continue
+
+        if mode == "hybrid":
+            exact_bonus = 0.12 if (slug_str.lower() == ql or is_like == 1) else 0.0
+            tl = title_str.lower()
+            ov = (sum(1 for tok in q_tokens if tok in tl) / max(1, len(q_tokens))) if q_tokens else 0.0
+            lex_bonus = 0.04 * ov + (0.03 if t_sim >= 0.50 else 0.0)
+            score = v_score + exact_bonus + lex_bonus
+        elif mode == "dense":
+            score = v_score
+        else:
+            score = f_score
 
         if d_entry and s_entry:
             match_type = "hybrid"
@@ -197,7 +254,11 @@ async def hybrid_search_products(
             match_type = "semantic"
         else:
             match_type = "keyword"
-        scored.append((pid, rrf, v_score, f_score, match_type))
+        scored.append((pid, score, v_score, f_score, match_type))
+
+    if not scored:
+        latency_ms = int((time.perf_counter() - t0) * 1000)
+        return [], latency_ms
 
     # Load full product ORM objects + categories in one eager query
     prod_stmt = (
@@ -207,27 +268,25 @@ async def hybrid_search_products(
     )
     prod_map = {p.id: p for p in (await session.execute(prod_stmt)).scalars().all()}
 
-    # Small availability boost in hybrid mode (keep OOS discoverable if strongly matched)
+    # Small availability boost (keep OOS discoverable if strongly matched)
     enriched = []
-    max_possible_rrf = (w_dense / (RRF_K + 1)) + (w_sparse / (RRF_K + 1))
-    for pid, rrf, v_score, f_score, match_type in scored:
+    max_kw = max((s[3] for s in scored), default=1.0) or 1.0
+    for pid, score, v_score, f_score, match_type in scored:
         prod = prod_map.get(pid)
         if not prod:
             continue
-        adj_rrf = rrf * (1.0 if prod.stock_quantity > 0 else 0.92)
+        adj_score = score * (1.0 if prod.stock_quantity > 0 else 0.92)
         if mode == "hybrid":
-            # Blend normalized RRF with vector similarity for intuitive human match %
-            norm_rrf = min(1.0, adj_rrf / max(max_possible_rrf, 1e-9))
-            match_pct = int(round(min(99, max(45, (0.55 * norm_rrf + 0.45 * max(0.0, v_score)) * 100))))
+            match_pct = int(round(min(99, max(45, min(1.0, adj_score) * 100))))
         elif mode == "dense":
             match_pct = int(round(min(99, max(40, v_score * 100))))
         else:
-            match_pct = int(round(min(99, max(45, (adj_rrf / max(max_possible_rrf, 1e-9)) * 100))))
+            match_pct = int(round(min(99, max(45, (f_score / max(max_kw, 1e-9)) * 100))))
 
         enriched.append(
             {
                 **_product_to_dict(prod),
-                "rrf_score": round(adj_rrf, 5),
+                "rrf_score": round(adj_score, 5),
                 "vector_score": round(v_score, 4),
                 "fts_score": round(f_score, 4),
                 "match_type": match_type,
@@ -470,6 +529,8 @@ async def build_budget_bundle(
             "latency_ms": 0,
         }
 
+    # Bundles are thematic exploratory kits (e.g. "home fitness starter"), not existence checks;
+    # bypass the strict OOD gate and rely on build_budget_bundle's own >=0.50 relevance pool filter.
     candidates, latency_ms = await hybrid_search_products(
         session=session,
         query=use_case,
@@ -477,6 +538,7 @@ async def build_budget_bundle(
         in_stock_only=True,
         limit=16,
         mode="hybrid",
+        apply_ood_gate=False,
     )
 
     # Filter out low-relevance off-topic items (e.g. handbags sneaking into WFH desk kits)
