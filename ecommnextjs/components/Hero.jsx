@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ArrowRight, MessageCircle, RotateCcw, ShieldCheck, Truck, UserCheck, Zap } from "lucide-react";
-import Button from "@/components/ui/Button";
 import { useChatUI } from "@/components/ai/ChatContext";
 import { useAuth } from "@/context/AuthContext";
 import { useToast } from "@/components/providers/ToastProvider";
@@ -61,7 +61,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
 
         <div className="relative mx-auto flex min-h-[480px] max-w-7xl items-center px-4 py-20 sm:px-6 lg:min-h-[540px] lg:px-8">
-          <div className="max-w-xl animate-float-in">
+          <div className="max-w-2xl animate-float-in">
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300 backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               2026 Collection · 66 Curated Essentials
@@ -78,49 +78,41 @@ export default function Hero() {
               and travel essentials — backed by instant personal shopping help.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
                 href="/product"
-                variant="accent"
-                size="lg"
-                className="rounded-full px-6 shadow-lg shadow-emerald-950/30"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 text-sm font-semibold text-white shadow-lg shadow-emerald-950/30 transition hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-slate-950"
               >
                 Explore Collection
                 <ArrowRight className="h-4 w-4" />
-              </Button>
-              <Button
+              </Link>
+              <button
                 type="button"
-                variant="secondary"
-                size="lg"
                 onClick={() => openAssistant()}
-                className="rounded-full border-white/20 bg-white/10 px-6 text-white backdrop-blur hover:bg-white/20 hover:text-white"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/40 focus:ring-offset-2 focus:ring-offset-slate-950"
               >
                 <MessageCircle className="h-4 w-4 text-emerald-300" />
                 Ask Assistant
-              </Button>
+              </button>
               {!authLoading && (
                 user ? (
-                  <Button
+                  <Link
                     href={user.is_admin ? "/admin/dashboard" : "/user/dashboard"}
-                    variant="secondary"
-                    size="lg"
-                    className="rounded-full border-emerald-300/35 bg-emerald-500/15 px-6 text-emerald-100 backdrop-blur hover:bg-emerald-500/25 hover:text-white"
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-6 text-sm font-semibold text-emerald-100 backdrop-blur transition hover:border-emerald-300/60 hover:bg-emerald-500/25 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-slate-950"
                   >
                     <UserCheck className="h-4 w-4 text-emerald-300" />
                     {user.is_admin ? "Admin Console" : "My Dashboard"}
-                  </Button>
+                  </Link>
                 ) : (
-                  <Button
+                  <button
                     type="button"
-                    variant="secondary"
-                    size="lg"
                     disabled={demoLoading}
                     onClick={handleDemoLogin}
-                    className="rounded-full border-emerald-300/35 bg-emerald-500/15 px-6 text-emerald-100 backdrop-blur hover:bg-emerald-500/25 hover:text-white"
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-6 text-sm font-semibold text-emerald-100 backdrop-blur transition hover:border-emerald-300/60 hover:bg-emerald-500/25 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-slate-950 disabled:opacity-60"
                   >
                     <UserCheck className="h-4 w-4 text-emerald-300" />
                     {demoLoading ? "Starting demo..." : "Try Demo Account"}
-                  </Button>
+                  </button>
                 )
               )}
             </div>
