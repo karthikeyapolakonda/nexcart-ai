@@ -216,3 +216,74 @@ async def test_register_ignores_admin_escalation_and_rejects_weak_password(clien
         assert r_ok.status_code == 200
         assert r_ok.json()["is_admin"] is False
         assert r_ok.json()["is_verified"] is False
+
+
+@pytest.mark.asyncio
+async def test_demo_login_sets_httponly_cookies_for_non_admin_user(client_factory):
+    from app.account import routers as acc_routers
+
+    old_limiter = acc_routers._demo_rate_limiter
+    acc_routers._demo_rate_limiter = SlidingWindowRateLimiter(max_requests=5, window_seconds=60)
+    try:
+        fake_session = AsyncMock()
+        demo = _make_user(2, "demo@nexcart.ai", is_admin=False)
+        res_mock = MagicMock()
+        res_mock.first.return_value = demo
+        fake_session.scalars.return_value = res_mock
+
+        with patch("app.account.routers.create_tokens", new=AsyncMock(return_value={"access_token": "tok_a", "refresh_token": "tok_r"})):
+            async with await client_factory(session_override=fake_session) as client:
+                r = await client.post("/api/account/demo-login")
+                assert r.status_code == 200
+                body = r.json()
+                assert body["user"]["email"] == "demo@nexcart.ai"
+                assert body["user"]["is_admin"] is False
+                set_cookies = " | ".join(r.headers.get_list("set-cookie"))
+                assert "access_token=tok_a" in set_cookies
+                assert "refresh_token=tok_r" in set_cookies
+                assert "httponly" in set_cookies.lower()
+    finally:
+        acc_routers._demo_rate_limiter = old_limiter
+
+
+@pytest.mark.asyncio
+async def test_demo_login_blocks_admin_and_disabled_and_rate_limits(client_factory):
+    from app.account import routers as acc_routers
+
+    old_limiter = acc_routers._demo_rate_limiter
+    acc_routers._demo_rate_limiter = SlidingWindowRateLimiter(max_requests=1, window_seconds=60)
+    try:
+        fake_session = AsyncMock()
+        admin = _make_user(1, "demo@nexcart.ai", is_admin=True)
+        res_mock = MagicMock()
+        res_mock.first.return_value = admin
+        fake_session.scalars.return_value = res_mock
+
+        async with await client_factory(session_override=fake_session) as client:
+            # First call hits admin guard (never issues cookies for an admin account)
+            r_admin = await client.post("/api/account/demo-login")
+            assert r_admin.status_code == 403
+            assert not r_admin.headers.get_list("set-cookie")
+
+            # Second call hits IP rate limiter
+            r_429 = await client.post("/api/account/demo-login")
+            assert r_429.status_code == 429
+            assert "retry-after" in r_429.headers
+
+        with patch.object(acc_routers, "DEMO_LOGIN_ENABLED", False):
+            async with await client_factory(session_override=fake_session) as client:
+                r_off = await client.post("/api/account/demo-login")
+                assert r_off.status_code == 403
+    finally:
+        acc_routers._demo_rate_limiter = old_limiter
+
+
+@pytest.mark.asyncio
+async def test_demo_account_cannot_change_password(client_factory):
+    demo = _make_user(2, "demo@nexcart.ai", is_admin=False)
+    async with await client_factory(user=demo) as client:
+        r = await client.post(
+            "/api/account/change-password",
+            json={"old_password": "OldPassword1", "new_password": "NewPassword2"},
+        )
+        assert r.status_code == 403

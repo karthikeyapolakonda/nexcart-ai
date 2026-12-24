@@ -1,8 +1,12 @@
 "use client";
 
-import { ArrowRight, MessageCircle, RotateCcw, ShieldCheck, Truck, Zap } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, MessageCircle, RotateCcw, ShieldCheck, Truck, UserCheck, Zap } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { useChatUI } from "@/components/ai/ChatContext";
+import { useAuth } from "@/context/AuthContext";
+import { useToast } from "@/components/providers/ToastProvider";
+import { getErrorMessage } from "@/lib/utils";
 
 const TRUST_ITEMS = [
   {
@@ -29,6 +33,21 @@ const TRUST_ITEMS = [
 
 export default function Hero() {
   const { openAssistant } = useChatUI();
+  const { user, loading: authLoading, demoLogin } = useAuth();
+  const toast = useToast();
+  const [demoLoading, setDemoLoading] = useState(false);
+
+  const handleDemoLogin = async () => {
+    setDemoLoading(true);
+    try {
+      await demoLogin({ redirectTo: "/user/dashboard" });
+      toast.success("Demo account active", "Explore saved address, sample orders, and checkout.");
+    } catch (error) {
+      toast.error("Demo sign-in unavailable", getErrorMessage(error, "Please try signing in manually."));
+    } finally {
+      setDemoLoading(false);
+    }
+  };
 
   return (
     <section>
@@ -79,7 +98,44 @@ export default function Hero() {
                 <MessageCircle className="h-4 w-4 text-emerald-300" />
                 Ask Assistant
               </Button>
+              {!authLoading && (
+                user ? (
+                  <Button
+                    href={user.is_admin ? "/admin/dashboard" : "/user/dashboard"}
+                    variant="secondary"
+                    size="lg"
+                    className="rounded-full border-emerald-300/35 bg-emerald-500/15 px-6 text-emerald-100 backdrop-blur hover:bg-emerald-500/25 hover:text-white"
+                  >
+                    <UserCheck className="h-4 w-4 text-emerald-300" />
+                    {user.is_admin ? "Admin Console" : "My Dashboard"}
+                  </Button>
+                ) : (
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="lg"
+                    disabled={demoLoading}
+                    onClick={handleDemoLogin}
+                    className="rounded-full border-emerald-300/35 bg-emerald-500/15 px-6 text-emerald-100 backdrop-blur hover:bg-emerald-500/25 hover:text-white"
+                  >
+                    <UserCheck className="h-4 w-4 text-emerald-300" />
+                    {demoLoading ? "Starting demo..." : "Try Demo Account"}
+                  </Button>
+                )
+              )}
             </div>
+
+            {!authLoading && (
+              <p className="mt-4 text-xs text-slate-300/90">
+                {user ? (
+                  <>
+                    Signed in as <strong className="font-semibold text-white">{user.email}</strong>
+                  </>
+                ) : (
+                  "One-click shopper demo · Includes saved address & 2 sample orders · No signup needed"
+                )}
+              </p>
+            )}
           </div>
         </div>
       </div>

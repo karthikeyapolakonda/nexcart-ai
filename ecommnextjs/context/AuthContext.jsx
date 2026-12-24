@@ -37,6 +37,22 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const demoLogin = async ({ redirectTo } = {}) => {
+    await api.post("/api/account/demo-login");
+    const loggedInUser = await fetchUser();
+    if (redirectTo === null) return loggedInUser;
+    const searchParams = new URLSearchParams(window.location.search);
+    const redirect = redirectTo || searchParams.get("redirect");
+    if (redirect) {
+      router.push(redirect);
+    } else if (loggedInUser?.is_admin) {
+      router.push("/admin/dashboard");
+    } else {
+      router.push("/user/dashboard");
+    }
+    return loggedInUser;
+  };
+
   const logout = async () => {
     try {
       await api.post("/api/account/logout");
@@ -62,7 +78,7 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, register }}>
+    <AuthContext.Provider value={{ user, loading, login, demoLogin, logout, register }}>
       {children}
     </AuthContext.Provider>
   );

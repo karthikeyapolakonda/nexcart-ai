@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { UserCheck } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Card, { CardContent } from "@/components/ui/Card";
 import FormField, { inputClasses } from "@/components/ui/FormField";
@@ -10,11 +11,12 @@ import { useAuth } from "@/context/AuthContext";
 import { getErrorMessage } from "@/lib/utils";
 
 const LoginPage = () => {
-  const { login } = useAuth();
+  const { login, demoLogin } = useAuth();
   const toast = useToast();
   const [form, setForm] = useState({ email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -26,6 +28,18 @@ const LoginPage = () => {
       toast.error("Login failed", getErrorMessage(error, "Check your email and password."));
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleDemoLogin = async () => {
+    setDemoLoading(true);
+    try {
+      await demoLogin();
+      toast.success("Demo account active", "Explore cart, saved address, and sample orders.");
+    } catch (error) {
+      toast.error("Demo sign-in unavailable", getErrorMessage(error, "Please try again shortly."));
+    } finally {
+      setDemoLoading(false);
     }
   };
 
@@ -82,10 +96,42 @@ const LoginPage = () => {
                 Create account
               </Link>
             </div>
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button type="submit" className="w-full" disabled={loading || demoLoading}>
               {loading ? "Signing in..." : "Sign in"}
             </Button>
           </form>
+
+          <div className="my-5 flex items-center gap-3">
+            <div className="h-px flex-1 bg-slate-200" />
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              or explore instantly
+            </span>
+            <div className="h-px flex-1 bg-slate-200" />
+          </div>
+
+          <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-4">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <p className="text-sm font-bold text-slate-950">Demo shopper account</p>
+                <p className="mt-1 text-xs leading-5 text-slate-600">
+                  Signed in as <span className="font-semibold text-slate-800">demo@nexcart.ai</span> with a saved address, 2 sample orders, cart, and order tracking.
+                </p>
+              </div>
+              <span className="shrink-0 rounded-full bg-emerald-600/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+                No signup
+              </span>
+            </div>
+            <Button
+              type="button"
+              variant="accent"
+              className="mt-3.5 w-full"
+              disabled={demoLoading || loading}
+              onClick={handleDemoLogin}
+            >
+              <UserCheck className="h-4 w-4" />
+              {demoLoading ? "Starting demo session..." : "Continue with Demo Account"}
+            </Button>
+          </div>
         </CardContent>
       </Card>
     </div>

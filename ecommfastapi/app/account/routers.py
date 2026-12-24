@@ -1,6 +1,7 @@
 from decouple import config
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import JSONResponse
+from sqlalchemy import select
 
 from app.account.deps import get_current_user, require_admin
 from app.account.models import User
@@ -22,12 +23,16 @@ from app.account.services import (
     verify_password_reset_token,
 )
 from app.account.utils import create_tokens, revoke_refresh_token, verify_refresh_token
+from app.ai.guardrails import SlidingWindowRateLimiter
 from app.db.config import SessionDep
 
 router = APIRouter()
 
 COOKIE_SECURE = config("COOKIE_SECURE", default=False, cast=bool)
 COOKIE_SAMESITE = config("COOKIE_SAMESITE", default="lax")
+DEMO_LOGIN_ENABLED = config("DEMO_LOGIN_ENABLED", default=True, cast=bool)
+DEMO_USER_EMAIL = config("DEMO_USER_EMAIL", default="demo@nexcart.ai").strip().lower()
+_demo_rate_limiter = SlidingWindowRateLimiter(max_requests=20, window_seconds=60)
 
 
 def _set_auth_cookies(response: JSONResponse, tokens: dict) -> None:
@@ -66,6 +71,47 @@ async def login(session: SessionDep, user_login: UserLogin):
         )
     tokens = await create_tokens(session, user)
     response = JSONResponse(content={"message": "Login successful"})
+    _set_auth_cookies(response, tokens)
+    return response
+
+
+@router.post("/demo-login")
+async def demo_login(session: SessionDep, request: Request):
+    if not DEMO_LOGIN_ENABLED:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Demo login is currently disabled",
+        )
+    fwd = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    host = fwd or (request.client.host if request.client else "unknown")
+    allowed, retry_after = _demo_rate_limiter.allow(f"demo:{host}")
+    if not allowed:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=f"Too many demo sign-in attempts. Please retry in {retry_after} seconds.",
+            headers={"Retry-After": str(retry_after)},
+        )
+
+    stmt = select(User).where(User.email == DEMO_USER_EMAIL)
+    user = (await session.scalars(stmt)).first()
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Demo account is not configured",
+        )
+    if not user.is_active or user.is_admin:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Configured demo account must be an active non-admin shopper",
+        )
+
+    tokens = await create_tokens(session, user)
+    response = JSONResponse(
+        content={
+            "message": "Demo login successful",
+            "user": {"id": user.id, "email": user.email, "is_admin": False},
+        }
+    )
     _set_auth_cookies(response, tokens)
     return response
 

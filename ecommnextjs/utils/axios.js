@@ -12,6 +12,7 @@ api.interceptors.response.use(
 
     const isAuthRoute =
       originalRequest.url.includes("/api/account/login") ||
+      originalRequest.url.includes("/api/account/demo-login") ||
       originalRequest.url.includes("/api/account/register") ||
       originalRequest.url.includes("/api/account/refresh") ||
       originalRequest.url.includes("/api/account/logout");

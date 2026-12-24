@@ -9,6 +9,8 @@ from app.account.utils import create_email_verification_token, create_password_r
 
 logger = logging.getLogger(__name__)
 FRONTEND_URL = config("FRONTEND_URL", default="http://localhost:3000").rstrip("/")
+DEMO_LOGIN_ENABLED = config("DEMO_LOGIN_ENABLED", default=True, cast=bool)
+DEMO_USER_EMAIL = config("DEMO_USER_EMAIL", default="demo@nexcart.ai").strip().lower()
 
 async def create_user(session: AsyncSession, user: UserCreate):
   stmt = select(User).where(User.email == user.email)
@@ -58,6 +60,11 @@ async def verify_email_token(session: AsyncSession, token: str):
   return {"msg": "Email verified successfully"}
 
 async def change_password(session: AsyncSession, user: User, data: PasswordChangeRequest):
+  if DEMO_LOGIN_ENABLED and user.email.lower() == DEMO_USER_EMAIL:
+    raise HTTPException(
+      status_code=status.HTTP_403_FORBIDDEN,
+      detail="Password changes are disabled for the shared demo account",
+    )
   if not verify_password(data.old_password, user.hashed_password):
     raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Old password is incorrect")
   user.hashed_password = hash_password(data.new_password)
@@ -83,6 +90,11 @@ async def verify_password_reset_token(session: AsyncSession, data: PasswordReset
 
   if not user: 
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+  if DEMO_LOGIN_ENABLED and user.email.lower() == DEMO_USER_EMAIL:
+    raise HTTPException(
+      status_code=status.HTTP_403_FORBIDDEN,
+      detail="Password resets are disabled for the shared demo account",
+    )
   
   user.hashed_password = hash_password(data.new_password)
   session.add(user)
