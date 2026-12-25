@@ -1,0 +1,43 @@
+{
+  "version": "2.0",
+  "purpose": "HELD-OUT policy retrieval evaluation covering ALL 25 POLICY_DOCUMENTS chunks plus 10 unseen out-of-policy queries. Zero overlap with rag_train_dataset.json or policy_ood_val.json.",
+  "in_policy": [
+    {"id": "PE01", "query": "metro express shipping days and fee", "expected_sections": ["Standard & Express Shipping"]},
+    {"id": "PE02", "query": "order stuck in processing over 48 hours", "expected_sections": ["Delayed or Damaged Shipments"]},
+    {"id": "PE03", "query": "return eligibility for unused packaged goods", "expected_sections": ["14-Day Return Window"]},
+    {"id": "PE04", "query": "net banking refund reflection duration", "expected_sections": ["Refund Timelines"]},
+    {"id": "PE05", "query": "does standard warranty cover water spills or drops", "expected_sections": ["Standard Manufacturer Warranty"]},
+    {"id": "PE06", "query": "two year surge protection extended plan", "expected_sections": ["NexCart Care Extended Protection"]},
+    {"id": "PE07", "query": "server side decimal checkout price verification", "expected_sections": ["Supported Methods & Simulation Mode"]},
+    {"id": "PE08", "query": "is inventory deducted when payment fails", "expected_sections": ["Failed Payments & Duplicate Charges"]},
+    {"id": "PE09", "query": "can I cancel after status becomes shipped", "expected_sections": ["When You Can Cancel"]},
+    {"id": "PE10", "query": "how does budget bundle builder choose compatible items", "expected_sections": ["Recommended Setups & Discounts"]},
+    {"id": "PE11", "query": "why pair monitor light bar with laptop stand", "expected_sections": ["Desk Ergonomics Tips"]},
+    {"id": "PE12", "query": "charging range percentage recommended for lithium batteries", "expected_sections": ["Battery & Electronics Care"]},
+    {"id": "PE13", "query": "how are user sessions and SQL tool queries isolated", "expected_sections": ["Data Isolation & Authentication"]},
+    {"id": "PE14", "query": "are listed catalog prices inclusive of GST taxes", "expected_sections": ["GST Invoices & Business Purchases"]},
+    {"id": "PE15", "query": "why is cash on delivery not offered at checkout", "expected_sections": ["Cash on Delivery, UPI & EMI Options"]},
+    {"id": "PE16", "query": "can NexCart ship to overseas addresses or military APO", "expected_sections": ["Pin-Code Serviceability & International Shipping"]},
+    {"id": "PE17", "query": "cricket helmet or cleats exchange within 14 days", "expected_sections": ["Pickup Scheduling & Size Exchanges"]},
+    {"id": "PE18", "query": "step by step warranty claim video and serial label", "expected_sections": ["Dead-on-Arrival 48-Hour Swap & Claim Steps"]},
+    {"id": "PE19", "query": "post purchase price match guarantee", "expected_sections": ["Price Match, Promo Codes & Corporate Orders"]},
+    {"id": "PE20", "query": "send order as surprise gift without invoice in box", "expected_sections": ["Gift Packaging & Price-Free Slips"]},
+    {"id": "PE21", "query": "request permanent account deletion and personal data export", "expected_sections": ["Chat History, Data Export & Account Deletion"]},
+    {"id": "PE22", "query": "typical first response time for order support emails", "expected_sections": ["Support Hours & Response SLA"]},
+    {"id": "PE23", "query": "clean sweaty gym earbuds before charging case", "expected_sections": ["Bluetooth Pairing, ANC Fit & Sweat Care"]},
+    {"id": "PE24", "query": "use e-marked cable for external NVMe SSD speed", "expected_sections": ["USB-C PD Wattage & Multi-Device Charging"]},
+    {"id": "PE25", "query": "how often replace HEPA air purifier filter cartridge", "expected_sections": ["Footwear, Sports Gear & Home Appliance Care"]}
+  ],
+  "out_of_policy": [
+    {"id": "POX01", "query": "how to file income tax returns ITR-2"},
+    {"id": "POX02", "query": "passport renewal police verification timeline"},
+    {"id": "POX03", "query": "mutual fund SIP redemption exit load"},
+    {"id": "POX04", "query": "driver license driving test booking slot"},
+    {"id": "POX05", "query": "gym membership annual freeze policy"},
+    {"id": "POX06", "query": "visa rejection embassy appeal process"},
+    {"id": "POX07", "query": "apartment lease security deposit deduction"},
+    {"id": "POX08", "query": "train tatkal ticket waitlist refund chart"},
+    {"id": "POX09", "query": "veterinary dog vaccination schedule chart"},
+    {"id": "POX10", "query": "credit card annual fee waiver spending target"}
+  ]
+}

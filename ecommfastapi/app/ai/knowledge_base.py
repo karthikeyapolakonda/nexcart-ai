@@ -141,4 +141,129 @@ POLICY_DOCUMENTS: list[dict] = [
             "Prompt-injection attempts, SQL injection strings, and cross-account access requests are blocked automatically by input guardrails and logged for admin review."
         ),
     },
+    {
+        "doc_key": "invoices_gst",
+        "title": "GST Tax Invoices & Billing",
+        "section": "GST Invoices & Business Purchases",
+        "metadata": {"topic": "billing", "effective": "2026-01-01"},
+        "content": (
+            "Every confirmed NexCart order includes a downloadable digital tax invoice displaying itemized INR pricing and order reference details inside your Account Orders page. "
+            "Prices listed across the catalog are inclusive of applicable Indian GST taxes. "
+            "For B2B GSTIN business invoices, include your registered company name and 15-digit GSTIN via NexCart Support before dispatch; GST invoices cannot be modified once shipped."
+        ),
+    },
+    {
+        "doc_key": "payments_cod_emi",
+        "title": "Payments & Checkout Security",
+        "section": "Cash on Delivery, UPI & EMI Options",
+        "metadata": {"topic": "payments", "effective": "2026-01-01"},
+        "content": (
+            "Cash on Delivery (COD) and No-Cost EMI plans are not currently enabled on the NexCart storefront demo. "
+            "All demo checkouts execute through the built-in Mock Payment Gateway supporting instant success and failure simulation so shoppers can test atomic order creation safely. "
+            "Production gateway architecture supports UPI, credit/debit cards, net banking, and digital wallets via Razorpay."
+        ),
+    },
+    {
+        "doc_key": "shipping_international",
+        "title": "Shipping & Delivery Policy",
+        "section": "Pin-Code Serviceability & International Shipping",
+        "metadata": {"topic": "shipping", "effective": "2026-01-01"},
+        "content": (
+            "NexCart currently ships exclusively within India to serviceable pin codes across all states and union territories; international shipping and overseas freight forwarding are not offered. "
+            "We cannot deliver to P.O. boxes, military APO addresses, or freight drop stations—please supply a complete residential or office street address with a 6-digit Indian pin code and reachable phone contact."
+        ),
+    },
+    {
+        "doc_key": "returns_size_exchange",
+        "title": "Returns, Replacements & Refunds",
+        "section": "Pickup Scheduling & Size Exchanges",
+        "metadata": {"topic": "returns", "effective": "2026-01-01"},
+        "content": (
+            "Once a return request is approved within the 14-day window, reverse courier pickup is scheduled within 24 to 48 business hours at no cost for defective items or ₹49 for preference returns. "
+            "For footwear (running shoes, sneakers, cleats) and cricket protective gear, unused size exchanges are supported within 14 days subject to replacement size stock. "
+            "Pack items in the original brand box with tags intact before handing over to the pickup agent."
+        ),
+    },
+    {
+        "doc_key": "warranty_doa_claims",
+        "title": "Warranty & Technical Support",
+        "section": "Dead-on-Arrival 48-Hour Swap & Claim Steps",
+        "metadata": {"topic": "warranty", "effective": "2026-01-01"},
+        "content": (
+            "If an electronics, audio, or smart-home item is dead on arrival (DOA) or fails to power on within 48 hours of delivery, NexCart authorizes a priority replacement swap instead of a repair wait. "
+            "To submit a warranty claim: (1) locate your order ID on the Orders page, (2) attach a short video or photo showing the fault and serial label, and (3) contact NexCart Support. Approved claims dispatch replacements within 3 business days after verification."
+        ),
+    },
+    {
+        "doc_key": "pricing_bulk_offers",
+        "title": "Pricing, Discounts & Bulk Orders",
+        "section": "Price Match, Promo Codes & Corporate Orders",
+        "metadata": {"topic": "pricing", "effective": "2026-01-01"},
+        "content": (
+            "All NexCart catalog prices are live INR prices locked at the moment of checkout; NexCart does not currently offer post-purchase price matching or third-party coupon stacking. "
+            "Free Standard Shipping activates automatically on any cart total of ₹999 or higher—no promo code is required. "
+            "For corporate team kits or bulk quantities exceeding 20 units per SKU (the standard per-order cart limit), contact NexCart Support for a custom quote."
+        ),
+    },
+    {
+        "doc_key": "gifting_notes",
+        "title": "Gifting & Special Deliveries",
+        "section": "Gift Packaging & Price-Free Slips",
+        "metadata": {"topic": "gifting", "effective": "2026-01-01"},
+        "content": (
+            "Sending a gift from NexCart? Add the recipient's street address as a new shipping address inside your Account Addresses page before checkout. "
+            "Dedicated gift-wrapping boxes and custom printed greeting cards are not currently offered during online checkout, though outer parcels ship cleanly in plain protective cartons and digital invoices stay strictly inside your account."
+        ),
+    },
+    {
+        "doc_key": "account_data_deletion",
+        "title": "Account Security & AI Privacy",
+        "section": "Chat History, Data Export & Account Deletion",
+        "metadata": {"topic": "privacy", "effective": "2026-01-01"},
+        "content": (
+            "Signed-in shoppers can view or permanently delete any of their past AI Assistant conversations directly from the conversation history sidebar or API. "
+            "NexCart never shares your order history, addresses, or chat logs with other users. "
+            "To request a personal data export or permanent account deletion (while retaining statutory invoice records where required), submit a request through your verified account email to support@nexcart.ai."
+        ),
+    },
+    {
+        "doc_key": "support_channels",
+        "title": "Customer Support & Contact",
+        "section": "Support Hours & Response SLA",
+        "metadata": {"topic": "support", "effective": "2026-01-01"},
+        "content": (
+            "For instant product help, budget bundles, order tracking, pending-order cancellations, and policy questions, use the NexCart AI Assistant 24/7. "
+            "Human email support at support@nexcart.ai operates Monday to Saturday, 9:00 AM to 7:00 PM IST, with a typical first response time under 4 business hours for order or warranty issues and under 24 hours for general inquiries."
+        ),
+    },
+    {
+        "doc_key": "care_audio_bluetooth",
+        "title": "Product Care, Ergonomics & Audio Guide",
+        "section": "Bluetooth Pairing, ANC Fit & Sweat Care",
+        "metadata": {"topic": "care", "effective": "2026-01-01"},
+        "content": (
+            "For optimal active noise cancellation (ANC) on over-ear headphones and in-ear earbuds, choose ear tips or cushion positions that create a snug passive seal before turning ANC on. "
+            "If Bluetooth multipoint audio stutters between laptop and phone, disconnect unused background devices and reset pairing mode. Wipe IPX-rated gym earbuds dry after workouts before returning them to the USB-C charging case to protect contact pins."
+        ),
+    },
+    {
+        "doc_key": "care_chargers_monitors",
+        "title": "Product Care, Ergonomics & Audio Guide",
+        "section": "USB-C PD Wattage & Multi-Device Charging",
+        "metadata": {"topic": "care", "effective": "2026-01-01"},
+        "content": (
+            "When charging laptops, tablets, and phones simultaneously from a high-wattage USB-C PD adapter, power is shared dynamically across ports—connect your laptop to the highest-wattage USB-C1 port for full charging speed. "
+            "Always pair high-wattage chargers and external NVMe SSDs with E-marked 100W USB-C cables or the bundled data cable for stable transfer speeds and thermal safety."
+        ),
+    },
+    {
+        "doc_key": "care_footwear_appliances",
+        "title": "Product Care, Ergonomics & Audio Guide",
+        "section": "Footwear, Sports Gear & Home Appliance Care",
+        "metadata": {"topic": "care", "effective": "2026-01-01"},
+        "content": (
+            "Air-dry carbon-plated running shoes and knit cleats at room temperature after wet runs—avoid washing machines or direct heat dryers that degrade midsole foam. "
+            "Wipe exercise mats gently with mild diluted soap and air dry flat. For HEPA air purifiers, replace filter cartridges every 6 to 12 months depending on indoor dust, and descale induction/kettle appliances periodically with warm citric water."
+        ),
+    },
 ]

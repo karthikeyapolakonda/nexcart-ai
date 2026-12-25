@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "purpose": "HELD-OUT 16-query hard near-domain out-of-catalog product test set (expands held-out OOD eval beyond golden_dataset_v2's 6 cases to 22 unseen OOD cases). Zero overlap with any other dataset.",
+  "out_of_catalog": [
+    {"id": "HO01", "query": "Kindle Paperwhite e-ink e-reader 16GB"},
+    {"id": "HO02", "query": "Meta Quest 3 standalone VR headset"},
+    {"id": "HO03", "query": "electric sonic oscillating toothbrush heads"},
+    {"id": "HO04", "query": "pre-seasoned cast iron Dutch oven skillet"},
+    {"id": "HO05", "query": "carbon fiber badminton shuttlecock racket"},
+    {"id": "HO06", "query": "maple deck street trick skateboard complete"},
+    {"id": "HO07", "query": "portable thermal Bluetooth label printer"},
+    {"id": "HO08", "query": "GoPro waterproof action sports camera mount"},
+    {"id": "HO09", "query": "automatic bread maker loaf oven"},
+    {"id": "HO10", "query": "reclining padded lawn patio lounger chair"},
+    {"id": "HO11", "query": "cordless handheld car tire air inflator"},
+    {"id": "HO12", "query": "stainless steel espresso milk frothing pitcher"},
+    {"id": "HO13", "query": "hard shell spinner carry-on luggage suitcase"},
+    {"id": "HO14", "query": "adjustable sit-stand dual motor desk frame"},
+    {"id": "HO15", "query": "solar rechargeable garden pathway spike lights"},
+    {"id": "HO16", "query": "programmable digital slow cooker crock pot"}
+  ]
+}

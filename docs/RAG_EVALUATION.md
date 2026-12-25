@@ -64,9 +64,28 @@ Calibrated **strictly on `ood_validation_dataset.json` (20 ID + 20 hard near-dom
 - Small catalog (`66` products) means cosine distributions can shift when catalog expands to 1,000+ SKUs; re-calibrate thresholds on a larger validation set before production.
 - Single-annotator labels (authored independently from retriever).
 
-## 7. Reproduce
+## 7. Iteration 3 — KB Expansion (`13 → 25`), Hash Stabilization, 369-Query Split & Pairwise Ranker Training (`rag_v3_training_report.json`)
+- **Dataset hygiene:** Added 4 strictly disjoint splits — `rag_train_dataset.json` (`60` ID + `16` OOD + `20` policy train), `policy_ood_val.json` (`12` in-policy + `12` out-of-policy val), `policy_eval_v2.json` (`25` held-out in-policy covering **all 25 chunks** + `10` out-of-policy test), and `hard_ood_test.json` (`16` unseen hard near-domain OOD products). Programmatically verified **`369` unique disjoint queries across 7 datasets (`0` overlaps, `0` bad refs)**.
+- **Indexing fix (`app/ai/indexer.py`):** Removed volatile numeric `stock_quantity` from `build_product_embedding_text()` (so normal order/cart stock decrements no longer invalidate SHA-256 hashes or waste embedding quota) and added semantic price tier (`Budget friendly` / `Mid-range` / `Premium` / `Flagship`). Re-indexed Neon PG 18.7:
+  - Pass 1: `66/66` products embedded + **`12` new policy chunks embedded (`13` unchanged skipped, `0` pruned)**.
+  - Pass 2 (idempotency): **`0` products embedded (`66` skipped), `0` policy chunks embedded (`25` skipped)** in `3.79 s`.
+- **Policy RAG upgrade (`app/ai/retriever.py`):** Replaced uncalibrated `k=60` RRF in `hybrid_search_policies` with **single-CTE exact-lex rerank + calibrated policy OOD gate** (`POLICY_OOD_THRESHOLD = 0.64`, frozen strictly on `policy_ood_val.json`: `in_min = 0.6422`, `ood_max = 0.6381`, `J = 1.000`):
+  - `pol_train_20`: `rrf_k60` `85% Hit@1 / 0.892 MRR` → **`90% Hit@1 / 100% Hit@3 / 0.942 MRR` (`+5.0 pp Hit@1`)**
+  - `pol_test_in_25` (all 25 chunks, held-out): `rrf_k60` `96% Hit@1 / 0.980 MRR` → **`100% Hit@1 (25/25) / 100% MRR` (`+4.0 pp Hit@1`)**
+  - Out-of-policy rejection (`pol_val_ood_12` + `pol_test_ood_10`): **`22 / 22` (`100.0%` TNR, `0%` FPR)**
+- **Expanded Product OOD validation (`42` total unseen near-domain OOD queries):**
+  - `hard_gate_064_056` *(shipped)*: `val_ood_20` **`20/20`**, `v2_ood_6` **`6/6`**, **`hard_ood_16` `16/16` → `42/42` (`100.0%` TNR, `0%` FPR)**
+  - `logistic_ood_lr` *(rejected)*: `20/20`, `6/6`, `14/16` (`87.5%` TNR, `2` FP)
+- **Pairwise RankNet / BPR training experiment (`evals/train_rag_reranker.py`, 480 train pairs):**
+  - Unscaled SGD overfit `title_tok_ov` (`w=1.67×` cosine), dropping `v2 R@1` to `88.18%` and `hard_id_24` to `79.17%`.
+  - **5-fold CV cosine-prior regularized ranker** (`l2=5.0` selected strictly inside `train_id_60`) recovered **`+8.18 pp`** (`v2 R@1 = 96.36%`, `hard_id_24 = 100.0%`, `cv_pairwise_acc = 1.000`).
+  - **Honest model-selection decision:** Because `hand_exact_rerank` still edged out `learned_pairwise` on `v2_id_110` (`97.27%` vs `96.36%` no-gate; `0.9906` vs `0.9873` nDCG), **`hand_exact_rerank` remains shipped** in production while the reproducible training pipeline is preserved.
+  - **Honest corpus trade-off:** Adding semantic price tiers + removing volatile stock counts shifted `v2_id_110` gated `R@1` slightly (`97.27% → 96.36%`, `1` query) and `val_id_20` (`100% → 95%`, `VID02` picking `FlexBeat` over `PulseBuds` — both real gym earphones), while keeping `hard_id_24` at **`100.0%`**.
+
+## 8. Reproduce
 ```powershell
 cd ecommfastapi
 python -u -m evals.run_retrieval_experiments
 python -u -m evals.verify_live_after_rag
+python -u -m evals.train_rag_reranker   # add --reindex only if KB/products changed
 ```

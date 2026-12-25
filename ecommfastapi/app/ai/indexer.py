@@ -24,19 +24,24 @@ def _vec_literal(vec: list[float]) -> str:
 
 
 def build_product_embedding_text(product: Product) -> str:
+    """Build deterministic semantic embedding text WITHOUT volatile numeric stock counts
+    so normal order/cart stock decrements do not invalidate SHA-256 hashes or waste embed quota.
+    """
     categories = ", ".join(c.name for c in (product.categories or [])) or "General"
-    if product.stock_quantity <= 0:
-        stock_label = "Out of stock"
-    elif product.stock_quantity <= 5:
-        stock_label = f"Low stock ({product.stock_quantity} left)"
+    price_val = int(round(product.price))
+    if price_val < 2000:
+        tier = "Budget friendly"
+    elif price_val < 7000:
+        tier = "Mid-range"
+    elif price_val < 20000:
+        tier = "Premium"
     else:
-        stock_label = f"In stock ({product.stock_quantity} available)"
+        tier = "Flagship"
 
     return (
         f"Product: {product.title}\n"
         f"Categories: {categories}\n"
-        f"Price: INR {int(round(product.price))}\n"
-        f"Availability: {stock_label}\n"
+        f"Price: INR {price_val} ({tier})\n"
         f"Description: {product.description or 'No description provided.'}"
     )
 

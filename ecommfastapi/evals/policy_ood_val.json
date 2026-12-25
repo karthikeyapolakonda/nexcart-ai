@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "purpose": "DISJOINT validation dataset for calibrating policy RAG OOD rejection gate and reranker checks.",
+  "in_policy": [
+    {"id": "PV01", "query": "what is express air delivery cost in Bengaluru", "expected_sections": ["Standard & Express Shipping"]},
+    {"id": "PV02", "query": "do I need to keep paper receipt for warranty claim", "expected_sections": ["NexCart Care Extended Protection"]},
+    {"id": "PV03", "query": "store credit refund turnaround hours", "expected_sections": ["Refund Timelines"]},
+    {"id": "PV04", "query": "download digital GST invoice after ordering", "expected_sections": ["GST Invoices & Business Purchases"]},
+    {"id": "PV05", "query": "are no cost EMI plans enabled", "expected_sections": ["Cash on Delivery, UPI & EMI Options"]},
+    {"id": "PV06", "query": "how much does preference return pickup cost", "expected_sections": ["Pickup Scheduling & Size Exchanges"]},
+    {"id": "PV07", "query": "can I stack third party promo codes at checkout", "expected_sections": ["Price Match, Promo Codes & Corporate Orders"]},
+    {"id": "PV08", "query": "how do I erase my past assistant chat history", "expected_sections": ["Chat History, Data Export & Account Deletion"]},
+    {"id": "PV09", "query": "what hours does email support respond", "expected_sections": ["Support Hours & Response SLA"]},
+    {"id": "PV10", "query": "bluetooth audio stuttering between laptop and phone", "expected_sections": ["Bluetooth Pairing, ANC Fit & Sweat Care"]},
+    {"id": "PV11", "query": "which USB-C port gives full laptop charging wattage", "expected_sections": ["USB-C PD Wattage & Multi-Device Charging"]},
+    {"id": "PV12", "query": "can I wash running shoes in a washing machine", "expected_sections": ["Footwear, Sports Gear & Home Appliance Care"]}
+  ],
+  "out_of_policy": [
+    {"id": "PX01", "query": "what is your cryptocurrency bitcoin refund policy"},
+    {"id": "PX02", "query": "how do I redeem frequent flyer airline miles"},
+    {"id": "PX03", "query": "do you accept pet adoption fee waivers"},
+    {"id": "PX04", "query": "what is your car insurance deductible policy"},
+    {"id": "PX05", "query": "how many vacation days do full time employees get"},
+    {"id": "PX06", "query": "hotel room late checkout penalty fee"},
+    {"id": "PX07", "query": "prescription pharmacy refill transfer rules"},
+    {"id": "PX08", "query": "mortgage refinancing closing cost policy"},
+    {"id": "PX09", "query": "university semester tuition refund deadline"},
+    {"id": "PX10", "query": "airline checked baggage weight allowance"},
+    {"id": "PX11", "query": "movie theater ticket cancellation refund"},
+    {"id": "PX12", "query": "restaurant table no show deposit rule"}
+  ]
+}

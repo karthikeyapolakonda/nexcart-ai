@@ -20,6 +20,7 @@ from sqlalchemy.pool import NullPool
 import app.db.models  # noqa: F401
 from app.account.models import User
 from app.ai.indexer import get_index_stats, reindex_all
+from app.ai.knowledge_base import POLICY_DOCUMENTS
 from app.ai.models import AIConversation, AIMessage, KnowledgeChunk, ProductEmbedding
 from app.ai.retriever import find_similar_products, hybrid_search_policies, hybrid_search_products
 from app.cart.models import CartItem
@@ -67,7 +68,7 @@ async def test_pgvector_index_consistency_and_incremental_reindex_skip(pg_sessio
     assert stats["pgvector_version"] != "not_installed"
     assert stats["total_products"] == stats["indexed_products"]
     assert stats["coverage_pct"] == 100.0
-    assert stats["policy_chunks"] == 13
+    assert stats["policy_chunks"] == len(POLICY_DOCUMENTS)
 
     # Verify zero duplicate or malformed embeddings (check dimension + unit-ish norm)
     bad_dims = (
@@ -82,7 +83,7 @@ async def test_pgvector_index_consistency_and_incremental_reindex_skip(pg_sessio
     assert res["products_embedded"] == 0
     assert res["products_skipped"] == stats["total_products"]
     assert res["policies_embedded"] == 0
-    assert res["policies_skipped"] == 13
+    assert res["policies_skipped"] == len(POLICY_DOCUMENTS)
 
 
 @pytest.mark.asyncio

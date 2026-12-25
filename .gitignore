@@ -39,3 +39,4 @@ ecommfastapi/media/uploads/
 # Large regenerable embedding & retrieval caches
 ecommfastapi/evals/results/_query_vec_cache.json
 ecommfastapi/evals/results/_candidate_pools.json
+ecommfastapi/evals/results/_v3_candidate_pools.json

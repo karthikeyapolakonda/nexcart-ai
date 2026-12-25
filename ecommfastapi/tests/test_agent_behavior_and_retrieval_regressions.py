@@ -228,3 +228,49 @@ async def test_execute_tool_rolls_back_session_on_exception():
         assert "db disconnect" in res["error"]
         assert session.rollback.await_count == 1
         assert st.tool_traces[-1]["ok"] is False
+
+
+def test_product_embedding_hash_stable_across_stock_change():
+    from app.ai.indexer import _sha256, build_product_embedding_text
+    cat = SimpleNamespace(name="Audio")
+    p1 = SimpleNamespace(title="Test ANC", categories=[cat], price=11999.0, stock_quantity=18, description="Over-ear ANC.")
+    p2 = SimpleNamespace(title="Test ANC", categories=[cat], price=11999.0, stock_quantity=3, description="Over-ear ANC.")
+    assert build_product_embedding_text(p1) == build_product_embedding_text(p2)
+    assert _sha256(build_product_embedding_text(p1)) == _sha256(build_product_embedding_text(p2))
+
+
+def test_policy_kb_has_25_unique_sections():
+    from app.ai.knowledge_base import POLICY_DOCUMENTS
+    assert len(POLICY_DOCUMENTS) == 25
+    assert len({d["section"] for d in POLICY_DOCUMENTS}) == 25
+
+
+@pytest.mark.asyncio
+async def test_policy_ood_gate_rejects_off_topic_policy_query():
+    from app.ai.retriever import hybrid_search_policies
+    session = AsyncMock()
+    res = MagicMock()
+    # (id, title, section, d_rnk, vector_score, s_rnk, fts_score, ts_rank, title_sim, is_like)
+    res.all.return_value = [(1, "Shipping & Delivery Policy", "Standard & Express Shipping", 1, 0.57, None, 0.0, 0.0, 0.0, 0)]
+    session.execute.return_value = res
+    rows, _ = await hybrid_search_policies(session, "cryptocurrency bitcoin refund", query_vec=[0.0] * 768)
+    assert rows == []
+
+
+@pytest.mark.asyncio
+async def test_policy_exact_lex_rerank_beats_weak_trigram_noise():
+    from app.ai.retriever import hybrid_search_policies
+    session = AsyncMock()
+    first = MagicMock()
+    first.all.return_value = [
+        (1, "Smart Shopping & Budget Bundles", "Recommended Setups & Discounts", 2, 0.68, 1, 0.08, 0.0, 0.16, 0),
+        (2, "Product Care, Ergonomics & Audio Guide", "Battery & Electronics Care", 1, 0.72, None, 0.0, 0.0, 0.0, 0),
+    ]
+    second = MagicMock()
+    second.mappings.return_value.all.return_value = [
+        {"id": 1, "doc_key": "loyalty_bundles", "title": "Smart Shopping & Budget Bundles", "section": "Recommended Setups & Discounts", "content": "...", "metadata_json": {}},
+        {"id": 2, "doc_key": "ergonomics_care", "title": "Product Care, Ergonomics & Audio Guide", "section": "Battery & Electronics Care", "content": "...", "metadata_json": {}},
+    ]
+    session.execute.side_effect = [first, second]
+    rows, _ = await hybrid_search_policies(session, "charging range percentage recommended for lithium batteries", query_vec=[0.0] * 768, limit=2)
+    assert rows[0]["section"] == "Battery & Electronics Care"

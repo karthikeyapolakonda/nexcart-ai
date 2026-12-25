@@ -1,0 +1,483 @@
+{
+  "timestamp_utc": "2026-12-25T05:02:31.534809+00:00",
+  "total_disjoint_queries": 351,
+  "policy_chunks_total": 25,
+  "reindex_pass1": null,
+  "reindex_pass2_idempotency": null,
+  "index_stats": null,
+  "trained_pairwise_ranker": {
+    "feature_names": [
+      "vec_score",
+      "vec_rel_max",
+      "ts_rank",
+      "title_sim",
+      "is_exact",
+      "title_tok_ov",
+      "in_stock"
+    ],
+    "weights_scaled_to_vec": [
+      1.0,
+      0.01299,
+      0.01858,
+      0.0321,
+      0.0169,
+      0.03354,
+      0.0
+    ],
+    "weights_raw": [
+      1.01316,
+      0.01316,
+      0.01883,
+      0.03252,
+      0.01712,
+      0.03398,
+      0.0
+    ],
+    "train_pairs": 480,
+    "train_pairwise_accuracy": 1.0,
+    "cv_l2_scores": {
+      "0.2": 1.0,
+      "0.5": 1.0,
+      "1.0": 1.0,
+      "2.0": 1.0,
+      "5.0": 1.0
+    },
+    "selected_l2": 5.0,
+    "cv_pairwise_accuracy": 1.0,
+    "epochs": 400
+  },
+  "trained_ood_logistic": {
+    "features": [
+      "best_vec",
+      "has_strong_lex"
+    ],
+    "mean": [
+      0.699099,
+      0.460526
+    ],
+    "std": [
+      0.072616,
+      0.498439
+    ],
+    "w": [
+      1.764753,
+      0.458271
+    ],
+    "b": 2.271655,
+    "val_threshold": 0.55,
+    "val_youden_j": 1.0,
+    "val_tpr": 1.0,
+    "val_tnr": 1.0
+  },
+  "policy_ood_calibration": {
+    "val_in_min": 0.6422,
+    "val_in_p50": 0.6868,
+    "val_ood_max": 0.6381,
+    "val_ood_p50": 0.5693,
+    "frozen_threshold": 0.64,
+    "val_youden_j": 1.0
+  },
+  "product_eval": {
+    "keyword_only": {
+      "train_id_60": {
+        "n": 60,
+        "r1": 0.7667,
+        "r3": 0.8,
+        "r5": 0.8,
+        "mrr": 0.7833,
+        "ndcg": 0.7877,
+        "fn": 0
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 0.3,
+        "r3": 0.275,
+        "r5": 0.275,
+        "mrr": 0.3,
+        "ndcg": 0.2807,
+        "fn": 0
+      },
+      "v2_id_110_no_gate": {
+        "n": 110,
+        "r1": 0.7182,
+        "r3": 0.7076,
+        "r5": 0.7053,
+        "mrr": 0.7318,
+        "ndcg": 0.7041,
+        "fn": 0
+      },
+      "hard_id_24": {
+        "n": 24,
+        "r1": 0.6667,
+        "r3": 0.7917,
+        "r5": 0.7917,
+        "mrr": 0.7292,
+        "ndcg": 0.7455,
+        "fn": 0
+      }
+    },
+    "dense_only": {
+      "train_id_60": {
+        "n": 60,
+        "r1": 1.0,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "fn": 0
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 0.95,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.975,
+        "ndcg": 0.9815,
+        "fn": 0
+      },
+      "v2_id_110_no_gate": {
+        "n": 110,
+        "r1": 0.9727,
+        "r3": 0.9939,
+        "r5": 1.0,
+        "mrr": 0.9864,
+        "ndcg": 0.9899,
+        "fn": 0
+      },
+      "hard_id_24": {
+        "n": 24,
+        "r1": 1.0,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "fn": 0
+      }
+    },
+    "rrf_k60_62_38": {
+      "train_id_60": {
+        "n": 60,
+        "r1": 0.95,
+        "r3": 0.9833,
+        "r5": 1.0,
+        "mrr": 0.9708,
+        "ndcg": 0.9782,
+        "fn": 0
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 0.8,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.8917,
+        "ndcg": 0.9196,
+        "fn": 0
+      },
+      "v2_id_110_no_gate": {
+        "n": 110,
+        "r1": 0.9455,
+        "r3": 0.9939,
+        "r5": 1.0,
+        "mrr": 0.9712,
+        "ndcg": 0.9781,
+        "fn": 0
+      },
+      "hard_id_24": {
+        "n": 24,
+        "r1": 0.9583,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 0.9792,
+        "ndcg": 0.9846,
+        "fn": 0
+      }
+    },
+    "hand_exact_rerank": {
+      "train_id_60": {
+        "n": 60,
+        "r1": 1.0,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "fn": 0
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 0.95,
+        "r3": 0.975,
+        "r5": 1.0,
+        "mrr": 0.975,
+        "ndcg": 0.9754,
+        "fn": 0
+      },
+      "v2_id_110_no_gate": {
+        "n": 110,
+        "r1": 0.9727,
+        "r3": 0.9939,
+        "r5": 1.0,
+        "mrr": 0.9864,
+        "ndcg": 0.9906,
+        "fn": 0
+      },
+      "hard_id_24": {
+        "n": 24,
+        "r1": 1.0,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "fn": 0
+      }
+    },
+    "learned_pairwise": {
+      "train_id_60": {
+        "n": 60,
+        "r1": 1.0,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "fn": 0
+      },
+      "val_id_20": {
+        "n": 20,
+        "r1": 0.95,
+        "r3": 0.975,
+        "r5": 1.0,
+        "mrr": 0.975,
+        "ndcg": 0.9754,
+        "fn": 0
+      },
+      "v2_id_110_no_gate": {
+        "n": 110,
+        "r1": 0.9636,
+        "r3": 0.9939,
+        "r5": 1.0,
+        "mrr": 0.9818,
+        "ndcg": 0.9873,
+        "fn": 0
+      },
+      "hard_id_24": {
+        "n": 24,
+        "r1": 1.0,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "fn": 0
+      }
+    },
+    "hand_exact_plus_hard_gate": {
+      "v2_id_110": {
+        "n": 110,
+        "r1": 0.9636,
+        "r3": 0.9848,
+        "r5": 0.9909,
+        "mrr": 0.9773,
+        "ndcg": 0.9815,
+        "fn": 1
+      },
+      "hard_id_24": {
+        "n": 24,
+        "r1": 1.0,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "fn": 0
+      }
+    },
+    "learned_plus_logistic_ood": {
+      "v2_id_110": {
+        "n": 110,
+        "r1": 0.9545,
+        "r3": 0.9848,
+        "r5": 0.9909,
+        "mrr": 0.9727,
+        "ndcg": 0.9782,
+        "fn": 1
+      },
+      "hard_id_24": {
+        "n": 24,
+        "r1": 1.0,
+        "r3": 1.0,
+        "r5": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "fn": 0
+      }
+    }
+  },
+  "ood_eval": {
+    "hard_gate_064_056": {
+      "val_ood_20": {
+        "n": 20,
+        "rejected": 20,
+        "fp": 0,
+        "tnr": 1.0
+      },
+      "v2_ood_6": {
+        "n": 6,
+        "rejected": 6,
+        "fp": 0,
+        "tnr": 1.0
+      },
+      "hard_ood_16": {
+        "n": 16,
+        "rejected": 16,
+        "fp": 0,
+        "tnr": 1.0
+      }
+    },
+    "logistic_ood_lr": {
+      "val_ood_20": {
+        "n": 20,
+        "rejected": 20,
+        "fp": 0,
+        "tnr": 1.0
+      },
+      "v2_ood_6": {
+        "n": 6,
+        "rejected": 6,
+        "fp": 0,
+        "tnr": 1.0
+      },
+      "hard_ood_16": {
+        "n": 16,
+        "rejected": 14,
+        "fp": 2,
+        "tnr": 0.875
+      }
+    }
+  },
+  "policy_eval": {
+    "rrf_k60_no_gate": {
+      "pol_train_20": {
+        "n": 20,
+        "hit1": 0.85,
+        "hit3": 0.95,
+        "mrr": 0.8917,
+        "fn": 0,
+        "misses": [
+          {
+            "id": "TP05",
+            "top": "NexCart Care Extended Protection",
+            "expected": [
+              "Standard Manufacturer Warranty"
+            ]
+          },
+          {
+            "id": "TP06",
+            "top": "14-Day Return Window",
+            "expected": [
+              "NexCart Care Extended Protection"
+            ]
+          },
+          {
+            "id": "TP13",
+            "top": "When You Can Cancel",
+            "expected": [
+              "Data Isolation & Authentication"
+            ]
+          }
+        ]
+      },
+      "pol_val_in_12": {
+        "n": 12,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "mrr": 1.0,
+        "fn": 0,
+        "misses": []
+      },
+      "pol_test_in_25": {
+        "n": 25,
+        "hit1": 0.96,
+        "hit3": 1.0,
+        "mrr": 0.98,
+        "fn": 0,
+        "misses": [
+          {
+            "id": "PE12",
+            "top": "Recommended Setups & Discounts",
+            "expected": [
+              "Battery & Electronics Care"
+            ]
+          }
+        ]
+      }
+    },
+    "dense_only": {
+      "pol_val_in_12": {
+        "n": 12,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "mrr": 1.0,
+        "fn": 0,
+        "misses": []
+      },
+      "pol_test_in_25": {
+        "n": 25,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "mrr": 1.0,
+        "fn": 0,
+        "misses": []
+      }
+    },
+    "exact_lex_rerank_with_gate": {
+      "pol_train_20": {
+        "n": 20,
+        "hit1": 0.9,
+        "hit3": 1.0,
+        "mrr": 0.9417,
+        "fn": 0,
+        "misses": [
+          {
+            "id": "TP06",
+            "top": "Delayed or Damaged Shipments",
+            "expected": [
+              "NexCart Care Extended Protection"
+            ]
+          },
+          {
+            "id": "TP13",
+            "top": "Chat History, Data Export & Account Deletion",
+            "expected": [
+              "Data Isolation & Authentication"
+            ]
+          }
+        ]
+      },
+      "pol_val_in_12": {
+        "n": 12,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "mrr": 1.0,
+        "fn": 0,
+        "misses": []
+      },
+      "pol_test_in_25": {
+        "n": 25,
+        "hit1": 1.0,
+        "hit3": 1.0,
+        "mrr": 1.0,
+        "fn": 0,
+        "misses": []
+      }
+    },
+    "policy_ood_rejection": {
+      "pol_val_ood_12": {
+        "rejected": 12,
+        "n": 12,
+        "tnr": 1.0
+      },
+      "pol_test_ood_10": {
+        "rejected": 10,
+        "n": 10,
+        "tnr": 1.0
+      }
+    }
+  }
+}
