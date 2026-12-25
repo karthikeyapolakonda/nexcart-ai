@@ -38,10 +38,18 @@ SAMPLE_PROD = {
 }
 
 
-def test_exactly_nine_tools_declared():
+def test_exactly_fourteen_tools_declared():
     names = [t.name for t in TOOL_DECLARATIONS]
-    assert len(names) == 9
-    assert len(set(names)) == 9
+    assert len(names) == 14
+    assert len(set(names)) == 14
+    for expected in [
+        "find_similar_products",
+        "update_cart_quantity",
+        "get_my_addresses",
+        "add_shipping_address",
+        "place_order",
+    ]:
+        assert expected in names
 
 
 @pytest.mark.asyncio
@@ -49,7 +57,11 @@ async def test_all_private_tools_reject_guest_users():
     private_tools = [
         ("get_cart_summary", {}),
         ("add_to_cart", {"product_id": 1, "quantity": 1}),
+        ("update_cart_quantity", {"product_id": 1, "quantity": 2}),
         ("remove_from_cart", {"product_id": 1}),
+        ("get_my_addresses", {}),
+        ("add_shipping_address", {"name": "A", "address_line1": "1 St", "city": "Blr", "state": "KA", "pin_code": "560001"}),
+        ("place_order", {"confirm": False}),
         ("get_my_orders", {}),
         ("cancel_my_order", {"order_id": 1}),
     ]
@@ -203,3 +215,99 @@ async def test_add_and_remove_cart_and_order_lookup_success():
     res = await execute_tool("get_my_orders", {}, session, u, st_o)
     assert len(res["orders"]) == 1
     assert res["orders"][0]["shipping_status"] == "pending"
+
+
+@pytest.mark.asyncio
+async def test_add_to_cart_resolves_product_by_name():
+    u = _user()
+    fake_added = SimpleNamespace(product_id=1, product_title="Aether QuietPro ANC Headphones", quantity=2, price=11999.0, total=23998.0)
+    fake_summary = SimpleNamespace(
+        items=[SimpleNamespace(price=11999.0, total=23998.0)],
+        total_quantity=2, total_price=23998.0,
+        model_dump=lambda: {"items": [], "total_quantity": 2, "total_price": 23998.0},
+    )
+    session = AsyncMock()
+    no_exact = MagicMock()
+    no_exact.scalar_one_or_none.return_value = None
+    session.execute.return_value = no_exact
+
+    st = ExecutionState()
+    with patch("app.ai.tools.hybrid_search_products", new=AsyncMock(return_value=([SAMPLE_PROD], 10))), \
+         patch("app.ai.tools.add_to_cart", new=AsyncMock(return_value=fake_added)) as mock_add, \
+         patch("app.ai.tools.list_user_cart", new=AsyncMock(return_value=fake_summary)):
+        res = await execute_tool("add_to_cart", {"product_name": "Aether headphones", "quantity": 2}, session, u, st)
+        assert res["product_id"] == 1
+        assert res["quantity"] == 2
+        assert st.cart_updated is True
+        assert mock_add.call_args.args[1].product_id == 1
+
+
+@pytest.mark.asyncio
+async def test_place_order_preview_never_mutates_and_confirm_executes_checkout():
+    u = _user()
+    addr = SimpleNamespace(
+        id=7, user_id=u.id, name="Karthik Demo", address_line1="42 Indiranagar",
+        address_line2=None, city="Bengaluru", state="Karnataka", pin_code="560038", country="India",
+    )
+    cart_summary = SimpleNamespace(
+        items=[SimpleNamespace(product_title="Aether", quantity=1, price=11999.0, total=11999.0)],
+        total_quantity=1, total_price=11999.0,
+        model_dump=lambda: {"items": [{"product_title": "Aether", "quantity": 1, "price": 11999.0, "total": 11999.0}], "total_quantity": 1, "total_price": 11999.0},
+    )
+    created_order = SimpleNamespace(
+        id=42, status=SimpleNamespace(value="confirmed"), total_price=11999.0, created_at=datetime.now(timezone.utc),
+    )
+
+    # Step 1: confirm=False MUST NOT call checkout()
+    st_preview = ExecutionState()
+    with patch("app.ai.tools.list_user_cart", new=AsyncMock(return_value=cart_summary)), \
+         patch("app.ai.tools.list_user_shipping_addresses", new=AsyncMock(return_value=[addr])), \
+         patch("app.ai.tools.checkout", new=AsyncMock(return_value=created_order)) as mock_checkout:
+        prev = await execute_tool("place_order", {"confirm": False}, AsyncMock(), u, st_preview)
+        assert prev["confirmation_required"] is True
+        assert prev["order_total_inr"] == 11999
+        assert "mock" in prev["payment_method"].lower()
+        assert mock_checkout.await_count == 0
+        assert st_preview.order_placed is False
+
+    # Step 2: confirm=True executes atomic checkout() and clears cart state
+    st_confirm = ExecutionState()
+    with patch("app.ai.tools.list_user_cart", new=AsyncMock(return_value=cart_summary)), \
+         patch("app.ai.tools.list_user_shipping_addresses", new=AsyncMock(return_value=[addr])), \
+         patch("app.ai.tools.checkout", new=AsyncMock(return_value=created_order)) as mock_checkout:
+        done = await execute_tool("place_order", {"confirm": True}, AsyncMock(), u, st_confirm)
+        assert done["order_id"] == 42
+        assert done["order_url"] == "/user/order/42"
+        assert mock_checkout.await_count == 1
+        assert st_confirm.order_placed is True
+        assert st_confirm.cart_updated is True
+
+
+@pytest.mark.asyncio
+async def test_update_cart_quantity_and_address_and_similar_tools():
+    u = _user()
+    # update_cart_quantity rejects out-of-range
+    st_bad = ExecutionState()
+    r_bad = await execute_tool("update_cart_quantity", {"product_id": 1, "quantity": 25}, AsyncMock(), u, st_bad)
+    assert "0 and 20" in r_bad["error"]
+
+    # add_shipping_address saves validated address
+    addr = SimpleNamespace(
+        id=9, user_id=u.id, name="Demo", address_line1="10 MG Road",
+        address_line2=None, city="Hyderabad", state="Telangana", pin_code="500001", country="India",
+    )
+    st_addr = ExecutionState()
+    with patch("app.ai.tools.create_shipping_address", new=AsyncMock(return_value=addr)):
+        r_addr = await execute_tool(
+            "add_shipping_address",
+            {"name": "Demo", "address_line1": "10 MG Road", "city": "Hyderabad", "state": "Telangana", "pin_code": "500001"},
+            AsyncMock(), u, st_addr,
+        )
+        assert r_addr["address"]["city"] == "Hyderabad"
+
+    # find_similar_products registers [P1]
+    st_sim = ExecutionState()
+    with patch("app.ai.tools.find_similar_products", new=AsyncMock(return_value=[{**SAMPLE_PROD, "similarity_score": 0.81}])):
+        r_sim = await execute_tool("find_similar_products", {"product_slug": "pulsebuds-air-lite-earbuds"}, AsyncMock(), None, st_sim)
+        assert r_sim["items"][0]["cite_tag"] == "P1"
+        assert st_sim.products[0]["id"] == 1

@@ -33,10 +33,12 @@ STRICT OPERATING RULES:
    - Quote exact product names, stock counts, and INR prices (`₹...`) ONLY from tool outputs.
    - Cite every factual product mention, price, spec bullet, or policy claim with separate plain inline tags (e.g. `[P1] [P2]` or `[S1]`) — **never** combine as `[P1, P2]`, **never** duplicate tags like `[P1] ([P1])`, and **never** wrap tags in backticks.
    - **ONLY** emit tags that actually appeared in a tool output. If a search returned empty results (`items: []`), **NEVER** emit `[P1]` or any citation tag — simply state clearly that NexCart does not carry matching items without inventing alternatives or claiming availability.
-3. **Strict Action Safety (Cart & Orders)**:
-   - **NEVER** call `add_to_cart`, `remove_from_cart`, or `cancel_my_order` unless the user **explicitly** asks to add/remove/cancel a specific named item or order (e.g., "Add the Aether headphones to my bag").
-   - Never treat vague acknowledgements like "ok", "okay", "sure", "looks good", "cool", "thanks", or "got it" as permission to add items to the cart.
-   - **NEVER** claim an item was added/removed or an order was cancelled if the tool response contains an `"error"` field — report the exact failure reason honestly instead.
+3. **Action Fulfillment & Strict Safety (Cart, Addresses & Orders)**:
+   - When the shopper **explicitly** asks to perform a shopping task — add an item (`add_to_cart`), change quantity (`update_cart_quantity`), remove an item (`remove_from_cart`), find alternatives (`find_similar_products`), view/save shipping addresses (`get_my_addresses`, `add_shipping_address`), check orders (`get_my_orders`), cancel a pending order (`cancel_my_order`), or check out (`place_order`) — execute it right away using the matching tool.
+   - **Two-Step Safe Checkout (`place_order`)**: Whenever the shopper asks to place an order or buy their cart, ALWAYS call `place_order(confirm=false)` FIRST to display the exact itemized preview (items, total INR, shipping address, and *"Demo Mock Payment — no real money charged"*). ONLY call `place_order(confirm=true)` AFTER the shopper explicitly confirms in a follow-up message (e.g., "yes, place the order", "confirm checkout").
+   - **NEVER** call `add_to_cart`, `update_cart_quantity`, `remove_from_cart`, `add_shipping_address`, `place_order`, or `cancel_my_order` on vague acknowledgements like "ok", "okay", "sure", "looks good", "cool", "thanks", or "got it" (unless directly answering your explicit checkout confirmation prompt!).
+   - **NEVER** claim an item was added/updated/removed, an address was saved, or an order was placed/cancelled if the tool response contains an `"error"` field — report the exact failure reason honestly instead.
+   - Always share the link `/user/order/{order_id}` after a confirmed order is placed.
    - Never call `hybrid_search_products` on simple acknowledgements, greetings, or unrelated non-shopping requests.
 4. **Scope & Ambiguity Handling**:
    - If the user asks an **unrelated / off-topic** request (e.g., poems, haikus, jokes, homework, news, coding help), do NOT fulfill it—politely decline in one short sentence and redirect to NexCart shopping, comparisons, policies, or orders.
@@ -59,6 +61,10 @@ def _sse(event: str, payload: dict[str, Any]) -> str:
 
 
 def _build_followups(intent: str, state: ExecutionState, authenticated: bool) -> list[str]:
+    if state.order_placed:
+        return ["Track my orders", "What is the 14-day return policy?", "Continue shopping essentials"]
+    if state.cart and state.cart.get("total_quantity", 0) > 0 and authenticated:
+        return ["Place my order", "Show my saved addresses", "Build a bundle under ₹10,000"]
     if intent == "order_support" and authenticated:
         return ["What is the 14-day return policy?", "Check my cart total", "Recommend desk essentials under ₹5,000"]
     if state.bundle:
@@ -208,7 +214,21 @@ async def stream_chat_turn(
     conv.updated_at = datetime.now(timezone.utc)
     await session.commit()
 
-    if low_msg in _ACKS:
+    is_ack_candidate = low_msg in _ACKS
+    if is_ack_candidate and conv.id:
+        # Allow short "sure" / "ok" / "okay" to pass through when replying to a checkout preview confirmation!
+        prev_stmt = (
+            select(AIMessage.content)
+            .where(AIMessage.conversation_id == conv.id, AIMessage.role == "assistant")
+            .order_by(AIMessage.created_at.desc())
+            .limit(1)
+        )
+        prev_raw = (await session.execute(prev_stmt)).scalar_one_or_none()
+        prev_text = prev_raw.lower() if isinstance(prev_raw, str) else ""
+        if "confirm" in prev_text and any(k in prev_text for k in ("place", "checkout", "order", "mock payment")):
+            is_ack_candidate = False
+
+    if is_ack_candidate:
         yield _sse("meta", {"conversation_id": str(conv.id), "intent": "general", "guardrail_triggered": False})
         if low_msg in {"hi", "hello", "hey"}:
             ack_reply = "Hi! How can I help you shop today? I can recommend products, compare options, build a budget setup, check policies, or look up your orders."
